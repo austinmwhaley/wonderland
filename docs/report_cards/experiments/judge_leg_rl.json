@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "behavior_hash": "5f48d15feced65c1",
+    "behavior_hash": "c9862643a2cebbe0",
     "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_bc_bank.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --demo looking_glass/artifacts/demo_v2 --legs supervised,unsupervised,rl,simulator --out-dir /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments",
-    "generated_at": "2026-11-25T21:47:11+00:00",
-    "git_commit": "bac99254ed6201bddbc91c05b32f5a47f9a49275",
+    "generated_at": "2026-11-25T23:23:46+00:00",
+    "git_commit": "be2a87bb681a91c430a5350bca013e072ad1db9f",
     "producer": "measure_bc_bank.py"
   },
   "arms": {
@@ -21,62 +21,62 @@
     "brain": {
       "tasks": [
         {
-          "brain": 0.243297,
-          "ci_hi": 0.002559,
-          "ci_lo": 0.001032,
+          "brain": 0.24276,
+          "ci_hi": 0.002551,
+          "ci_lo": 0.001029,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.024999,
+          "destroyed": -0.011196,
           "metric": "R2 on the identified per-customer uplift (P(buy|offer=opt) - P(buy|offer off by >=2))",
           "n": 1149,
           "name": "known_effect_uplift",
           "pathA": 0.179408,
-          "random": -0.034743
+          "random": -0.028786
         },
         {
-          "brain": 0.249345,
-          "ci_hi": 0.016501,
-          "ci_lo": 0.005931,
+          "brain": 0.248884,
+          "ci_hi": 0.016149,
+          "ci_lo": 0.005197,
           "comparator": "PATH A (GBM incumbent)",
           "controls_unreadable": [],
-          "destroyed": 0.171682,
+          "destroyed": 0.184852,
           "metric": "area under the top-k realized-uplift curve on randomized arm-days (bootstrap re-selects inside each replicate)",
           "n": 1149,
           "name": "policy_value",
           "pathA": 0.238244,
-          "random": 0.165797
+          "random": 0.167806
         }
       ]
     },
     "brain_ledger": {
       "tasks": [
         {
-          "brain": 0.241339,
-          "ci_hi": 0.00248,
-          "ci_lo": 0.000979,
+          "brain": 0.240432,
+          "ci_hi": 0.002459,
+          "ci_lo": 0.000952,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.039348,
+          "destroyed": -0.021041,
           "metric": "R2 on the identified per-customer uplift (P(buy|offer=opt) - P(buy|offer off by >=2))",
           "n": 1149,
           "name": "known_effect_uplift",
           "pathA": 0.179408,
-          "random": -0.019382
+          "random": -0.033623
         },
         {
-          "brain": 0.24917,
-          "ci_hi": 0.016613,
-          "ci_lo": 0.005637,
+          "brain": 0.248841,
+          "ci_hi": 0.016297,
+          "ci_lo": 0.005176,
           "comparator": "PATH A (GBM incumbent)",
           "controls_unreadable": [],
-          "destroyed": 0.165682,
+          "destroyed": 0.180227,
           "metric": "area under the top-k realized-uplift curve on randomized arm-days (bootstrap re-selects inside each replicate)",
           "n": 1149,
           "name": "policy_value",
           "pathA": 0.238244,
-          "random": 0.17547
+          "random": 0.173667
         }
       ]
     }
@@ -97,7 +97,7 @@
   },
   "products": {
     "path": "looking_glass/artifacts/cfm_v2k_vf2_bank",
-    "registry_sha256": "919a932f1b657064",
+    "registry_sha256": "2af5dfe544de46fa",
     "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
   },
   "protocol": "bank v2 (DEC-598): canonical leg on the served block bank",

@@ -13061,3 +13061,37 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - The real lesson is the scheduling one from DEC-666 addendum: **never run a training job while a
     swarm or a test suite owns the CPU.** The measurement will be re-run on a quiet box, which also
     makes it comparable.
+
+- **DEC-676 (why the learned state loses to hand recency — measured — and the fix: a per-type HAZARD objective).**
+  - **THE DIAGNOSIS (measured, 3 minutes, no training).** Decoding behaviour at increasing horizons
+    from the learned `shape` block alone (ridge on split A, scored on B):
+    | target | R² from `shape` | R² from a raw window count |
+    |---|---|---|
+    | purchase in last **7d** | 0.5612 | 0.4943 |
+    | purchase in last 30d | 0.6653 | 0.7102 |
+    | purchase in last 90d | 0.7684 | 0.7867 |
+    | purchase in last **365d** | **0.9972** | 0.9321 |
+    (view: 0.684 → 0.997; search: 0.594 → 0.996.) So the state is **not** short-memory and "the
+    trunk is a blob" was the wrong reading: it encodes WHO the customer is almost perfectly (a
+    full year of behaviour, R² 0.997 — better than a raw count). What it does not carry is
+    **PHASE**: where in the cycle the customer is right now (7-day behaviour, R² 0.56). That is
+    precisely the information the hand recency block supplies, and why it beat the full object
+    (DEC-674).
+  - **THE FIX (one axis, encoder-side).** A per-type **hazard** objective: from the state at
+    position t, predict the (log) time until the next occurrence of each event type. It forces
+    phase into the recurrent state instead of leaving it to a serving-side feature. Implementation:
+    a shared `head_haz` conditioned on a type embedding (the `num_next` pattern — one head, not one
+    per type), targets built vectorised from `et` and the cumulative `dt` axis (reverse-cummin for
+    the next occurrence, censored at each row's own span, no typed horizon, no per-row loop).
+    Switched by `use_hazard` (default **off**, so every existing checkpoint and receipt is
+    unchanged); covers at most `hazard_cap` types from the stream's own vocabulary.
+  - **COST, measured.** 30 steps at 500 customers: **1.19 s/step vs 1.07** without the objective
+    (+11%), GPU-bound. A full-population run is affordable.
+  - **ACCEPTANCE (frozen before the run).** Encoder-only (`shape`) nll must beat **1.221320**
+    (the published encoder-only record) by ≥ 0.02 with a paired CI excluding 0, AND the 200-dim
+    served object must not regress. Falsifier: encoder-only within 0.01 of 1.221320 → phase is not
+    reachable this way and the recency block stays the only source.
+  - **WHY THIS IS THE RIGHT AXIS.** Every consumer-side intervention failed (temperature, vector
+    scaling, block equalisation, balanced logistic, stacking), the GBM diagnostic showed the linear
+    head is at its ceiling, and block ablation showed no block matters. The remaining deficit is in
+    what the STATE represents, and the diagnostic names it exactly: phase/hazard.

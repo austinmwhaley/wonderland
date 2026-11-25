@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "behavior_hash": "5f48d15feced65c1",
+    "behavior_hash": "c9862643a2cebbe0",
     "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_bc_bank.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --demo looking_glass/artifacts/demo_v2 --legs supervised,unsupervised,rl,simulator --out-dir /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments",
-    "generated_at": "2026-11-25T21:46:15+00:00",
-    "git_commit": "bac99254ed6201bddbc91c05b32f5a47f9a49275",
+    "generated_at": "2026-11-25T23:22:47+00:00",
+    "git_commit": "be2a87bb681a91c430a5350bca013e072ad1db9f",
     "producer": "measure_bc_bank.py"
   },
   "arms": {
@@ -21,204 +21,204 @@
     "brain": {
       "tasks": [
         {
-          "brain": 0.921226,
-          "ci_hi": 0.000151,
-          "ci_lo": 6.3e-05,
+          "brain": 0.92716,
+          "ci_hi": 0.000168,
+          "ci_lo": 7.6e-05,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.055783,
+          "destroyed": -0.029555,
           "metric": "held-out R2 on split B",
           "n": 1485,
           "name": "x0",
           "pathA": 0.879091,
-          "random": -0.050784
+          "random": -0.032438
         },
         {
-          "brain": 0.97513,
-          "ci_hi": 0.002337,
-          "ci_lo": 0.00084,
+          "brain": 0.975102,
+          "ci_hi": 0.002336,
+          "ci_lo": 0.000833,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.048766,
+          "destroyed": -0.059211,
           "metric": "held-out R2 on split B",
           "n": 1485,
           "name": "h0",
           "pathA": 0.970781,
-          "random": -0.041841
+          "random": -0.065491
         },
         {
-          "brain": 0.016187,
-          "ci_hi": 0.0058,
-          "ci_lo": 0.002202,
+          "brain": 0.008718,
+          "ci_hi": 0.005433,
+          "ci_lo": 0.001765,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.028413,
+          "destroyed": -0.038881,
           "metric": "held-out R2 on split B",
           "n": 1485,
           "name": "price_sensitivity",
           "pathA": -0.063629,
-          "random": -0.074476
+          "random": -0.036018
         },
         {
-          "brain": 0.512708,
-          "ci_hi": 0.000148,
-          "ci_lo": 3.1e-05,
+          "brain": 0.509913,
+          "ci_hi": 0.00014,
+          "ci_lo": 1.9e-05,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.043972,
+          "destroyed": -0.042824,
           "metric": "held-out R2 on split B",
           "n": 1485,
           "name": "return_proneness",
           "pathA": 0.487907,
-          "random": -0.072394
+          "random": -0.055907
         },
         {
-          "brain": 0.170297,
-          "ci_hi": 4113.885777,
-          "ci_lo": 2373.87574,
+          "brain": 0.215846,
+          "ci_hi": 4914.379265,
+          "ci_lo": 3230.601482,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.05394,
+          "destroyed": -0.040681,
           "metric": "held-out R2 on split B",
           "n": 1485,
           "name": "churn_day",
           "pathA": -0.013748,
-          "random": -0.040315
+          "random": -0.061046
         },
         {
-          "brain": 0.118505,
-          "ci_hi": 2.433815,
-          "ci_lo": 1.274538,
+          "brain": 0.135119,
+          "ci_hi": 2.681251,
+          "ci_lo": 1.491928,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.043401,
+          "destroyed": -0.058384,
           "metric": "held-out R2 on split B",
           "n": 1485,
           "name": "regime_switches",
           "pathA": -0.008355,
-          "random": -0.062083
+          "random": -0.085975
         },
         {
-          "brain": -0.023924,
-          "ci_hi": 366.191892,
-          "ci_lo": 60.371133,
+          "brain": -0.03569,
+          "ci_hi": 323.343359,
+          "ci_lo": 5.059964,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.053252,
+          "destroyed": -0.048734,
           "metric": "held-out R2 on split B",
           "n": 1485,
           "name": "final_regime_days",
           "pathA": -0.074482,
-          "random": -0.06079
+          "random": -0.076756
         }
       ]
     },
     "brain_ledger": {
       "tasks": [
         {
-          "brain": 0.921406,
-          "ci_hi": 0.000153,
-          "ci_lo": 6.2e-05,
+          "brain": 0.926973,
+          "ci_hi": 0.000168,
+          "ci_lo": 7.5e-05,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.06927,
+          "destroyed": -0.051834,
           "metric": "held-out R2 on split B",
           "n": 1485,
           "name": "x0",
           "pathA": 0.879091,
-          "random": -0.045388
+          "random": -0.056959
         },
         {
-          "brain": 0.974744,
-          "ci_hi": 0.002186,
-          "ci_lo": 0.000711,
+          "brain": 0.974711,
+          "ci_hi": 0.002201,
+          "ci_lo": 0.000701,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.071842,
+          "destroyed": -0.06032,
           "metric": "held-out R2 on split B",
           "n": 1485,
           "name": "h0",
           "pathA": 0.970781,
-          "random": -0.073153
+          "random": -0.080883
         },
         {
-          "brain": 0.02082,
-          "ci_hi": 0.006018,
-          "ci_lo": 0.002418,
+          "brain": 0.013513,
+          "ci_hi": 0.005674,
+          "ci_lo": 0.001997,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.075444,
+          "destroyed": -0.049424,
           "metric": "held-out R2 on split B",
           "n": 1485,
           "name": "price_sensitivity",
           "pathA": -0.063629,
-          "random": -0.071467
+          "random": -0.077359
         },
         {
-          "brain": 0.507578,
-          "ci_hi": 0.000131,
-          "ci_lo": 1.3e-05,
+          "brain": 0.504687,
+          "ci_hi": 0.00012,
+          "ci_lo": 0.0,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.054736,
+          "destroyed": -0.064486,
           "metric": "held-out R2 on split B",
           "n": 1485,
           "name": "return_proneness",
           "pathA": 0.487907,
-          "random": -0.05033
+          "random": -0.063081
         },
         {
-          "brain": 0.171223,
-          "ci_hi": 4111.812444,
-          "ci_lo": 2413.734398,
+          "brain": 0.216244,
+          "ci_hi": 4915.257496,
+          "ci_lo": 3254.804687,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.063745,
+          "destroyed": -0.042884,
           "metric": "held-out R2 on split B",
           "n": 1485,
           "name": "churn_day",
           "pathA": -0.013748,
-          "random": -0.057768
+          "random": -0.053144
         },
         {
-          "brain": 0.11392,
-          "ci_hi": 2.360386,
-          "ci_lo": 1.187677,
+          "brain": 0.12989,
+          "ci_hi": 2.614914,
+          "ci_lo": 1.407297,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.057429,
+          "destroyed": -0.067467,
           "metric": "held-out R2 on split B",
           "n": 1485,
           "name": "regime_switches",
           "pathA": -0.008355,
-          "random": -0.061884
+          "random": -0.069466
         },
         {
-          "brain": -0.027742,
-          "ci_hi": 346.450976,
-          "ci_lo": 51.736412,
+          "brain": -0.040119,
+          "ci_hi": 304.416389,
+          "ci_lo": -4.197178,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.083398,
+          "destroyed": -0.04787,
           "metric": "held-out R2 on split B",
           "n": 1485,
           "name": "final_regime_days",
           "pathA": -0.074482,
-          "random": -0.041614
+          "random": -0.082567
         }
       ]
     }
@@ -235,7 +235,7 @@
   },
   "products": {
     "path": "looking_glass/artifacts/cfm_v2k_vf2_bank",
-    "registry_sha256": "919a932f1b657064",
+    "registry_sha256": "2af5dfe544de46fa",
     "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
   },
   "protocol": "bank v2 (DEC-598): standardized ridge alpha=10 on the bank (progress) and bank + compact judge_ledger (delivery); table = canonical GBM. The GBM v1 flat numbers are in the canonical receipt.",

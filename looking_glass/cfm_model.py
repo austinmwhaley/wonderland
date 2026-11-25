@@ -1158,6 +1158,12 @@ class CFM(nn.Module):
         self.head_mask = nn.Linear(dim, vocab.n_et + 1)
         self.head_dt = nn.Linear(dim, 1)  # log1p(dt_next)
         self.head_occ = nn.Linear(dim, 1)  # next event within horizon?
+        # DEC-676: per-type HAZARD — time until the next occurrence of each event type.
+        # A shared head conditioned on a type embedding (the `num_next` pattern), so adding
+        # the objective costs one head, not one per type. Guarded by the objective name, so
+        # checkpoints trained without it keep an identical state dict.
+        self.head_haz = nn.Linear(dim, 1)
+        self.haz_type_emb = nn.Embedding(max(int(getattr(vocab, 'n_et', 0)), 1), dim)
         self.head_recency = nn.Linear(dim, 1)  # recent-activity level (velocity)
         self.head_foresight = nn.Linear(dim, dim)  # multi-horizon future-state prediction
         self.head_psr = nn.Linear(dim, 6)  # PSR: 3 horizons x [count, value]

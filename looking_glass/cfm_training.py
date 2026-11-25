@@ -373,6 +373,8 @@ def train_cfm(cfg: CFMConfig):
         _field_tasks += [f"attr_next:{f}" for f in vocab.attrs]
     if "value" in cfg.objectives:
         _field_tasks += [f"num_next:{f}" for f in vocab.numeric_fields]
+    if getattr(cfg, "use_hazard", False):
+        _field_tasks += [f"hazard:{tp}" for tp in _hazard_types(vocab, cfg)]
     balancer = DWA(sorted(set(cfg.objectives) | set(_field_tasks)), temp=cfg.dwa_temp)
     # FR v2.0 Path 2 (DEC-045): NO curvature-seeded lr. The init-curvature `L`
     # of a random deep net overestimates the safe step by orders of magnitude
@@ -1332,6 +1334,36 @@ def _task_losses(model, vocab, items, cfg, aux: dict | None = None):
             pred = model.head_num(y[:, :-1] + model.num_field_emb.weight[j]).squeeze(-1)
             loss = F.mse_loss(pred, tgt, reduction="none")
             T_[f"num_next:{f}"] = (loss * m).sum() / m.sum().clamp(min=1)
+    # DEC-676: per-type hazard. Target = the (log) time from each position to the next
+    # occurrence of that type, on the same cumulative log-time axis as `dt` (monotone in real
+    # time). Vectorised per type: mark the occurrence times, reverse-cummin for the NEXT one,
+    # difference, censor at the row's own span. No per-row loop, no typed horizon.
+    if getattr(cfg, "use_hazard", False) and getattr(cfg, "hazard_cap", 0) > 0:
+        ct = torch.cumsum(t["dt"].squeeze(-1), dim=1)  # (B,Tt) monotone in elapsed time
+        BIG = 1e9
+        span = ct[:, -1:].detach() + 1e-6
+        m_tokens = t["mask"] > 0  # (B,Tt)
+        for tp in _hazard_types(vocab, cfg):
+            j = vocab.et.get(tp)
+            if j is None:
+                continue
+            at = torch.where(t["et"] == j, ct, torch.full_like(ct, BIG))
+            nxt = torch.flip(torch.cummin(torch.flip(at, dims=[1]), dim=1).values, dims=[1])
+            nxt = torch.cat([nxt[:, 1:], torch.full_like(nxt[:, :1], BIG)], dim=1)
+            gap = (nxt - ct).clamp(min=0.0)  # (B,Tt) strictly-forward distance to the type
+            lab_full = torch.log1p(gap.clamp(max=span))
+            m_full = m_tokens & (gap < BIG / 2)
+            # `encode` and the collated arrays can differ by a position or two; align on the
+            # shorter LEFT-aligned length (every other loss here reads y[:, :-1] likewise).
+            Lt = min(int(y.shape[1]) - 1, int(lab_full.shape[1]))
+            if Lt < 2:
+                continue
+            lab, m = lab_full[:, :Lt], m_full[:, :Lt]
+            if not bool(m.any()):
+                continue
+            pred = model.head_haz(y[:, :Lt] + model.haz_type_emb.weight[j]).squeeze(-1)
+            T_[f"hazard:{tp}"] = (F.mse_loss(pred, lab, reduction="none") * m).sum() / m.sum()
+
     # Occurrence horizon derived from the data (median gap) so classes balance,
     # not a fixed window that a frequent exogenous event can saturate.
     g = t["dt"][:, 1:].squeeze(-1)
@@ -2478,6 +2510,12 @@ def forward_embedding(model, seqs, h0s=None, chunk: int = 2048, cfg=None, lb=Non
     if hasattr(model, "serve_project"):
         out = model.serve_project(out)
     return out
+
+
+def _hazard_types(vocab, cfg) -> list[str]:
+    """The event types the hazard objective covers: the stream's own vocabulary, capped."""
+    cap = max(1, int(getattr(cfg, "hazard_cap", 8) or 8))
+    return list(dict.fromkeys(vocab.et))[:cap]
 
 
 def _loss_split(model, vocab, items, cfg, weights: dict | None = None, scales: dict | None = None):

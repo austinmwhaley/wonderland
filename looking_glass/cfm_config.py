@@ -245,6 +245,13 @@ class CFMConfig:
     # loop that does not need served artifacts pays it for nothing. NEVER set for a run whose
     # numbers are cited: a receipt requires the products it certifies.
     skip_products: bool = False
+    # DEC-676: per-type HAZARD objective — from the state at position t, predict the (log) time
+    # until the next occurrence of each event type. The measured gap it targets: the learned
+    # state decodes a full year of behaviour (R^2 0.997 for 365-day counts) but does NOT carry
+    # "where in the cycle the customer is", so hand recency features carried the next-event win.
+    # A hazard objective forces phase into the state. Off by default (checkpoint compatible).
+    use_hazard: bool = False
+    hazard_cap: int = 8  # at most this many types (the stream's own vocabulary, no field names)
     # DEC-654: Armijo cadence. 1 (default) = the historical per-step accept/revert test:
     # two extra no_grad forwards per optimizer step (loss0 before, loss1 after). k > 1 runs
     # the test every k-th step and accepts unconditionally on the others, amortising 2 of the
