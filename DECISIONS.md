@@ -13109,3 +13109,59 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     own equivalence proofs were green (byte-identical receipts) while a *different* module's
     import broke. Equivalence tests cover values, not the public API surface; the chain's
     `exit=` line is what caught it.
+
+- **DEC-678 (research deep dive — what the field does for universal user representations, and the ideas it yields; operator request 2026-11-25).**
+  - **WHAT WE ARE BUILDING, PRECISELY.** A task-independent per-user vector from an event stream
+    that is (a) predictive of behaviour, (b) transferable to unseen tasks, (c) sufficient/minimal,
+    and (d) beats simple baselines. Our measurements say the state carries identity (R² 0.997 for
+    365-day behaviour) but not phase (0.561 for 7-day), and hand recency beats it.
+  - **WHAT THE LITERATURE SAYS (four clusters, with the papers that matter).**
+    1. **Universal behavioural profiles.** The RecSys Challenge 2025 (Synerise) is literally our
+       task; every top solution is a HYBRID of a learned sequence embedding and a handcrafted
+       statistical vector (RFM, 7/30-day counts, entropy), and the #2 solution used a GRU
+       autoencoder with last+mean pooling (Klenitskiy et al., arXiv 2508.07748). "Beyond
+       Aggregation" (RecSys'25) fuses hand features with an HSTU trunk. **Implication: our
+       200-dim hybrid object matches published SOTA practice; holding the frozen encoder to
+       "beat the hand features" is STRICTER than the field's own standard.**
+    2. **Temporal point processes (TPP).** Next-event timing is a conditional-intensity problem;
+       SOTA models the inter-event distribution directly (mixture of log-normals, "Decomposable
+       Transformer Point Processes", NeurIPS'24; "Intensity-Free Learning") and type-aware
+       cross-excitation (multivariate Hawkes, EventFormer 2025). Surveys note density-based models
+       train better than intensity+thinning. **Implication: our hazard objective is an MSE on
+       log-gaps — a crude surrogate; a log-normal mixture NLL and a K×K cross-excitation matrix are
+       the principled versions.**
+    3. **Cross-domain pretraining.** FIM-PP (arXiv 2509.24762) pretrains a transformer on a
+       distribution of synthetic Hawkes processes and transfers zero-shot / with quick fine-tuning
+       to real event data; Snapchat's UUM and PeterRec show user representations transfer across
+       surfaces with small adapters. **Implication: a true "foundation" claim wants a pretrained
+       prior + per-stream adaptation, which our doctrine currently forbids ("trained per stream,
+       never cross-applied") — a doctrine decision, not an engineering one.**
+    4. **Future-window supervision.** B2S (Ant Group, arXiv 2506.11053) predicts an automatically
+       constructed embedding of the next time window instead of hand-picked next-token targets, and
+       reports +3.9% AUC and ~99% training throughput over behaviour-vocabulary pretraining.
+       **Implication: our target family is hand-picked; a learned future-window summary is the
+       field's answer.**
+  - **IDEAS, RANKED BY EXPECTED VALUE PER UNIT COST (all fit our measured gaps).**
+    * **I1 (cheap, high) — last+mean pooling of the sequence.** Our served E is the LAST state
+      only; every RecSys'25 top solution pools last AND mean. A mean over the sequence is already
+      computable from the existing forward — no retrain, serving-side, ~10 min to test. Directly
+      adds the aggregate/phase information the last state smooths away.
+    * **I2 (cheap, high) — a proper TPP likelihood for hazard.** Replace MSE-on-log-gap with a
+      log-normal mixture NLL (mean, scale, mixture weight heads). Same target, better-specified
+      loss; literature standard. One objective change + one retrain.
+    * **I3 (cheap, medium) — cross-type excitation.** A K×K matrix of "type j precedes type k"
+      learned in the hazard head, i.e. multivariate Hawkes. Cheap, interpretable, and it is
+      exactly the purchase-after-view structure we fail on.
+    * **I4 (medium) — B2S-style future-window target.** A teacher embedding of the next window
+      (fixed target encoder) replaces hand-picked next-token targets; the state must summarise the
+      FUTURE, not the past.
+    * **I5 (medium) — long-horizon evaluation and targets.** Report type-NLL for the next 1 AND
+      next-k events, and time-NLL/RMSE — the TPP-standard pair. Guards against over-fitting the
+      single next event.
+    * **I6 (strategic, doctrine) — synthetic-process pretraining + per-stream adaptation**
+      (FIM-PP pattern). The only route to a claim of a *foundation* model rather than a per-stream
+      fit. Requires changing the "trained per stream, never cross-applied" doctrine.
+  - **WHAT I AM DOING FIRST.** I1 (serving-side, no retrain, tests the phase hypothesis from the
+    readout side), then I2+I3 as one hazard upgrade, then I5 so the next claims are measured at
+    two horizons. I6 is queued for an operator decision because it changes the project's own
+    definition of a foundation model.
