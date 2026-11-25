@@ -13031,3 +13031,20 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     `return_ratio`, `rfm` are dead weight (removing them improves the aggregate by ≤0.0009).
     `shape` alone breaks `email_send` by +0.1289 — the learned state is the weakest block for
     next-event, which is the same "blob" story `eff_rank` 2.649 has been telling.
+
+- **DEC-675 (the HSTU-style relative-time bias — implemented, and the first run abandoned for cost; the bias is now built once per forward).**
+  - **WHAT IT IS.** Our looped trunk receives `dt` (log1p seconds between events) but never used it in
+    attention, so relative time was invisible to the architecture — the same gap HSTU fills with its
+    `rab` term (Zhai et al. 2024, "Actions Speak Louder than Words"). Added a learned bias table over
+    `log1p(|t_q − t_k|)` (32 buckets, data-derived upper edge), added to the attention logits,
+    **zero-initialised** so current behaviour is preserved exactly and the trunk learns the bias
+    (verified: nonzero gradient in all 32 buckets; 9/9 trunk contract tests pass).
+  - **THE COST ERROR (measured, disclosed).** The first implementation built the (B,T,T) gap /
+    bucketise / gather **per block**, i.e. 4× per forward, and 3 forwards per optimizer step
+    (Armijo). The 5000-customer run passed **43 minutes without reaching products** (the plain
+    looped trunk took 1069 s of steps). It was **stopped**; no verdict is read from it. The bias
+    matrix depends only on `tpos` and one shared table, so it is now built **once per forward** and
+    passed to all three blocks — mathematically identical, ~4× less (B,T,T) work.
+  - **STATUS.** The axis is implemented and its correctness is pinned by tests, but it is
+    **unmeasured**: the re-run happens after the mandatory re-stamp (the served object changed in
+    DEC-673, so certification comes first).
