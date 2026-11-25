@@ -13048,3 +13048,16 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **STATUS.** The axis is implemented and its correctness is pinned by tests, but it is
     **unmeasured**: the re-run happens after the mandatory re-stamp (the served object changed in
     DEC-673, so certification comes first).
+
+- **DEC-675 addendum A (CORRECTION — the 43 minutes was data preparation under contention, not the time bias).**
+  - The abandoned run's own log shows it had just reached `[health]` / `[distill]` / `[scale]` /
+    `phase=pre_train` when it was stopped: it had spent ~40 minutes in SEQUENCE CONSTRUCTION, not in
+    attention. The box was running four agent workstreams plus two full 8-worker test suites at the
+    time. DEC-675's attribution ("the bias was built 4× per forward, so the trunk doubled its wall
+    clock") is **not supported by the evidence** and is withdrawn here rather than left standing.
+  - What remains true: the bias WAS built per block (4×) and is now built once per forward; that is
+    a correct optimisation on its own merits, and it is mathematically identical (the matrix depends
+    only on `tpos` and one shared table). It is not, however, the explanation for that run's cost.
+  - The real lesson is the scheduling one from DEC-666 addendum: **never run a training job while a
+    swarm or a test suite owns the CPU.** The measurement will be re-run on a quiet box, which also
+    makes it comparable.
