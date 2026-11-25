@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "behavior_hash": "e1646612b29976c2",
-    "command": "measure_block_serving.py --products looking_glass/artifacts/cfm_v2k_vf2_port --demo looking_glass/artifacts/demo_v2",
-    "generated_at": "2026-11-25T22:36:10+00:00",
-    "git_commit": "082f995cddd753d45889b43b69eaeade407337f1",
+    "behavior_hash": "ad8ffdea0e322010",
+    "command": "measure_block_serving.py --products looking_glass/artifacts/cfm_v2k_vf2_port --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_block_serving.json",
+    "generated_at": "2026-11-25T23:36:58+00:00",
+    "git_commit": "efd1b0557542540deadaa995c775ec66b11d0600",
     "producer": "measure_block_serving.py"
   },
   "arms": {
@@ -251,7 +251,7 @@
     "registry_sha256": "0b12d1ace0f0151e",
     "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
   },
-  "seconds": 10.2,
+  "seconds": 8.1,
   "sensitivity_counter_weight": {
     "0.5": 0.277695,
     "1.0": 0.277695,

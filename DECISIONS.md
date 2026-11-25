@@ -13095,3 +13095,17 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     scaling, block equalisation, balanced logistic, stacking), the GBM diagnostic showed the linear
     head is at its ceiling, and block ablation showed no block matters. The remaining deficit is in
     what the STATE represents, and the diagnostic names it exactly: phase/hazard.
+
+- **DEC-677 (a real break caught by the chain: the parallel refactor removed a public function another producer imports).**
+  - P4 split `measure_input_law.check_renamed_end_to_end` into `_prepare_*` + `_train_*` so the CPU
+    half could run in the prep pool. That removed the public name, and
+    `measure_construction_law` — which imports it — died with
+    `ImportError: cannot import name 'check_renamed_end_to_end'` inside the certification chain
+    (`[B/construction] exit=1 1.1s`), leaving 6 rows UNKNOWN.
+  - Fix: the two-phase form stays the internal path; a thin `check_renamed_end_to_end` wrapper
+    restores the contract by deriving the batch budget exactly as `main` does (`derive_batch` on
+    the prepared context). One source of truth, both callers work.
+  - **Process note:** this is why the chain must run after a swarm, not during one — the swarm's
+    own equivalence proofs were green (byte-identical receipts) while a *different* module's
+    import broke. Equivalence tests cover values, not the public API surface; the chain's
+    `exit=` line is what caught it.

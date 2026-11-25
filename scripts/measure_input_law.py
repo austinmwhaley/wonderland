@@ -307,6 +307,22 @@ def _train_new_field_ingested(ctx: dict, budget: dict) -> dict:
 # --------------------------------------------------------------------------- S2 checks
 
 
+def check_renamed_end_to_end(data: Path) -> dict:
+    """Single-call wrapper for callers that just want the check (measure_construction_law).
+
+    DEC-677: the parallel refactor split this into _prepare_* + _train_* (so the CPU half can
+    run in the prep pool and the GPU spike in the train pool). That left the public name gone,
+    and `measure_construction_law` — which imports it — died with an ImportError inside the
+    certification chain. The two-phase form stays the internal path; this wrapper preserves the
+    old contract for external callers by deriving the batch budget exactly as `main` does.
+    """
+    from looking_glass.autotune import derive_batch
+
+    ctx = _prepare_renamed_end_to_end(data)
+    batch, receipt = derive_batch(ctx["n_seqs"], ctx["seq_len"])
+    return _train_renamed_end_to_end(ctx, {"batch": batch, "receipt": receipt})
+
+
 def check_unseen_value_path(data: Path) -> dict:
     """Frozen schema must encode novel values without crash, NaN, or vocab re-derivation."""
 
