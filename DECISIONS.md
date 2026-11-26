@@ -13621,3 +13621,25 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     −0.0452 encoder-only). The deterministic blocks add nothing measurable on this stream.
   - **Honest reading.** The CI barely differs from the served object's, so the deterministic blocks
     are not harmful but are not load-bearing either; the foundation value lives in the learned state.
+
+- **DEC-707 (host-side batch prefetch: 3.5% measured, correctness preserved — the win is SMALL, not 2x).**
+  - **WHAT WAS CHANGED (looking_glass/cfm_training.py, +256/−48, one file).** `_collate` split into
+    `_collate_host` (pure numpy, host-only) + `_collate_to_device` (the per-field transfers); a
+    double-buffered `_BatchPrefetch` builds the NEXT step's host batch on a background thread while
+    the GPU is busy with the current one. The rng draw stays in the MAIN thread (shared stateful
+    object) so the draw sequence is identical to the historical loop; at most one build in flight;
+    build errors re-raise in the main thread; `LG_NO_PREFETCH=1` falls back to the inline path.
+    The Armijo evals (loss0/loss1) reuse the pre-built device tensors (values identical).
+  - **CORRECTNESS (measured).** DEC-659 equivalence test 5/5; prefetched batch vs fresh build
+    bit-identical; 127/127 state_dict tensors identical vs the original code; rng draw sequence
+    identical across 3 calls with carry-over; LG_NO_PREFETCH=1 kill switch verified.
+  - **MEASURED SPEED (real stream, 400 steps, same config, A/B back-to-back).** prefetch 0.5051 s/step
+    (202.0 s) vs inline 0.5234 s/step (209.4 s) — **~3.5%, not the 2x the CPU-side wait suggests.**
+    Both still print "enqueue-bound" (enqueue median 0.4567/0.4641 vs s_per_step 0.5051/0.5234).
+  - **WHY SMALL.** The numpy build is moved off the critical path, but the GPU work per step
+    (~0.1–0.2 s at batch=16) is SHORTER than the build (~0.42 s), so the background thread is always
+    behind and `consume()` still waits. The wall clock per step ≈ max(GPU work, build) — the build
+    dominates either way. The real fix is more GPU work per CPU-side step (bigger batch) or a
+    cheaper build (vectorizing the per-sequence Python loop), not more prefetch.
+  - **Honest bottom line.** Correct, honest, keep — but do NOT record it as a 2x win. The
+    enqueue-bound diagnosis (0.42 s CPU vs 0.46 s step) is still the binding constraint.

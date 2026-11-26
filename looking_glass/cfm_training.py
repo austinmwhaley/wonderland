@@ -6,6 +6,8 @@ import copy
 import json
 import math
 import os
+import queue
+import threading
 import time
 from dataclasses import asdict
 from datetime import datetime, timezone
@@ -371,6 +373,17 @@ def train_cfm(cfg: CFMConfig):
     tr_idx, val_idx = _val_split(len(a_seqs), cfg.seed)
     rng = np.random.default_rng(cfg.seed)
 
+    # Double-buffered host-side batch prefetch (DEC: training-loop CPU-side wait).
+    # The next batch's numpy build runs on a background thread while the GPU is busy
+    # with the current step; the rng draw stays in the main thread (shared stateful
+    # object) so the draw sequence is identical to the historical loop. Set
+    # LG_NO_PREFETCH=1 to fall back to the inline build.
+    _pipe = (
+        None
+        if os.environ.get("LG_NO_PREFETCH") == "1"
+        else _BatchPrefetch(rng, tr_idx, a_seqs, vocab, int(cfg.batch))
+    )
+
     use_amp = device.type == "cuda"
     # A3: bf16 (default) has fp32 range -> no loss scaling; fp16 needs the GradScaler.
     _amp_dtype = (
@@ -462,10 +475,14 @@ def train_cfm(cfg: CFMConfig):
             )
             loss_scales[k] = max(loss_scales[k], 1e-8)  # documented floor
 
-    def _eval_loss(b):
+    def _eval_loss(b, t=None, items=None):
         # seeded training-loss evaluation (identical stochastic draws) for the
         # Armijo comparison: monotone descent on the REAL objective.
+        # With `t` (pre-built device batch) + `items` (pre-built), the Armijo eval
+        # reuses the prefetched batch — the values are identical to rebuilding.
         torch.manual_seed(0)
+        if items is None:
+            items = [a_seqs[i] for i in b]
         with (
             torch.no_grad(),
             torch.autocast(device_type=device.type, dtype=_amp_dtype, enabled=use_amp),
@@ -473,10 +490,11 @@ def train_cfm(cfg: CFMConfig):
             tl, il, _h = _loss_split(
                 model,
                 vocab,
-                [a_seqs[i] for i in b],
+                items,
                 cfg,
                 weights=balancer.weights(),
                 scales=loss_scales,
+                t=t,
             )
         return float((tl + il).detach())
 
@@ -518,12 +536,30 @@ def train_cfm(cfg: CFMConfig):
     def train_step(n):
         nonlocal _step_i
         _t_call = _t_step()
+        # First call of the run: nothing in flight yet — kick off the prefetch for
+        # this step. On later calls the pending batch from the previous call's last
+        # step is already in flight, so this is a no-op.
+        if _pipe is not None and not _pipe.pending():
+            _pipe.issue()
         for _ in range(n):
             _do_armijo = (_step_i % _armijo_every) == 0
             _step_i += 1
             _t0 = _t_step()
-            b = rng.choice(tr_idx, size=min(cfg.batch, len(tr_idx)), replace=False)
-            items = [a_seqs[i] for i in b]
+            if _pipe is not None:
+                # Consume the prefetched host batch (waits only if the background
+                # build has not finished yet); the device transfer stays in the
+                # main thread so the step-time receipts keep honest numbers.
+                b, items, host = _pipe.consume()
+                t = _collate_to_device(host, device)
+                # Prefetch the NEXT step's host-side work while the GPU is busy
+                # with this one. The rng draw happens here (main thread, same
+                # order as the historical loop); the numpy build runs in the
+                # background thread.
+                _pipe.issue()
+            else:
+                b = rng.choice(tr_idx, size=min(cfg.batch, len(tr_idx)), replace=False)
+                items = [a_seqs[i] for i in b]
+                t = None
             # DEC-654: set_to_none=True replaces ~18.6k `aten::fill_` calls per step (a zero
             # write into every parameter gradient) with a pointer reset. Backward allocates the
             # gradients afresh either way, so the math is unchanged.
@@ -541,11 +577,11 @@ def train_cfm(cfg: CFMConfig):
             # the training forward still starts at the state a seeded eval forward leaves
             # behind (checked against the old order by step-loss trace, DEC-423).
             if _do_armijo:
-                loss0 = _eval_loss(b)
+                loss0 = _eval_loss(b, t=t, items=items)
                 theta0 = [p.detach().clone() for p in params]
             with torch.autocast(device_type=device.type, dtype=_amp_dtype, enabled=use_amp):
                 task_loss, inv_loss, h = _loss_split(
-                    model, vocab, items, cfg, weights=balancer.weights(), scales=loss_scales
+                    model, vocab, items, cfg, weights=balancer.weights(), scales=loss_scales, t=t
                 )
             # DEC-518: no geometry governor term. Rank is measured and graded
             # (parallel analysis at matched n), never forced by a spectrum penalty.
@@ -579,7 +615,7 @@ def train_cfm(cfg: CFMConfig):
                 scaler.update()
             _lr = float(opt.param_groups[0]["lr"])
             if _do_armijo:
-                loss1 = _eval_loss(b)
+                loss1 = _eval_loss(b, t=t, items=items)
                 if not math.isfinite(loss1) or loss1 > loss0 + 1e-4 * abs(loss0) + 1e-8:
                     with torch.no_grad():  # REVERT + contract, FLOORED at 10% of base
                         for p_, s_ in zip(params, theta0):
@@ -961,15 +997,17 @@ def train_cfm(cfg: CFMConfig):
     return model, vocab, df, keys, split
 
 
-def _collate(seqs, vocab, device):
-    """Pad a batch into dense GPU tensors (Polars already gave us per-group lists).
+def _collate_host(seqs, vocab):
+    """Host-side half of the batch build: every numpy array, NO device contact.
 
-    DEC-659: staged on the HOST in numpy and transferred ONCE PER FIELD. The historical
-    version built a `torch.tensor(..., device=device)` per sequence per field — measured
-    2,688 host->device copies and ~3.2k tensor factories per collate at batch 64, and
-    `_collate` runs ~2.5x per optimizer step (train forward + the Armijo evals + val_metric).
-    That flood, not the model, was the step's binding cost. The values are identical: the
-    same vocab lookups, the same `float -> float32` roundings, the same pad fills.
+    Everything that does not touch the GPU — the vocab lookups, the per-sequence
+    pad/dt/tod arithmetic, the counterfactual-period padding. Built by the
+    background thread of the training loop's double-buffered prefetch (see
+    `_BatchPrefetch`); also used standalone by the plain `_collate` path.
+
+    Returns a dict of numpy arrays plus a `"eff"` entry (or None when the
+    counterfactual RL data is absent). Values are bit-identical to the historical
+    `_collate`: same vocab lookups, same `float -> float32` roundings, same pad fills.
     """
     B = len(seqs)
     T = max(len(s["event_type"]) for s in seqs)
@@ -1018,43 +1056,144 @@ def _collate(seqs, vocab, device):
         mask_np[i, :L] = 1.0
         cut_np[i] = min(L - 1, max(1, int(0.6 * L)))
 
-    def _to(x, dtype):
-        return torch.from_numpy(np.ascontiguousarray(x)).to(device=device, dtype=dtype)
-
-    out = {
-        "et": _to(et_np, torch.long),
-        **{f: _to(a, torch.long) for f, a in attr_np.items()},
-        **{c: _to(a, torch.float32) for c, a in num_np.items()},
-        "num_mask": {c: _to(a, torch.float32) for c, a in num_mask_np.items()},
-        "is_action": _to(is_action_np, torch.float32),
-        "val": _to(val_np, torch.float32),
-        "dt": _to(dt_np, torch.float32),
-        "tod": _to(tod_np, torch.float32),
-        "co": _to(cov_np, torch.float32),
-        "mask": _to(mask_np, torch.float32),
-        "cut": _to(cut_np, torch.long),
-    }
-    # counterfactual period data (RL leg): pad per-customer (action, reward) periods and
-    # their validity mask. Present only when the `effect` objective is active.
+    # counterfactual period data (RL leg): pad per-customer (action, reward) periods
+    # and their validity mask, on the host. Present only when the `effect` objective is active.
+    eff = None
     _a0 = seqs[0].get("eff_act") if seqs else None
     if _a0 is not None:
         K = _a0.shape[1]
         P = max(len(s["eff_act"]) for s in seqs if s.get("eff_act") is not None) if seqs else 0
-        eff_act = torch.zeros(B, P, K, device=device)
-        eff_rew = torch.zeros(B, P, device=device)
-        eff_mask = torch.zeros(B, P, device=device)
+        eff_act_np = np.zeros((B, P, K), dtype=np.float32)
+        eff_rew_np = np.zeros((B, P), dtype=np.float32)
+        eff_mask_np = np.zeros((B, P), dtype=np.float32)
         for i, sq in enumerate(seqs):
             a, r = sq.get("eff_act"), sq.get("eff_rew")
             if a is None:
                 continue
             p = len(r)
-            eff_act[i, :p] = torch.tensor(np.asarray(a, dtype=np.float32), device=device)
-            eff_rew[i, :p] = torch.tensor(np.asarray(r, dtype=np.float32), device=device)
-            eff_mask[i, :p] = 1.0
-        out["eff_act"] = eff_act
-        out["eff_rew"] = eff_rew
-        out["eff_mask"] = eff_mask
+            eff_act_np[i, :p] = np.asarray(a, dtype=np.float32)
+            eff_rew_np[i, :p] = np.asarray(r, dtype=np.float32)
+            eff_mask_np[i, :p] = 1.0
+        eff = {"act": eff_act_np, "rew": eff_rew_np, "mask": eff_mask_np}
+
+    return {
+        "attrs": attr_np,
+        "nums": num_np,
+        "num_mask": num_mask_np,
+        "et": et_np,
+        "is_action": is_action_np,
+        "val": val_np,
+        "dt": dt_np,
+        "tod": tod_np,
+        "co": cov_np,
+        "mask": mask_np,
+        "cut": cut_np,
+        "eff": eff,
+    }
+
+
+def _collate_to_device(host, device):
+    """Device-transfer half of the batch build: the `_to(...)` calls.
+
+    One transfer per field (DEC-659) — the historical version built one
+    `torch.tensor(..., device=device)` per sequence per field. Values are identical.
+    """
+
+    def _to(x, dtype):
+        return torch.from_numpy(np.ascontiguousarray(x)).to(device=device, dtype=dtype)
+
+    out = {
+        "et": _to(host["et"], torch.long),
+        **{f: _to(a, torch.long) for f, a in host["attrs"].items()},
+        **{c: _to(a, torch.float32) for c, a in host["nums"].items()},
+        "num_mask": {c: _to(a, torch.float32) for c, a in host["num_mask"].items()},
+        "is_action": _to(host["is_action"], torch.float32),
+        "val": _to(host["val"], torch.float32),
+        "dt": _to(host["dt"], torch.float32),
+        "tod": _to(host["tod"], torch.float32),
+        "co": _to(host["co"], torch.float32),
+        "mask": _to(host["mask"], torch.float32),
+        "cut": _to(host["cut"], torch.long),
+    }
+    # counterfactual period data (RL leg): one transfer per field.
+    if host["eff"] is not None:
+        out["eff_act"] = torch.from_numpy(np.ascontiguousarray(host["eff"]["act"])).to(device=device)
+        out["eff_rew"] = torch.from_numpy(np.ascontiguousarray(host["eff"]["rew"])).to(device=device)
+        out["eff_mask"] = torch.from_numpy(np.ascontiguousarray(host["eff"]["mask"])).to(device=device)
     return out
+
+
+def _collate(seqs, vocab, device):
+    """Pad a batch into dense GPU tensors (Polars already gave us per-group lists).
+
+    DEC-659: staged on the HOST in numpy and transferred ONCE PER FIELD. The historical
+    version built a `torch.tensor(..., device=device)` per sequence per field — measured
+    2,688 host->device copies and ~3.2k tensor factories per collate at batch 64, and
+    `_collate` runs ~2.5x per optimizer step (train forward + the Armijo evals + val_metric).
+    That flood, not the model, was the step's binding cost. The values are identical: the
+    same vocab lookups, the same `float -> float32` roundings, the same pad fills.
+
+    Split into `_collate_host` (numpy, host-only) + `_collate_to_device` (the `_to(...)`
+    calls) so the training loop can build the next batch on a background thread while the
+    GPU is busy with the current one (see `_BatchPrefetch`).
+    """
+    return _collate_to_device(_collate_host(seqs, vocab), device)
+
+
+class _BatchPrefetch:
+    """Double-buffered host-side batch builder for the training loop.
+
+    The rng draw happens in the MAIN thread — `rng` is a shared stateful object and
+    its draw sequence must match the historical loop exactly (one draw per step, in
+    order). Only the numpy building (`_collate_host` + the items list) runs on a
+    background thread, so the next batch is ready while the GPU is busy with the
+    current step. At most one build is in flight; the caller consumes the oldest
+    before issuing the next.
+
+    The batch built here is bit-identical to the historical inline build: same
+    `rng.choice` (same draw, same order), same items, same `_collate_host`.
+    """
+
+    def __init__(self, rng, tr_idx, a_seqs, vocab, batch_size):
+        self._rng = rng
+        self._tr_idx = tr_idx
+        self._a_seqs = a_seqs
+        self._vocab = vocab
+        self._batch = int(batch_size)
+        self._queue = queue.Queue()
+        self._in_flight = False
+
+    def pending(self):
+        return self._in_flight
+
+    def issue(self):
+        """Draw this step's indices in the MAIN thread, then build the host batch on a
+        background thread. Call at most once per step, and never while a build is in flight."""
+        if self._in_flight:
+            raise RuntimeError("a host batch build is already in flight")
+        b = self._rng.choice(
+            self._tr_idx, size=min(self._batch, len(self._tr_idx)), replace=False
+        )
+        self._in_flight = True
+        threading.Thread(target=self._build, args=(b,), daemon=True).start()
+
+    def _build(self, b):
+        try:
+            items = [self._a_seqs[i] for i in b]
+            host = _collate_host(items, self._vocab)
+            self._queue.put((b, items, host, None))
+        except BaseException as e:
+            self._queue.put((b, None, None, e))
+
+    def consume(self):
+        """Wait for the in-flight build and return (b, items, host). Re-raises any
+        build error in the main thread (the historical failure mode: the build ran
+        inline and raised here)."""
+        b, items, host, err = self._queue.get()
+        self._in_flight = False
+        if err is not None:
+            raise err
+        return b, items, host
 
 
 def _masked_forward(model, vocab, t, cfg, dev):
@@ -1289,21 +1428,30 @@ def _attr_mce(model, y_m1, emb_row, tgt_flat, valid_flat, nv, dev, cfg=None):
     return total / nv
 
 
-def _task_losses(model, vocab, items, cfg, aux: dict | None = None):
+def _task_losses(
+    model, vocab, items, cfg, aux: dict | None = None, t: dict | None = None
+):
+    """Task losses over a batch. `t` (the collated device tensors) may be passed in
+    pre-built (the training loop prefetches the host-side build on a background
+    thread and transfers it here) — the values are identical to collating inline.
+    """
     dev = model._dev()
     _timing_on = os.environ.get("LG_TIMING") == "1"
+    _prebuilt = t is not None
     if _timing_on:
         import time as _time
 
         _t0 = _time.perf_counter()
-    t = _collate(items, vocab, dev)
+    if t is None:
+        t = _collate(items, vocab, dev)
     if _timing_on:
         _t1 = _time.perf_counter()
     x = model.tokens_batch(t)
     y, h = model.encode(t)
     if _timing_on:
         _t2 = _time.perf_counter()
-        print(f"[timing] collate {(_t1 - _t0) * 1000:.0f}ms encode {(_t2 - _t1) * 1000:.0f}ms", flush=True)
+        _collate_ms = "pre-built" if _prebuilt else f"{(_t1 - _t0) * 1000:.0f}ms"
+        print(f"[timing] collate {_collate_ms} encode {(_t2 - _t1) * 1000:.0f}ms", flush=True)
     B, T, _ = y.shape
     # Targets whose NEXT event is an exogenous ACTION are never predicted (the model
     # predicts the next BEHAVIOUR event). Pad targets stay masked too.
@@ -2570,14 +2718,26 @@ def _hazard_types(vocab, cfg) -> list[str]:
     return list(dict.fromkeys(vocab.et))[:cap]
 
 
-def _loss_split(model, vocab, items, cfg, weights: dict | None = None, scales: dict | None = None):
+def _loss_split(
+    model,
+    vocab,
+    items,
+    cfg,
+    weights: dict | None = None,
+    scales: dict | None = None,
+    t: dict | None = None,
+):
     """(task_loss, invariant_loss) — the two PCGrad groups (v4.2, DEC-031).
 
     Task = the self-supervised predictive skills. Invariant = the structural
     geometry/continuity priors (GEOMETRY_FAMILY + `trajectory`). The invariant
     group is projected orthogonally to the task gradient when they conflict, so
-    structural constraints can never pull down predictive learning."""
-    T_, h = _task_losses(model, vocab, items, cfg)
+    structural constraints can never pull down predictive learning.
+
+    `t` may be a pre-built collated batch (the training loop prefetches the
+    host-side build and transfers it in the main thread); the values are
+    identical to collating inline."""
+    T_, h = _task_losses(model, vocab, items, cfg, t=t)
     inv = set(GEOMETRY_FAMILY) | {"trajectory"}
     task_T = {k: v for k, v in T_.items() if k not in inv}
     inv_T = {k: v for k, v in T_.items() if k in inv}
