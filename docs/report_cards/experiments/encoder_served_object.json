@@ -1,19 +1,19 @@
 {
   "_meta": {
-    "behavior_hash": "ae8061a48f9d41c2",
+    "behavior_hash": "ffa615f80352e749",
     "command": "measure_served_object.py --products looking_glass/artifacts/cfm_v2k_vf2 --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_served_object.json",
-    "generated_at": "2026-11-26T04:03:46+00:00",
-    "git_commit": "ea5e744b2c9144c7721389bfd1b6fc366e26791e",
+    "generated_at": "2026-11-26T05:49:25+00:00",
+    "git_commit": "59207a43894dd3249bbbe0174a955712fd203a2a",
     "producer": "measure_served_object.py"
   },
   "arms": {
     "exact_counter": {
       "dim": 39,
-      "future_geometry": 0.175514,
+      "future_geometry": 0.175517,
       "future_geometry_n": 1485,
       "future_geometry_pairs": 1101870,
       "n": 1485,
-      "persona_geometry": 0.196488,
+      "persona_geometry": 0.196482,
       "persona_geometry_n": 1485,
       "persona_geometry_pairs": 1101870,
       "segment_ari": -0.000134
@@ -152,11 +152,11 @@
     },
     "shape_served": {
       "dim": 272,
-      "future_geometry": 0.110825,
+      "future_geometry": 0.110826,
       "future_geometry_n": 1485,
       "future_geometry_pairs": 1101870,
       "n": 1485,
-      "persona_geometry": 0.092779,
+      "persona_geometry": 0.092774,
       "persona_geometry_n": 1485,
       "persona_geometry_pairs": 1101870,
       "segment_ari": -0.001128
@@ -181,7 +181,7 @@
   "linear_access": {
     "arms": {
       "exact_counter": {
-        "mean_r2": 0.405777,
+        "mean_r2": 0.405791,
         "n_fields": 11
       },
       "ledger_full": {
@@ -233,7 +233,7 @@
         "n_fields": 11
       },
       "shape_served": {
-        "mean_r2": 0.486529,
+        "mean_r2": 0.486528,
         "n_fields": 11
       }
     },
@@ -252,7 +252,7 @@
     "shape_served",
     "path_a"
   ],
-  "seconds": 199.6,
+  "seconds": 20.5,
   "validation": {
     "future_fields": [
       "x0",

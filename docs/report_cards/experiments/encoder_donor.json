@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "behavior_hash": "ae8061a48f9d41c2",
+    "behavior_hash": "ffa615f80352e749",
     "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_donor.py --products looking_glass/artifacts/cfm_v2k_vf2_c32rvd --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_donor.json",
-    "generated_at": "2026-11-26T03:42:24+00:00",
-    "git_commit": "ea5e744b2c9144c7721389bfd1b6fc366e26791e",
+    "generated_at": "2026-11-26T05:47:30+00:00",
+    "git_commit": "59207a43894dd3249bbbe0174a955712fd203a2a",
     "producer": "measure_donor.py"
   },
   "combined_protocol": "v2 (DEC-594): table_E = mean(table ridge, E ridge) \u2014 a fixed ensemble of the two fitted heads, no weights fit on B; the v1 hstack(fair,E) arm is recorded alongside as table_E_hstack",
@@ -102,7 +102,7 @@
       "table_seq_E": 0.4449639975661983
     }
   },
-  "seconds": 14.8,
+  "seconds": 5.5,
   "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899",
   "targets": {
     "y_churn_90": {
@@ -123,9 +123,9 @@
       "table_E_hstack": 0.7534317089910775
     },
     "y_orders_90": {
-      "E": 0.6215572983843491,
-      "ci_hi": 0.022923281550929472,
-      "ci_lo": 0.0051547897390851775,
+      "E": 0.6215572983843525,
+      "ci_hi": 0.02292328155092986,
+      "ci_lo": 0.005154789739088936,
       "degenerate": false,
       "destroyed": -0.01921892468901021,
       "fair": 0.6046734029409124,
@@ -135,25 +135,25 @@
       "random": -0.01627829456394503,
       "raw": 0.6046734029409124,
       "table": 0.6046734029409124,
-      "table_E": 0.6171730702487876,
-      "table_E_ensemble": 0.6171730702487876,
+      "table_E": 0.6171730702487892,
+      "table_E_ensemble": 0.6171730702487892,
       "table_E_hstack": 0.5943222870852911
     },
     "y_value_90": {
-      "E": 0.6095545349527391,
-      "ci_hi": 0.025374728774571486,
-      "ci_lo": 0.0007760160556672141,
+      "E": 0.6095545349527409,
+      "ci_hi": 0.025374728774573474,
+      "ci_lo": 0.0007760160556683299,
       "degenerate": false,
       "destroyed": -0.011858009657787605,
       "fair": 0.5951598499222386,
       "hstack_ci_hi": 0.013444159824380526,
       "hstack_ci_lo": -0.04907729583860513,
       "metric": "r2",
-      "random": -0.025938922203531334,
+      "random": -0.025938922203531556,
       "raw": 0.5951598499222386,
       "table": 0.5951598499222386,
-      "table_E": 0.6054274735436682,
-      "table_E_ensemble": 0.6054274735436682,
+      "table_E": 0.6054274735436691,
+      "table_E_ensemble": 0.6054274735436691,
       "table_E_hstack": 0.5791102125217833
     }
   }
