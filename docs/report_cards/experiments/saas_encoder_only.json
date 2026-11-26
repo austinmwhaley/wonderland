@@ -1,0 +1,100 @@
+{
+  "_meta": {
+    "behavior_hash": "ae8061a48f9d41c2",
+    "command": "measure_encoder_win.py --products /tmp/opencode/saas_full --demo looking_glass/artifacts/saas_synth --head logistic --dims 0:256 --out docs/report_cards/experiments/saas_encoder_only.json",
+    "generated_at": "2026-11-26T03:18:09+00:00",
+    "git_commit": "ac2c98325e2749de273237a2023b67962d335a06",
+    "producer": "measure_encoder_win.py"
+  },
+  "complete": true,
+  "encoder_win": {
+    "beats_gram1": null,
+    "beats_unigram": true,
+    "calibration": "none",
+    "calibration_weights": null,
+    "ci_hi": -0.018493976798092695,
+    "ci_lo": -0.04467022210591464,
+    "classes": [
+      "cancel",
+      "downgrade",
+      "feature_use",
+      "login",
+      "renewal",
+      "ticket",
+      "upgrade"
+    ],
+    "classes_excluded": [
+      "cancel"
+    ],
+    "complete": true,
+    "head": "logistic",
+    "logistic_C": 0.03,
+    "n_A": 3170,
+    "n_B_rows": 1370,
+    "n_customers": 5000,
+    "nll_base": 1.171372,
+    "nll_enc": 1.139983,
+    "paired_ci_enc_minus_base": [
+      -0.04467022210591464,
+      -0.018493976798092695
+    ],
+    "per_class_n_A": {
+      "cancel": 5,
+      "downgrade": 18,
+      "feature_use": 1742,
+      "login": 908,
+      "renewal": 168,
+      "ticket": 307,
+      "upgrade": 27
+    },
+    "per_class_n_B": {
+      "downgrade": 4,
+      "feature_use": 729,
+      "login": 406,
+      "renewal": 85,
+      "ticket": 128,
+      "upgrade": 18
+    },
+    "per_class_nll_base": {
+      "downgrade": 5.621916,
+      "feature_use": 0.541914,
+      "login": 1.361014,
+      "renewal": 2.752566,
+      "ticket": 2.502021,
+      "upgrade": 4.468776
+    },
+    "per_class_nll_enc": {
+      "downgrade": 5.35731,
+      "feature_use": 0.591963,
+      "login": 1.240984,
+      "renewal": 2.712372,
+      "ticket": 2.285337,
+      "upgrade": 4.549554
+    },
+    "recent_k": 0,
+    "served_object": "frozen bank embedding (256 dims)",
+    "subset": {
+      "dims": [
+        0,
+        256
+      ],
+      "width": 256
+    },
+    "temperature": 1.0,
+    "temperature_fit_on": "not fit (no post-hoc calibration applied this run)"
+  },
+  "kind": "encoder_win",
+  "population": {
+    "demo_customers": 5000,
+    "match": true,
+    "products_n_customers": 5000,
+    "served_embeddings": 5000
+  },
+  "products": {
+    "path": "/tmp/opencode/saas_full",
+    "registry_sha256": "0097e79f17ab1917",
+    "tag": "0.11.0r837320-b32d256e3lr1e-02oeb09a945"
+  },
+  "protocol": "DEC-635: the multinomial logistic head (the adopted consumer, DEC-649) on the frozen bank embedding must beat the pooled 1-gram baseline on the customer event stream. The head is fit on split A (70% of customers) and scored on split B, with the head's own categorical likelihood (no post-hoc temperature); the paired bootstrap CI (2000 resamples) of (nll_enc - nll_base) must exclude 0. The outcome: the encoder is a foundation, not a green receipt.",
+  "seconds": 77.1
+}

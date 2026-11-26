@@ -13349,3 +13349,13 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     one. What it does NOT show is a large margin or that the hand blocks generalise.
   - **RECEIPTS.** `docs/report_cards/experiments/saas_encoder_win.json` (served) and
     `saas_encoder_only.json` (shape slice), both stamped by the producer.
+
+- **DEC-690 addendum A (canonical receipt numbers — the encoder-only arm is marginally BETTER than the served object on the new stream).**
+  The ad-hoc slice reported in DEC-690 (1.149135) used no C-selection/temperature; the STAMPED
+  producer receipt (`saas_encoder_only.json`, the frozen protocol) reads:
+  * served object: `nll 1.141141`, margin **−0.030231**, CI **[−0.04423, −0.01718]**
+  * encoder alone (shape 0:256): `nll 1.139983`, margin **−0.031389**, CI **[−0.04467, −0.01849]**
+  So on the SaaS stream the learned state alone is **0.0012 nats better** than the full served
+  object — the hand blocks are not merely neutral there, they are very slightly negative. That
+  strengthens the reading: recency/response statistics are a domain-specific aid, not a universal
+  one, and the transferable signal is in the learned state.
