@@ -13230,3 +13230,25 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     from three layers at once.
   - **RESUME.** Work restarts only through `safe_run.py`, therefore one heavy job at a time by
     construction.
+
+- **DEC-682 (the freeze was MEMORY, not CPU — the guard now enforces a per-job ceiling; operator report: YouTube and typing frozen).**
+  - **MEASURED CAUSE.** When the freeze recurred, `free -g` showed **used 118/121 GB, available
+    2 GB** — not a CPU problem. The three orphaned `joblib.external` workers from the killed chain
+    were holding ~2.5 GB each, and the chain's parallel producers had pushed the shared unified
+    pool to within 2 GB of exhaustion. The LLM server holds ~60 GB of the same pool; a browser
+    entering that situation swaps and freezes. DEC-681's CPU quota was irrelevant to it.
+  - **THE GUARD, MEMORY-SIDE (mechanical).**
+    * `DEFAULT_JOB_MAX_GB = 12` — a per-JOB ceiling applied by default, independent of the 32 GB
+      project slice (raise explicitly with `--max-gb` when a run needs more). With the LLM's
+      current footprint this keeps >40 GB available.
+    * `DEFAULT_FLOOR_GB` 8 → **16** (a job now stops 16 GB short of the pool, not 8).
+    * `compute_policy.jobs()` is now **memory-aware**: workers ≤ free_GiB // 6 as well as ≤ 4 and
+      ≤ cores, so on a tight box the pool shrinks to 1 instead of starving the machine.
+    * `safe_run` exports `OMP/OPENBLAS/MKL/NUMEXPR/POLARS_MAX_THREADS=2` and `LG_JOBS=2` to the
+      child unless set — four workers × a 20-thread BLAS pool was 80 threads on 20 cores.
+    * `CPU_QUOTA_FRACTION` 0.5 → **0.25** (5 of 20 cores) with `Nice=10`.
+  - **ORPHANS.** Killing the chain left its `joblib.external` workers alive, each holding GBs; the
+    launcher now holds the one-job flock, so a kill must take the process GROUP. Found and killed
+    all three; available memory returned 2 → **54 GB** immediately.
+  - **STATE.** Nothing is running. The card is stale (the chain was killed twice mid-run); it is
+    not called green. The records stand on their own receipts (1.142094 served / 1.221320 encoder).

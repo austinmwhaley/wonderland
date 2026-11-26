@@ -48,7 +48,16 @@ MIN_CAP_GB = 1.0
 
 #: principle-ok: system floor from the operator's policy (LLM server keeps what it needs, the
 #: system keeps 8 GB, the job gets the remainder). The default; `--floor-gb` overrides per run.
-DEFAULT_FLOOR_GB = 8.0
+#: DEC-682: raised from 8 to 16 GB. The box is a UNIFIED pool shared with the LLM server and the
+#: operator's desktop; an 8 GB floor let a job run until MemAvailable hit 2-4 GB and the browser
+#: froze (measured 2026-11-25: used 118/121 GB, available 2 GB). A job now stops 16 GB short.
+DEFAULT_FLOOR_GB = 16.0
+
+#: DEC-682: a per-JOB ceiling, independent of the 32 GB project slice. The slice is the project's
+#: hard boundary; this is the politeness budget for one job while the LLM server holds ~60 GB of
+#: the same unified pool. 12 GB keeps >40 GB available for the desktop; raise it explicitly with
+#: `--max-gb` when a run genuinely needs more.
+DEFAULT_JOB_MAX_GB = 12.0
 
 #: The project's boundary (DEC-440): a slice with ONE memory ceiling that every job shares, so
 #: the guarantee is a property of the project rather than of each launch being disciplined. It is
@@ -61,7 +70,7 @@ DEFAULT_SLICE = "wonderland.slice"
 #: froze. Memory was never the constraint; contention was. These are policy, not tuning knobs.
 HEAVY_LOCK = "/tmp/wonderland-heavy.lock"
 LOAD_PER_CORE_MAX = 0.35  # refuse to START above this; leaves room for the LLM + desktop
-CPU_QUOTA_FRACTION = 0.5  # a heavy job may use at most half the cores, enforced by systemd
+CPU_QUOTA_FRACTION = 0.25  # DEC-682: at most a quarter of the cores (5 of 20) — measured
 
 #: Set on a child launched by this launcher so a nested invocation does not deadlock on the lock.
 _HEAVY_ENV = "WONDERLAND_HEAVY_HELD"
@@ -210,6 +219,8 @@ def resolve_cap(
     """
     sliced = slice_cap_gb(slice_name) if slice_name else None
     leaf = cgroup_leaf_cap_gb()
+    if max_gb is None:
+        max_gb = DEFAULT_JOB_MAX_GB
     derived, ok_derived, why_derived = plan(mem_available_gb(), floor_gb, max_gb)
     cands = [(v, f"slice {slice_name} MemoryMax") for v in [sliced] if v]
     cands += [(v, "this process's cgroup limit") for v in [leaf] if v]
@@ -405,14 +416,29 @@ def main(argv: list[str] | None = None) -> int:
             flush=True,
         )
 
+    # DEC-682: cap BLAS/OpenMP threads for the child. Four joblib workers each spawning a
+    # 20-thread BLAS pool is 80 threads on a 20-core box — the other half of the freeze. Set
+    # only when the operator has not chosen a value.
+    child_env = dict(os.environ)
+    for var in (
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "MKL_NUM_THREADS",
+        "NUMEXPR_NUM_THREADS",
+        "POLARS_MAX_THREADS",
+    ):
+        child_env.setdefault(var, "2")
+    child_env.setdefault("LG_JOBS", "2")
+
     if mechanism.startswith("rlimit"):
         limit = int(cap * 2**30)
         rc = subprocess.run(
             cmd,
+            env=child_env,
             preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_AS, (limit, limit)),
         ).returncode
     else:
-        rc = subprocess.run(run_argv).returncode
+        rc = subprocess.run(run_argv, env=child_env).returncode
 
     if lock is not None:
         lock.close()  # releases the one-heavy-job lock for the next caller

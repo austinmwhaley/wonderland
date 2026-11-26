@@ -36,12 +36,31 @@ import os
 MAX_DEFAULT_JOBS = 4
 
 
+def _mem_available_gb() -> float:
+    try:
+        for line in open("/proc/meminfo"):
+            if line.startswith("MemAvailable:"):
+                return float(line.split()[1]) / (1024 * 1024)
+    except OSError:
+        pass
+    return 0.0
+
+
 def jobs() -> int:
-    """Worker count for independent CPU fits. LG_JOBS overrides; default min(4, cores)."""
+    """Worker count for independent CPU fits.
+
+    LG_JOBS overrides. Otherwise the default is capped by BOTH cores and FREE MEMORY: each
+    worker can hold a multi-GB frame, and this box shares one unified pool with the LLM server
+    and the operator's desktop. Measured 2026-11-25: four workers at ~2.5 GB each drove
+    MemAvailable to 2 GB and the desktop froze (DEC-682) — so a worker needs ~6 GB of headroom,
+    and when memory is tight the pool shrinks instead of starving the machine.
+    """
     env = os.environ.get("LG_JOBS")
     if env:
         return max(1, int(env))
-    return max(1, min(MAX_DEFAULT_JOBS, os.cpu_count() or 2))
+    cores = os.cpu_count() or 2
+    by_mem = max(1, int(_mem_available_gb() // 6))
+    return max(1, min(MAX_DEFAULT_JOBS, cores, by_mem))
 
 
 def polars_engine():
