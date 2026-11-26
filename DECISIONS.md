@@ -13570,3 +13570,23 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     7. **Headroom** — every run beats the best record or records a negative once.
   - **CONFLICTS.** When maxims collide, the existing conflict order applies (Robust → Adaptive →
     Universal → Lawful → Efficient → Honest) and the DEC must record which one was sacrificed.
+
+- **DEC-704 (the real stream: the encoder beats the 1-gram — 1.5042 vs 1.5495, CI [−0.0621, −0.0283], n_B=1498).**
+  - **WHAT WAS MEASURED.** Trained the SSM encoder on the real store `data/duckdb/customer_event_stream.parquet`
+    (12.4 M events, 120 k customers, 8 event types) — through the SAMPLE ladder (DEC-701/702):
+    `--customers 5000` → ~15 000 sampled customers (hash threshold 125002/1e6), dim=256, batch=16,
+    seq_len=256, anchors=6, lr=3e-4, armijo_every=4, 2 282 steps in 1 057.81 s at a 27.07 GB derived
+    cap (cap 28 GB → cgroup clamp 27.07). The 1 k/2 000-customer rungs OOM'd at the 20 GB cap
+    (pre-train peak 17.11–20.85 GB); the cap was raised to 28 GB (the project slice allows 32).
+  - **GATE (DEC-635, head=logistic, no temperature, paired bootstrap CI, 2 000 resamples).**
+    Served nll_enc=1.504209 vs nll_base=1.5495 → **beats_unigram=True**, paired CI
+    **[−0.0621, −0.0283]** (excludes 0), n_B_rows=1498, n_customers=5000 (self-consistent demo).
+  - **PER-CLASS HONESTY.** The encoder wins on page_view (0.955→0.812), search (2.383→2.272),
+    product_view (1.770→1.720), add_to_cart (2.100→2.077), customer_signup (4.660→3.962),
+    order_returned (5.683→4.690) — and **LOSES on order_placed** (1.514→1.962), the biggest class.
+    The aggregate is driven by the smaller classes; order_placed is the honest weak point.
+  - **LIMITS.** The demo is the 5 000-customer sample the products were trained on (not the
+    full 120 k population); the population-sized read is refused by the DEC-702 guard. The
+    comparison is encoder vs a *customer-level* 1-gram — the same comparator family as the
+    certified synthetic result, not a claim about the population. 1 k/5 k rungs differ by
+    training budget; the numbers are the 5 k rung.
