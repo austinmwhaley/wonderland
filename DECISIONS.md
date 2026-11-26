@@ -13550,3 +13550,23 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     `--allow-large-sample` is passed, and the refusal prints the implied size and the reason.
     Verified: `--customers 120000` → refused with "implies a ~360000 customer read"; `--customers
     5000` → allowed, `[read] ... sampled ~15000`.
+
+- **DEC-703 (the maximization doctrine — adaptability, dynamism, utilisation, reuse, generality, honesty, headroom, all as binding doctrine; operator direction 2026-11-26: "we need 'maximize adaptability' in doctrine. and 'maximize dynamism'. etc all as doctrine").**
+  - **WHAT WAS ADDED (AGENTS.md §"The maximization doctrine").** Seven maxims, each with an
+    operational definition and the measurement that verifies it:
+    1. **Adaptability** — any stream/schema/vocabulary consumed with **zero code edits**; verified by
+       S1/S2 (renamed schema + new field), the ladder and the SaaS stream; a hardcoded field name or
+       per-domain branch is an adaptability defect.
+    2. **Dynamism** — the state must model change over time (recency, phase, regime, seasonality,
+       drift); the measured deficit is identity R² 0.997 vs phase R² 0.56, and closing it is a
+       first-class objective.
+    3. **Utilisation** — GPU for every model forward/step, cores for independent fits, thread counts
+       per the compute policy, one heavy job at a time; an idle GPU or launch-bound job is a defect.
+    4. **Reuse** — one frozen donor, many consumers; a new consumer is a head, never a retrain.
+    5. **Generality** — the mechanism that applies to every block/stream/schema beats the special
+       case (DEC-592).
+    6. **Honesty** — every maxim is claimed only with a receipt (frozen criterion, paired CI, N,
+       controls); an unmeasurable maxim is a slogan.
+    7. **Headroom** — every run beats the best record or records a negative once.
+  - **CONFLICTS.** When maxims collide, the existing conflict order applies (Robust → Adaptive →
+    Universal → Lawful → Efficient → Honest) and the DEC must record which one was sacrificed.

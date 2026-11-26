@@ -438,6 +438,43 @@ principle is *wrong*. When principles conflict, apply the conflict order
 (**Robust → Adaptive → Universal → Lawful → Efficient → Honest**; Lawful and Robust outrank
 convenience).
 
+### The maximization doctrine (binding — what we are always trying to maximize)
+
+The project is not "build a model"; it is **maximize a set of properties** under the principles.
+Every run should be able to say which of these it moved, and how it was measured. A change that
+improves one while silently costing another must say so (principle 8: axes interact).
+
+1. **Maximize adaptability.** A new stream, schema, vocabulary, numeric set or attribute set must be
+   consumed with **zero code edits** — the pipeline discovers the schema at read time. Adaptability
+   is verified, not asserted: a renamed schema, a new field, and a second domain must all pass
+   without touching production code (`measure_input_law` S1/S2; the ladder and the SaaS stream are
+   the standing demonstrations). A hardcoded field name, a per-domain branch, or a literal width is
+   an adaptability defect.
+2. **Maximize dynamism.** The state must model **change over time**, not just identity: recency,
+   phase, regime, seasonality, drift. Measured: the state decodes a year of behaviour at R² 0.997
+   (identity) but only 0.56 for the last 7 days (phase) — that gap is the dynamism deficit, and
+   closing it is a first-class objective. A static summary that ignores when things happened is a
+   failure of this maxim, however good its aggregate score.
+3. **Maximize utilisation.** Use the hardware: GPU for every model forward and training step,
+   multi-core for independent fits, thread counts set per the compute policy, never two heavy jobs
+   at once. Measured, not assumed — if the GPU is idle or a job is launch-bound, that is a defect to
+   name. (See the compute policy and data-scale sections for the mechanisms.)
+4. **Maximize reuse.** One frozen donor, many consumers: adding a task must not retrain the encoder,
+   and a new consumer must be a simple head on the frozen output. A per-task encoder is a failure of
+   this maxim.
+5. **Maximize generality.** Prefer the mechanism that applies to every block/stream/schema (DEC-592)
+   over the one that fixes a single case. A special case is a bug until proven otherwise.
+6. **Maximize honesty.** Every maxim above is claimed only with a receipt: a frozen criterion, a
+   paired CI, a recorded N and controls. A number that cannot be regenerated is not evidence, and a
+   maxim that cannot be measured is a slogan.
+7. **Maximize headroom, not comfort.** The frontier is the best measured record, and every run must
+   beat it or record a negative once (PROMPT_FORWARD's monotone rule). A plateau is a research fact;
+   re-running the same axis is not work.
+
+**How these bind:** they are read alongside the principles, not instead of them. When two maxims
+conflict (e.g. dynamism vs reuse), the conflict order applies (Robust → Adaptive → Universal →
+Lawful → Efficient → Honest) and the DEC must record which one was sacrificed.
+
 ### Data scale and sampling (binding — how NOT to OOM the box)
 
 The trainer is built around **samples**, never the population. Three rules, all learned the hard way:
