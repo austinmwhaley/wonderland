@@ -1,10 +1,10 @@
 {
   "E_dim": 128,
   "_meta": {
-    "behavior_hash": "ffa615f80352e749",
+    "behavior_hash": "92f0f8eebfbfb398",
     "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_b_props.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_b_props.json",
-    "generated_at": "2026-11-26T05:43:19+00:00",
-    "git_commit": "59207a43894dd3249bbbe0174a955712fd203a2a",
+    "generated_at": "2026-11-26T19:22:58+00:00",
+    "git_commit": "6467db7ac03012e87201af5c2fa7389c963cad8c",
     "producer": "measure_b_props.py"
   },
   "access_ridge_E": -1.1936,
@@ -15,8 +15,8 @@
     "as_of_epoch": 1735689600.0,
     "complete": true,
     "device": "cuda:0",
-    "ece_next_event": 0.030215644073807446,
-    "ece_next_event_raw": 0.11194341244922343,
+    "ece_next_event": 0.030218110321346754,
+    "ece_next_event_raw": 0.11194341187725967,
     "n_calib_A": 3515,
     "n_next": 1485,
     "n_oov": 0,
@@ -28,8 +28,8 @@
       "n": 0
     },
     "protocol": "v2 (DEC-593): one temperature fit on split A; logits/T on split B",
-    "seconds": 30.4,
-    "temperature": 0.539393,
+    "seconds": 79.5,
+    "temperature": 0.539401,
     "why": "multiclass ECE (10 equal-width max-confidence bins) of the shipped head_next; one temperature T=0.5394 fit on split A (n_calib_A=3515) by NLL, applied as logits/T on split B; the primary ece_next_event is the calibrated value, ece_next_event_raw=0.111943 is recorded; population=1485 split-B customers, 1485 with a next full-stream event; in-window <= as_of+30d; OOD recorded (no OOD bar); OOV -> n_et bucket; DEC-593 protocol v2"
   },
   "complete": true,
@@ -55,6 +55,6 @@
     "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
   },
   "runtime_seed0_val": 29.234517574310303,
-  "seconds": 32.3,
+  "seconds": 81.3,
   "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
 }

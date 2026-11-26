@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "behavior_hash": "ffa615f80352e749",
+    "behavior_hash": "92f0f8eebfbfb398",
     "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_decision_law.py --products looking_glass/artifacts/cfm_v2k_vf2 --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_decision_law.json",
-    "generated_at": "2026-11-26T05:47:22+00:00",
-    "git_commit": "59207a43894dd3249bbbe0174a955712fd203a2a",
+    "generated_at": "2026-11-26T19:27:24+00:00",
+    "git_commit": "6467db7ac03012e87201af5c2fa7389c963cad8c",
     "producer": "measure_decision_law.py"
   },
   "complete": true,
@@ -34,22 +34,22 @@
       "band_S": 6.199199447110004e-07,
       "close_at": 1735689600.0,
       "device": "cuda:0",
-      "max_delta_E": 0.008487701416015625,
-      "max_delta_S": 0.00013750791549682617,
+      "max_delta_E": 0.062469482421875,
+      "max_delta_S": 0.0013115108013153076,
       "n": 5000,
       "n_customers_gapped": 5000,
       "ok": false,
       "p1_p2_bit_identical": false,
       "p3_allow_E": 0.062278326600790024,
       "p3_allow_S": 2.4796797788440017e-06,
-      "p3_max_delta_E": 0.008487701416015625,
-      "p3_max_delta_S": 0.00013750791549682617,
-      "teeth_faded": 0.00013750791549682617,
+      "p3_max_delta_E": 0.0624847412109375,
+      "p3_max_delta_S": 0.001311570405960083,
+      "teeth_faded": 0.0013115108013153076,
       "teeth_ok": true,
       "teeth_raw": 0.8501542806625366,
       "ulp": 1.1920928955078125e-07,
       "ulp_cover": 4,
-      "why": "P1/P2 bit-identical=False; P1 vs stored S 1.375e-04 (band 6.199e-07) / E 8.488e-03 (band 1.557e-02); P3 (eager) S 1.375e-04 / E 8.488e-03 (<= 4x band); teeth faded 1.375e-04 < raw 8.502e-01 over 5000 gapped customers; close_at 1735689600.0"
+      "why": "P1/P2 bit-identical=False; P1 vs stored S 1.312e-03 (band 6.199e-07) / E 6.247e-02 (band 1.557e-02); P3 (eager) S 1.312e-03 / E 6.248e-02 (<= 4x band); teeth faded 1.312e-03 < raw 8.502e-01 over 5000 gapped customers; close_at 1735689600.0"
     },
     "check2_marker_invariance": {
       "complete": true,
@@ -57,8 +57,8 @@
       "none_bucket_idx": 0,
       "note": "target_key is a lab marker (which arm randomized this event); the pre-registered risk is that the trunk learned it \u2014 recorded, not gated",
       "ok": true,
-      "seconds": 25.8,
-      "share_E_prime": 0.3023569023569024,
+      "seconds": 31.1,
+      "share_E_prime": 0.301010101010101,
       "share_E_stored": 0.29764309764309765
     },
     "check3_level_teeth": {
@@ -103,7 +103,7 @@
     "n_test": 74746,
     "n_train": 177017,
     "protocol": "v2 (DEC-595): randomized daily offer periods; reward = purchase on the offer day (arm_cells); per-level ridge T-learner fit on split-A periods, scored on split-B periods; uniform IPS p0=1/K; table arm under the same head/periods",
-    "seconds": 6.7
+    "seconds": 6.5
   },
   "decision_ope_v1_margin": {
     "E_ips": 152.93,
@@ -134,7 +134,7 @@
     "n_train": 1039,
     "protocol": "v1 port (DEC-585): last-logged email_send offer; as-of state; uniform IPS p0=1/K; standardized-ridge head (replaces legacy XGB \u2014 B-only simple-head doctrine); legacy channel arm RETIRED (demo_v2 randomizes offer only)",
     "random": 181.31,
-    "seconds": 0.4
+    "seconds": 0.3
   },
   "device": "cuda:0",
   "n_A": 3515,
@@ -150,6 +150,6 @@
     "registry_sha256": "676e52359995983a",
     "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
   },
-  "seconds": 142.8,
+  "seconds": 146.4,
   "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
 }

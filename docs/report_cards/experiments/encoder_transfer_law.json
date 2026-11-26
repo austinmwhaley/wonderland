@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "behavior_hash": "ffa615f80352e749",
+    "behavior_hash": "92f0f8eebfbfb398",
     "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_transfer_law.py --products looking_glass/artifacts/cfm_v2k_vf2_c32rvd --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_transfer_law.json",
-    "generated_at": "2026-11-26T05:48:42+00:00",
-    "git_commit": "59207a43894dd3249bbbe0174a955712fd203a2a",
+    "generated_at": "2026-11-26T19:29:06+00:00",
+    "git_commit": "6467db7ac03012e87201af5c2fa7389c963cad8c",
     "producer": "measure_transfer_law.py"
   },
   "bar": "E >= table on >= 0.667 of non-degenerate targets; family-mean difference > 0; family-mean E beats random and destroyed (DEC-596)",
@@ -47,7 +47,7 @@
     "registry_sha256": "965a2a10083b3fe3",
     "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
   },
-  "seconds": 4.3,
+  "seconds": 4.4,
   "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899",
   "targets": [
     {
