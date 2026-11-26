@@ -1346,14 +1346,28 @@ def _task_losses(model, vocab, items, cfg, aux: dict | None = None):
     _attr_fields = [f for f in getattr(model, "attr_fields", ()) if f in t]
     if _attr_fields and model.head_attr is not None:
         _W, _b = model.head_attr.weight, model.head_attr.bias
-        _base = F.linear(_ys.reshape(-1, _ys.shape[-1]), _W, _b)  # (N, V)
         _bias_tab = model.attr_field_emb.weight @ _W.t()  # (F_all, V)
+        _N = _ys.reshape(-1, _ys.shape[-1]).shape[0]
+        _chunk = _attr_chunk_rows(int(_W.shape[0]), dev, cfg)
+        # DEC-700: keep the DEC-622 row chunking INSIDE the fused path. The real schema has
+        # high-cardinality fields, and an unchunked (N x V) base tried to allocate 265 GiB.
+        # One base per chunk, reused by every field in that chunk — the fusion benefit holds
+        # and memory stays bounded by the chunk size.
+        _totals = {f: torch.zeros((), device=dev) for f in _attr_fields}
+        _yflat = _ys.reshape(-1, _ys.shape[-1])
+        _tg_by_f = {
+            f: (t[f][:, 1::_s] if _s > 1 else t[f][:, 1:]).reshape(-1) for f in _attr_fields
+        }
+        for _a in range(0, _N, _chunk):
+            _b2 = min(_a + _chunk, _N)
+            _base = F.linear(_yflat[_a:_b2], _W, _b)
+            _vchunk = _v[_a:_b2]
+            for f in _attr_fields:
+                j = model._attr_index[f]
+                _l = F.cross_entropy(_base + _bias_tab[j], _tg_by_f[f][_a:_b2], reduction="none")
+                _totals[f] = _totals[f] + (_l * _vchunk).sum()
         for f in _attr_fields:
-            j = model._attr_index[f]
-            _tg = (t[f][:, 1::_s] if _s > 1 else t[f][:, 1:]).reshape(-1)
-            _lg = _base + _bias_tab[j]
-            _l = F.cross_entropy(_lg, _tg, reduction="none")
-            T_[f"attr_next:{f}"] = (_l * _v).sum() / _nv
+            T_[f"attr_next:{f}"] = _totals[f] / _nv
     for f in getattr(model, "numeric_fields", ()):
         if f in t and model.head_num is not None:
             nm = (t.get("num_mask") or {}).get(f)
