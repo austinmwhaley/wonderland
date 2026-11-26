@@ -199,6 +199,19 @@ _scan_disabled = _SCAN_MODE == "eager"
 def _scan(d, b):
     """Affine prefix scan dispatcher (accelerated when `LG_SCAN` allows)."""
     global _scan_compiled, _scan_disabled
+    if _SCAN_MODE == "ssd":
+        # DEC-697: the Mamba-2 chunked (matmul-based) form. Same recurrence, computed with
+        # chunk-local scans + ONE matmul for the inter-chunk state passing, so tensor cores
+        # do the work instead of 10 elementwise Hillis-Steele passes.
+        try:
+            from looking_glass.ssd_scan import ssd_scan
+
+            return ssd_scan(d, b)
+        except Exception as exc:  # noqa: BLE001 - an experimental scan must never break a run
+            global _scan_disabled
+            print(f"[scan] ssd failed ({exc}); falling back to eager", flush=True)
+            _scan_disabled = True
+            return _scan_eager(d, b)
     if _scan_disabled:
         return _scan_eager(d, b)
     if _scan_compiled is None:

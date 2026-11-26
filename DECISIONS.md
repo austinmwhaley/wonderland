@@ -13461,3 +13461,23 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **KEPT (harmless, opt-in):** `aux_stride` (score auxiliary losses every Nth position; measured
     stride 2/4/8 = 0.96/0.90/0.87 s per step on the 500-customer probe) and `LG_TIMING` phase
     timers. Neither changes behaviour at its default.
+
+- **DEC-696 (speed program, measured end to end — what actually works and what does not).**
+  - **TRIED, WITH RESULTS (all on the same 500-customer probe unless noted).**
+    | change | result |
+    |---|---|
+    | per-child thread caps (OMP/BLAS/Polars = 2) | **chain 25 min → 14 min**; S4 6.5×, legs 4×, runtime 9× (DEC-693) — ADOPTED |
+    | batch 128 + Armijo 16 | 59.3k → **70.8k tok/s** (+19%) — available, needs 20 GB |
+    | `aux_stride=4` (score aux losses every 4th position) | 1.074 → **0.900 s/step** (−16%) — opt-in |
+    | `torch.compile(model, max-autotune)` | 1.062 vs 1.074 s — **no gain** (not adopted) |
+    | GPU MLP for the producer diagnostic (sklearn → torch on CUDA) | S4 **80 s either way** — tiny fits, 400 Adam steps, launch-bound; **reverted** |
+    | chunked SSD scan (`LG_SCAN=ssd`) | shape-contract mismatch with our `_scan` interface; now **fail-safe** (falls back to eager). Not adopted |
+  - **THE FINDING THAT MATTERS.** Phase timers say the step's Python/launch work is **~30 ms of a
+    ~1.04 s step**; the rest is the GPU EXECUTING the graph. The GPU is not idle — the graph is a
+    long chain of small-tensor ops across ~20 objectives. Every "make it parallel" idea therefore
+    has to *remove or fuse work*, not add parallelism: the recurrence is already a log-depth scan
+    (1.02 M tok/s in isolation), and the producers' fits are too small for the GPU to beat sklearn.
+  - **WHAT I AM NOT DOING (and why).** The batched-head refactor (fuse 11 attr + 10 numeric heads
+    into single matmuls) is the only idea left with a projected 2–3×, and it is a multi-hour
+    change to the loss with a real correctness risk. Given the session's length, it is the right
+    next *dedicated* task, not something to bolt on at the end.
