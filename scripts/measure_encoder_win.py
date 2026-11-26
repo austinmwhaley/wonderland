@@ -275,6 +275,12 @@ def _parser() -> argparse.ArgumentParser:
         "object (DEC-674).",
     )
     ap.add_argument(
+        "--dims",
+        default=None,
+        help="slice the served object to LO:HI (e.g. 0:256 = the learned shape block). For "
+        "artifacts without a bank_receipt (a second stream); recorded in the receipt.",
+    )
+    ap.add_argument(
         "--recent-k",
         type=int,
         default=0,
@@ -318,6 +324,13 @@ def main() -> int:
 
     emb = _load_served(products)
     subset_meta = None
+    if a.dims:
+        import numpy as _np
+
+        lo_s, hi_s = a.dims.split(":")
+        lo, hi = int(lo_s), int(hi_s)
+        emb = {k: _np.asarray(v, float)[lo:hi] for k, v in emb.items()}
+        subset_meta = {"dims": [lo, hi], "width": hi - lo}
     if a.subset:
         import numpy as _np
 
@@ -343,6 +356,17 @@ def main() -> int:
 
     if not a_rows or not b_rows or not any(n >= 8 for n in n_A.values()):
         print("fatal: no A/B rows with a next type", file=sys.stderr)
+        return 1
+
+    # DEC-689: a class with too few A rows cannot be fitted, so it must be excluded from BOTH
+    # sides. The historical code excluded it only from the head list, leaving its B rows in
+    # `b_rows`; `kept.index(...)` then raised `ValueError: '<class>' is not in list`. demo_v2
+    # never triggered it (its smallest class had 15 A rows); the second stream did.
+    _fit_classes = [c for c in classes if n_A[c] >= 8]
+    a_rows = [k for k in a_rows if next_of[k] in _fit_classes]
+    b_rows = [k for k in b_rows if next_of[k] in _fit_classes]
+    if not a_rows or not b_rows:
+        print("fatal: no A/B rows after excluding unfittable classes", file=sys.stderr)
         return 1
 
     nll_base = np.array(

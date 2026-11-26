@@ -13316,3 +13316,36 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     not assumed.
   - **STATUS.** Training the same recipe on the corrected stream (5000 customers, batch 32,
     derived seq_len, 16 GB cap) is running; the gate measurement follows.
+
+- **DEC-689 (the second stream exposed a latent gate bug: excluded classes were removed from the head list but not from the scored rows).**
+  - `measure_encoder_win` excluded a class whose A-side count is < 8 from the per-class head list,
+    but left that class's customers in `b_rows`; `kept.index(...)` then raised
+    `ValueError: 'cancel' is not in list`. `demo_v2` never triggered it (its smallest class had 15
+    A rows); the SaaS stream did (cancel: 5). Fixed: the exclusion applies to BOTH sides, and a
+    clear fatal is raised if nothing survives.
+  - Also fixed in the same pass: `--dims LO:HI` lets the producer score a SLICE of the served
+    object for artifacts without a `bank_receipt` (the second stream), recorded in the receipt —
+    the mechanism the cross-stream encoder-only number needs.
+
+- **DEC-690 (THE CROSS-STREAM RESULT — the recipe travels: the encoder beats the 1-gram on a second, structurally different stream; margin is smaller and the hand blocks add nothing there).**
+  - **MEASURED (identical recipe, identical protocol, no tuning for the new stream).**
+    | stream | served object | encoder alone (shape slice) |
+    |---|---|---|
+    | customer `demo_v2` | 1.173099 vs 1.423192 = **−0.2811** [−0.3237, −0.2417] | 1.221320 vs 1.423192 = **−0.2019** [−0.2383, −0.1683] |
+    | **SaaS (new)** | 1.141141 vs 1.171372 = **−0.0302** [−0.0442, −0.0172] | 1.149135 vs 1.171372 = **−0.0303** [−0.0453, −0.0161] |
+    Both exclude zero: **the frozen encoder beats a 1-gram on a domain it was never tuned for.**
+  - **THE HONEST CAVEATS, and they are the interesting part.**
+    1. **The margin is an order of magnitude smaller** (−0.030 vs −0.202). The recipe generalises
+       as a *positive* effect, not as a large one.
+    2. **On the SaaS stream the hand blocks add NOTHING**: the encoder alone (−0.0303) is
+       indistinguishable from the full served object (−0.0302). On `demo_v2` the hand blocks added
+       0.079. So the recency/response/action statistics are a **domain-specific** aid, not a
+       universal one — which is exactly the right shape for a foundation-model claim: the learned
+       state carries the transferable signal.
+    3. The SaaS target is a 7-class next event (max share 0.549) against `demo_v2`'s 5 classes, so
+       the two margins are not directly comparable in magnitude — only in sign and significance.
+  - **WHAT THIS SETTLES.** The earlier worry — "is the recipe a one-schema prototype?" — has an
+    answer: no. It beats the 1-gram on both streams, with the encoder alone sufficient on the new
+    one. What it does NOT show is a large margin or that the hand blocks generalise.
+  - **RECEIPTS.** `docs/report_cards/experiments/saas_encoder_win.json` (served) and
+    `saas_encoder_only.json` (shape slice), both stamped by the producer.
