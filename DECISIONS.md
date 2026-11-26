@@ -13398,3 +13398,27 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     the E1 tests compared a rebuild built by the same builder (self-consistent), so they could not
     see that the builder had drifted from the TRAINER. The lesson: a rebuild test must compare
     against a TRAINER-produced artifact, not against another rebuild.
+
+- **DEC-693 (throughput scan — the caps I removed for determinism were the single biggest speed lever; restored with the determinism handled locally).**
+  - **MEASURED, same box, same producers, stage wall times WITH vs WITHOUT the per-child thread
+    caps (OMP/OPENBLAS/MKL/NUMEXPR/POLARS = 2, LG_JOBS = 2):**
+    | stage | with caps | without caps |
+    |---|---|---|
+    | S4 `measure_views_law` | **79.9 s** | 498–537 s (**6.5×**) |
+    | judge legs `measure_bc_bank` | **56.9 s** | 214–231 s (**4×**) |
+    | B/`runtime` | **43.7 s** | 395–463 s (**9×**) |
+    | S1+S2 `measure_input_law` | ~190–210 s | ~190–210 s (unchanged) |
+    Total chain: **~14 min** with caps vs **~25+ min** without.
+  - **WHY.** Each producer uses a 4-worker joblib pool under a 5-core CPU quota; with 20 BLAS
+    threads per worker that is 80 threads on 5 cores of quota — pure thrash. Capping to 2 threads
+    per worker is 4–9× faster on the linear-algebra stages and does not change any result
+    (receipts reproduce; the caps are a scheduling choice, not a numeric one).
+  - **THE DETERMINISM TENSION, RESOLVED LOCALLY.** The caps changed reduction order and broke the
+    decision-law replica's exact-state band (DEC-684). That producer now PINS ITSELF to one
+    thread (`_spawn_replica`), and the artifact it is compared against is built with the same
+    setting — so exactness is enforced where it matters, and the rest of the pipeline gets the
+    fast setting.
+  - **WHAT ELSE THE SCAN FOUND.** (a) The `products` rebuild (a few minutes) is unavoidable per
+    artifact change; (b) B producers are independent and could run 2-wide, but the memory ceiling
+    makes that a marginal ~2 min for real OOM risk — not adopted; (c) S1+S2 is now the longest
+    stage at ~200 s and is dominated by three genuine training spikes, not by overhead.
