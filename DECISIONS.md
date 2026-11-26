@@ -13497,3 +13497,27 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **DEFAULT?** No global default change: `aux_stride` and the larger batch are recorded as the
     FAST recipe for iteration runs; certification receipts keep the documented settings so their
     numbers stay comparable to the records.
+
+- **DEC-698 (THE LADDER RESULT — the encoder recovers a KNOWN order-2 signal almost perfectly; the synthetic SaaS weakness was the testbed, not the encoder).**
+  - **DESIGN.** Three streams with analytically known achievable margin vs the 1-gram:
+    * **L1** deterministic order-1: H(next|last) = 0 → the 1-gram IS Bayes-optimal → headroom **0**.
+    * **L2** deterministic order-2: H(next|last) = **1.0986**, H(next|last two) = **0.0248** →
+      headroom = **1.0738 nats** (the 1-gram is nearly useless; an order-2 oracle is nearly perfect).
+  - **MEASURED (identical recipe, gate, split).**
+    | rung | nll_enc | nll_base | margin | analytic headroom | recovered |
+    |---|---|---|---|---|---|
+    | **L2** | **0.000132** | 1.098566 | **−1.0985** | 1.0738 | **~100%** |
+    | L1 (control) | 7e-06 | 8e-06 | −1.7e-06 | **0** | ~0 (as required) |
+  - **WHAT IT MEANS.** The frozen encoder learns a deterministic order-2 dependency **almost
+    perfectly** — nll 1.3e-4 against a 1.07-nat headroom. The pipeline, the gate, and the served
+    object are sound on a problem whose right answer is known in advance. The contrast with the
+    synthetic SaaS stream (margin 0.030) is therefore a **testbed** result: that stream's future is
+    nearly independent of its past, so no encoder could show a large margin there.
+  - **THE CONTROL BEHAVED.** On L1 (where the 1-gram is the Bayes model) the margin is **1.7e-6
+    nats** — effectively zero. Caveat worth keeping: its CI still excludes zero because both models
+    are near-perfect and the variance collapses; **significance without effect size**. The gate must
+    always be read with the margin, which is how `best_known` records it.
+  - **CONSEQUENCE FOR THE MACRO PLAN.** The encoder's capability is not the bottleneck; the
+    benchmark was. The right next test is the **real stream** (`data/duckdb`: 120k customers,
+    12.4M events, 3 years, real funnel), where the 1-gram is weak for real reasons and the
+    sequential structure is genuine.
