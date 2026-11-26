@@ -2,8 +2,8 @@
   "_meta": {
     "behavior_hash": "ae8061a48f9d41c2",
     "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_construction_law.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_lawfulness.json",
-    "generated_at": "2026-11-26T00:16:59+00:00",
-    "git_commit": "c2c65efdc80b3103b8163346f63f043722f54c31",
+    "generated_at": "2026-11-26T00:49:06+00:00",
+    "git_commit": "4c1ae7cdfa4f25877525665b12c3571d2f815a28",
     "producer": "measure_construction_law.py"
   },
   "checks": {
@@ -20,20 +20,20 @@
     },
     "frozen_identity": {
       "checkpoint_sha256": "33f9b8034c677a8e",
-      "evidence": "products identity {'path': 'looking_glass/artifacts/cfm_v2k_vf2_bank', 'tag': '0.11.1r490760-b64d256e3lr4e-05o4c3b5899', 'registry_sha256': '2af5dfe544de46fa'} + checkpoint cfm_0_11_1r490760-b64d256e3lr4e-05o4c3b5899.pt present",
+      "evidence": "products identity {'path': 'looking_glass/artifacts/cfm_v2k_vf2_bank', 'tag': '0.11.1r490760-b64d256e3lr4e-05o4c3b5899', 'registry_sha256': '919a932f1b657064'} + checkpoint cfm_0_11_1r490760-b64d256e3lr4e-05o4c3b5899.pt present",
       "present": true,
-      "registry_sha256": "2af5dfe544de46fa",
+      "registry_sha256": "919a932f1b657064",
       "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
     },
     "mass_additivity": {
       "evidence": "mass additivity scan(d, b1+b2) == scan(d,b1)+scan(d,b2) on real drives (disjoint event supports, float64): worst relative error 4.819e-16 (gate 1e-10)",
-      "seconds": 0.1,
+      "seconds": 3.6,
       "working": true,
       "worst_rel_err": 4.819029600981345e-16
     },
     "scan_associativity": {
       "evidence": "merge law F(g\u2218f)=F(g)\u2218F(f) on 20 real sequences x 5 split points (float64, model's own decay/drive, continuous_time=True): worst relative error 1.105e-15 (gate 1e-10)",
-      "seconds": 0.2,
+      "seconds": 7.6,
       "working": true,
       "worst_rel_err": 1.105497335394747e-15
     },
@@ -41,7 +41,7 @@
       "evidence": "renamed client_id/occurred_at/event/attributes/total -> onboard resolved {'customer_key': 'client_id', 'event_ts': 'occurred_at', 'event_type': 'event', 'brand': None, 'entity_type': None, 'entity_id': None, 'source_table': 'source_table', 'value': 'value', 'event_attributes': ['attributes', 'total']}; 2341648 rows kept (source 2341648); 5000 customers encoded; encoder trained on the resolved stream (d=64,L=1,e=1): E finite=True, best=50.8919; zero pipeline-code edits",
       "n_customers": 5000,
       "n_rows": 2341648,
-      "seconds": 89.4,
+      "seconds": 88.7,
       "working": true
     }
   },
@@ -74,10 +74,10 @@
   "note": "retention requires collate want_past/future with train mu/sd",
   "products": {
     "path": "looking_glass/artifacts/cfm_v2k_vf2_bank",
-    "registry_sha256": "2af5dfe544de46fa",
+    "registry_sha256": "919a932f1b657064",
     "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
   },
   "scan_merge_delta": 8.881784197001252e-16,
-  "seconds": 104.5,
+  "seconds": 125.0,
   "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
 }

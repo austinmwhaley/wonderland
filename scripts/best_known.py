@@ -75,9 +75,17 @@ def _candidates(current: str | None) -> list[dict]:
         b = ew.get("encoder_win") or {}
         nll_enc, nll_base = b.get("nll_enc"), b.get("nll_base")
         if isinstance(nll_enc, (int, float)) and isinstance(nll_base, (int, float)):
+            # DEC-685: the metric KEY carries the served-object width. A 179-dim object and a
+            # 200-dim one are different artifacts; promoting one over the other as "the same
+            # record" would compare unlike things (the 200-dim object is better on the outcome
+            # but is not certifiable while a no-signal delivery target gates the card).
+            import re as _re
+
+            _m = _re.search(r"\((\d+) dims\)", str(b.get("served_object") or ""))
+            _k = f"[d{int(_m.group(1))}]" if _m else ""
             out.append(
                 {
-                    "metric": "demo_v2.next_event.nll_enc",
+                    "metric": f"demo_v2.next_event.nll_enc{_k}",
                     "value": float(nll_enc),
                     "direction": "lower",
                     "receipt": "encoder_win.json",
@@ -86,7 +94,7 @@ def _candidates(current: str | None) -> list[dict]:
             )
             out.append(
                 {
-                    "metric": "demo_v2.next_event.margin_vs_1gram",
+                    "metric": f"demo_v2.next_event.margin_vs_1gram{_k}",
                     "value": float(nll_enc) - float(nll_base),
                     "direction": "lower",
                     "receipt": "encoder_win.json",

@@ -2,8 +2,8 @@
   "_meta": {
     "behavior_hash": "ae8061a48f9d41c2",
     "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_bc_bank.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --demo looking_glass/artifacts/demo_v2 --legs supervised,unsupervised,rl,simulator --out-dir /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments",
-    "generated_at": "2026-11-26T00:14:38+00:00",
-    "git_commit": "c2c65efdc80b3103b8163346f63f043722f54c31",
+    "generated_at": "2026-11-26T00:46:21+00:00",
+    "git_commit": "4c1ae7cdfa4f25877525665b12c3571d2f815a28",
     "producer": "measure_bc_bank.py"
   },
   "arms": {
@@ -21,57 +21,57 @@
     "brain": {
       "tasks": [
         {
-          "brain": 0.317939,
-          "ci_hi": 0.000501,
-          "ci_lo": 0.000123,
+          "brain": 0.317904,
+          "ci_hi": 0.000503,
+          "ci_lo": 0.000117,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.028061,
+          "destroyed": -0.053985,
           "metric": "R2 on the identified (customer x offer level) purchase rate (4 levels: [0, 1, 2, 3])",
           "n": 5000,
           "name": "dose_response_curve",
           "pathA": 0.303941,
-          "random": -0.025924
+          "random": -0.060618
         },
         {
-          "brain": 0.322559,
-          "ci_hi": 0.111785,
-          "ci_lo": 0.049815,
+          "brain": 0.329966,
+          "ci_hi": 0.118519,
+          "ci_lo": 0.057912,
           "comparator": "PATH A (GBM incumbent)",
           "controls_unreadable": [],
-          "destroyed": 0.243771,
+          "destroyed": 0.276094,
           "metric": "share of customers whose declared offer optimum is the argmax of the level-conditional recovered response surface (one DEC-407 ridge head per identified level, fit on A cells, querying the donor at each action; ties -> lowest level; protocol v2, DEC-559/560)",
           "n": 1485,
           "name": "argmax_optimum",
           "pathA": 0.241751,
-          "random": 0.278788
+          "random": 0.239731
         }
       ]
     },
     "brain_ledger": {
       "tasks": [
         {
-          "brain": 0.317781,
+          "brain": 0.317699,
           "ci_hi": 0.000501,
-          "ci_lo": 0.000122,
+          "ci_lo": 0.000112,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.037021,
+          "destroyed": -0.057007,
           "metric": "R2 on the identified (customer x offer level) purchase rate (4 levels: [0, 1, 2, 3])",
           "n": 5000,
           "name": "dose_response_curve",
           "pathA": 0.303941,
-          "random": -0.045717
+          "random": -0.038729
         },
         {
-          "brain": 0.321886,
-          "ci_hi": 0.110438,
-          "ci_lo": 0.048468,
+          "brain": 0.322559,
+          "ci_hi": 0.112458,
+          "ci_lo": 0.049832,
           "comparator": "PATH A (GBM incumbent)",
           "controls_unreadable": [],
-          "destroyed": 0.254545,
+          "destroyed": 0.245791,
           "metric": "share of customers whose declared offer optimum is the argmax of the level-conditional recovered response surface (one DEC-407 ridge head per identified level, fit on A cells, querying the donor at each action; ties -> lowest level; protocol v2, DEC-559/560)",
           "n": 1485,
           "name": "argmax_optimum",
@@ -103,7 +103,7 @@
   },
   "products": {
     "path": "looking_glass/artifacts/cfm_v2k_vf2_bank",
-    "registry_sha256": "2af5dfe544de46fa",
+    "registry_sha256": "919a932f1b657064",
     "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
   },
   "protocol": "bank v2 (DEC-598): canonical leg on the served block bank",

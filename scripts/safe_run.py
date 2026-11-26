@@ -420,14 +420,11 @@ def main(argv: list[str] | None = None) -> int:
     # 20-thread BLAS pool is 80 threads on a 20-core box — the other half of the freeze. Set
     # only when the operator has not chosen a value.
     child_env = dict(os.environ)
-    for var in (
-        "OMP_NUM_THREADS",
-        "OPENBLAS_NUM_THREADS",
-        "MKL_NUM_THREADS",
-        "NUMEXPR_NUM_THREADS",
-        "POLARS_MAX_THREADS",
-    ):
-        child_env.setdefault(var, "2")
+    # DEC-684: do NOT rewrite BLAS/OpenMP/Polars thread counts. Measured: capping them from
+    # 20 to 2 changed reduction order, which moved a 996-step float32 scan by 2.0e-4 and broke
+    # the decision-law cert (band 6.2e-7, P1/P2 no longer bit-identical) — a numeric change
+    # masquerading as a load fix. Load is bounded by the CGROUP CPU quota instead, which
+    # throttles the same threads without altering their count. Worker PROCESSES stay capped.
     child_env.setdefault("LG_JOBS", "2")
 
     if mechanism.startswith("rlimit"):

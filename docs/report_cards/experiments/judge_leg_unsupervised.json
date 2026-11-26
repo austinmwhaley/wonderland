@@ -2,8 +2,8 @@
   "_meta": {
     "behavior_hash": "ae8061a48f9d41c2",
     "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_bc_bank.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --demo looking_glass/artifacts/demo_v2 --legs supervised,unsupervised,rl,simulator --out-dir /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments",
-    "generated_at": "2026-11-26T00:14:27+00:00",
-    "git_commit": "c2c65efdc80b3103b8163346f63f043722f54c31",
+    "generated_at": "2026-11-26T00:44:44+00:00",
+    "git_commit": "4c1ae7cdfa4f25877525665b12c3571d2f815a28",
     "producer": "measure_bc_bank.py"
   },
   "arms": {
@@ -22,67 +22,65 @@
       "tasks": [
         {
           "block_weights": {
-            "action": 0.04367,
+            "action": 0.081743,
             "counter": 0.0,
-            "elapsed": 0.107775,
-            "event_mass": 0.033308,
-            "level": 0.058213,
-            "numeric_stats": 0.103604,
-            "profile": 0.122134,
+            "event_mass": 0.045346,
+            "level": 0.072026,
+            "numeric_stats": 0.096077,
+            "profile": 0.139318,
             "response": 0.0,
-            "return_ratio": 0.019784,
-            "rfm": 0.029973,
-            "shape": 0.0
+            "return_ratio": 0.031158,
+            "rfm": 0.105582,
+            "shape": 0.031288
           },
-          "brain": 0.421468,
-          "ci_hi": 0.037724,
-          "ci_lo": 0.032794,
+          "brain": 0.397574,
+          "ci_hi": 0.013132,
+          "ci_lo": 0.008423,
           "comparator": "PATH A (GBM incumbent)",
-          "destroyed": 0.000145,
+          "destroyed": 4e-06,
           "metric": "squared correlation between the block-weighted brain distance and the lab's true distance (4 fields)",
           "n": 1101870,
           "n_bootstrap_pairs": 200000,
           "name": "persona_geometry",
           "pathA": 0.386663,
-          "random": 0.00027
+          "random": 0.000967
         },
         {
           "block_weights": {
-            "action": 0.027766,
-            "counter": 0.048057,
-            "elapsed": 0.067904,
-            "event_mass": 0.010331,
-            "level": 0.000615,
-            "numeric_stats": 0.044968,
-            "profile": 0.035999,
+            "action": 0.051203,
+            "counter": 0.051469,
+            "event_mass": 0.018009,
+            "level": 0.013902,
+            "numeric_stats": 0.031079,
+            "profile": 0.042735,
             "response": 0.0,
-            "return_ratio": 0.099349,
+            "return_ratio": 0.10296,
             "rfm": 0.0,
-            "shape": 0.235685
+            "shape": 0.276111
           },
-          "brain": 0.191353,
-          "ci_hi": 0.01384,
-          "ci_lo": 0.009719,
+          "brain": 0.192668,
+          "ci_hi": 0.015074,
+          "ci_lo": 0.010917,
           "comparator": "PATH A (GBM incumbent)",
-          "destroyed": 4.1e-05,
+          "destroyed": 1.2e-05,
           "metric": "squared correlation between the block-weighted brain distance and the lab's true distance (7 fields)",
           "n": 1101870,
           "n_bootstrap_pairs": 200000,
           "name": "future_geometry",
           "pathA": 0.181009,
-          "random": 0.000164
+          "random": 0.000157
         },
         {
           "brain": 1.0,
           "ci_hi": 0.758462,
           "ci_lo": 0.704242,
           "comparator": "PATH A (GBM incumbent)",
-          "destroyed": -0.000366,
+          "destroyed": -0.000172,
           "metric": "adjusted Rand index against the lab's declared segment (k from the label cardinality); brain uses the served profile block",
           "n": 1485,
           "name": "segment_structure",
           "pathA": 0.266968,
-          "random": -0.000568
+          "random": -0.000401
         }
       ]
     },
@@ -90,69 +88,67 @@
       "tasks": [
         {
           "block_weights": {
-            "action": 0.04367,
+            "action": 0.081743,
             "counter": 0.0,
-            "elapsed": 0.107775,
-            "event_mass": 0.033308,
+            "event_mass": 0.045346,
             "judge_ledger": 0.0,
-            "level": 0.058213,
-            "numeric_stats": 0.103604,
-            "profile": 0.122134,
+            "level": 0.072026,
+            "numeric_stats": 0.096077,
+            "profile": 0.139318,
             "response": 0.0,
-            "return_ratio": 0.019784,
-            "rfm": 0.029973,
-            "shape": 0.0
+            "return_ratio": 0.031158,
+            "rfm": 0.105582,
+            "shape": 0.031288
           },
-          "brain": 0.421468,
-          "ci_hi": 0.037724,
-          "ci_lo": 0.032794,
+          "brain": 0.397574,
+          "ci_hi": 0.013132,
+          "ci_lo": 0.008423,
           "comparator": "PATH A (GBM incumbent)",
-          "destroyed": 0.000145,
+          "destroyed": 4e-06,
           "metric": "squared correlation between the block-weighted brain distance and the lab's true distance (4 fields)",
           "n": 1101870,
           "n_bootstrap_pairs": 200000,
           "name": "persona_geometry",
           "pathA": 0.386663,
-          "random": 0.00027
+          "random": 0.000967
         },
         {
           "block_weights": {
-            "action": 0.039209,
-            "counter": 0.040911,
-            "elapsed": 0.061871,
-            "event_mass": 0.004877,
-            "judge_ledger": 0.056676,
-            "level": 0.007713,
-            "numeric_stats": 0.03943,
-            "profile": 0.031228,
+            "action": 0.061432,
+            "counter": 0.043329,
+            "event_mass": 0.011303,
+            "judge_ledger": 0.061935,
+            "level": 0.020369,
+            "numeric_stats": 0.026375,
+            "profile": 0.036867,
             "response": 0.0,
-            "return_ratio": 0.098606,
+            "return_ratio": 0.101798,
             "rfm": 0.0,
-            "shape": 0.188247
+            "shape": 0.220346
           },
-          "brain": 0.196433,
-          "ci_hi": 0.018917,
-          "ci_lo": 0.014888,
+          "brain": 0.19803,
+          "ci_hi": 0.020371,
+          "ci_lo": 0.016327,
           "comparator": "PATH A (GBM incumbent)",
-          "destroyed": 4.1e-05,
+          "destroyed": 1.2e-05,
           "metric": "squared correlation between the block-weighted brain distance and the lab's true distance (7 fields)",
           "n": 1101870,
           "n_bootstrap_pairs": 200000,
           "name": "future_geometry",
           "pathA": 0.181009,
-          "random": 0.000164
+          "random": 0.000157
         },
         {
           "brain": 1.0,
           "ci_hi": 0.758462,
           "ci_lo": 0.704242,
           "comparator": "PATH A (GBM incumbent)",
-          "destroyed": -0.000366,
+          "destroyed": -0.000172,
           "metric": "adjusted Rand index against the lab's declared segment (k from the label cardinality); brain uses the served profile block",
           "n": 1485,
           "name": "segment_structure",
           "pathA": 0.266968,
-          "random": -0.000568
+          "random": -0.000401
         }
       ]
     }
@@ -169,7 +165,7 @@
   },
   "products": {
     "path": "looking_glass/artifacts/cfm_v2k_vf2_bank",
-    "registry_sha256": "2af5dfe544de46fa",
+    "registry_sha256": "919a932f1b657064",
     "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
   },
   "protocol": "bank v2 (DEC-598): per-block distances z-scored on A, non-negative block weights fit on split-A pairs, scored on split B; segment uses the served profile block. The matched random/destroyed controls are from the flat leg.",

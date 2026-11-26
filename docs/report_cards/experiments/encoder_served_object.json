@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "behavior_hash": "ad8ffdea0e322010",
+    "behavior_hash": "ae8061a48f9d41c2",
     "command": "measure_served_object.py --products looking_glass/artifacts/cfm_v2k_vf2 --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_served_object.json",
-    "generated_at": "2026-11-25T23:36:42+00:00",
-    "git_commit": "efd1b0557542540deadaa995c775ec66b11d0600",
+    "generated_at": "2026-11-26T01:13:56+00:00",
+    "git_commit": "4c1ae7cdfa4f25877525665b12c3571d2f815a28",
     "producer": "measure_served_object.py"
   },
   "arms": {
@@ -252,7 +252,7 @@
     "shape_served",
     "path_a"
   ],
-  "seconds": 63.7,
+  "seconds": 201.5,
   "validation": {
     "future_fields": [
       "x0",
