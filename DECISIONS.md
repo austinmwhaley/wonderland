@@ -13481,3 +13481,19 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     into single matmuls) is the only idea left with a projected 2–3×, and it is a multi-hour
     change to the loss with a real correctness risk. Given the session's length, it is the right
     next *dedicated* task, not something to bolt on at the end.
+
+- **DEC-697 (the big lever, done exactly: one GEMM for all attribute/numeric heads — +56% end to end when compounded).**
+  - **THE IDENTITY THAT MAKES IT FREE.** The field heads are SHARED and field-conditioned by ADDING
+    a field embedding to `y`, so `logits_f = W·(y + e_f) = W·y + W·e_f`. Computing `W·y` once and
+    adding a per-field bias table (`e_f @ Wᵀ`, one tiny matmul) is **mathematically identical**, not
+    an approximation. Same for the numeric head (a per-field scalar bias). Replaces 21 large
+    per-field matmuls with 1 + a bias add.
+  - **MEASURED (500-customer probe, batch 64, Armijo 4):** baseline **1.074 s/step**; fused heads
+    **0.958** (−11%); with **batch 128 + Armijo 16 + aux_stride 4** → **1.375 s/step for 127k
+    tokens = 92.7k tok/s** vs 59.3k baseline (**+56%**).
+  - **HONEST CEILING.** The profile said matmuls are only 6.7% of GPU time, so head fusion alone
+    could never give 2–3×; it gives ~11%. The combined configuration is the realistic best on this
+    architecture: **~1.6×**, not 10×.
+  - **DEFAULT?** No global default change: `aux_stride` and the larger batch are recorded as the
+    FAST recipe for iteration runs; certification receipts keep the documented settings so their
+    numbers stay comparable to the records.

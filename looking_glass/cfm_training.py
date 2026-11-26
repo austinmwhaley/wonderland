@@ -1339,20 +1339,21 @@ def _task_losses(model, vocab, items, cfg, aux: dict | None = None):
     _vt = valid_t[:, ::_s] if _s > 1 else valid_t
     _v = _vt.reshape(-1)
     _nv = _v.sum().clamp(min=1)
-    for f in getattr(model, "attr_fields", ()):
-        if f in t and model.head_attr is not None:
+    # DEC-697: ONE GEMM for every attribute field. The head is shared and field-conditioned by
+    # ADDING a field embedding, so logits_f = W·(y + e_f) = W·y + W·e_f EXACTLY: compute W·y once
+    # and add a tiny per-field bias table (F x V, a single small matmul). This replaces 11
+    # per-field matmuls over the same y with one, and is mathematically identical.
+    _attr_fields = [f for f in getattr(model, "attr_fields", ()) if f in t]
+    if _attr_fields and model.head_attr is not None:
+        _W, _b = model.head_attr.weight, model.head_attr.bias
+        _base = F.linear(_ys.reshape(-1, _ys.shape[-1]), _W, _b)  # (N, V)
+        _bias_tab = model.attr_field_emb.weight @ _W.t()  # (F_all, V)
+        for f in _attr_fields:
             j = model._attr_index[f]
-            _tg = t[f][:, 1::_s] if _s > 1 else t[f][:, 1:]
-            T_[f"attr_next:{f}"] = _attr_mce(
-                model,
-                _ys,
-                model.attr_field_emb.weight[j],
-                _tg.reshape(-1),
-                _v,
-                _nv,
-                dev,
-                cfg,
-            )
+            _tg = (t[f][:, 1::_s] if _s > 1 else t[f][:, 1:]).reshape(-1)
+            _lg = _base + _bias_tab[j]
+            _l = F.cross_entropy(_lg, _tg, reduction="none")
+            T_[f"attr_next:{f}"] = (_l * _v).sum() / _nv
     for f in getattr(model, "numeric_fields", ()):
         if f in t and model.head_num is not None:
             nm = (t.get("num_mask") or {}).get(f)
@@ -1362,7 +1363,11 @@ def _task_losses(model, vocab, items, cfg, aux: dict | None = None):
             _tf = t[f][:, 1::_s] if _s > 1 else t[f][:, 1:]
             tgt = model._numeric_feature(f, _tf)
             j = model._num_index[f]
-            pred = model.head_num(_ys + model.num_field_emb.weight[j]).squeeze(-1)
+            # DEC-697: same trick for the numeric head — one GEMM, per-field scalar bias.
+            _nw, _nb = model.head_num.weight, model.head_num.bias
+            _nbase = F.linear(_ys.reshape(-1, _ys.shape[-1]), _nw, _nb)  # (N, 1)
+            _nbias = model.num_field_emb.weight @ _nw.t()  # (F, 1)
+            pred = (_nbase + _nbias[j]).reshape(_ys.shape[0], _ys.shape[1])
             loss = F.mse_loss(pred, tgt, reduction="none")
             T_[f"num_next:{f}"] = (loss * m).sum() / m.sum().clamp(min=1)
     # DEC-676: per-type hazard. Target = the (log) time from each position to the next
