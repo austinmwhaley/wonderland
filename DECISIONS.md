@@ -13275,3 +13275,25 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **COST NOTE.** 11.08M events is 4.7× demo_v2; it runs as the single heavy job under the DEC-682
     guard (12 GB, 2 workers, 5 cores). If prep or the step loop exceeds the budget, that is a
     recorded wall, not a silent retry.
+
+- **DEC-687 (the second stream exposed three real portability defects — all closed).**
+  - **1 · the canonical timestamp contract.** My generator wrote `event_ts` as a Datetime; the
+    canonical frame (and `demo_v2`) stores **ISO-8601 text** (`2024-01-01T00:00:00.000000`), and
+    the reader's strict `strptime` rejected the Datetime form. Fixed in the generator, and the
+    generator now READS ITS OWN OUTPUT through `cfm_data._read_stream` and asserts row count +
+    required columns before exiting — a schema slip cannot reach a training run again.
+  - **2 · the derived `seq_len` is not memory-aware for denser streams.** The SaaS stream has
+    median **2000** events/customer and max **5749** (demo_v2: ~470). The derived sequence length
+    made a step allocate **24.4 GB** and it OOM'd at every cap I tried (16, 20, 28 GB) — and
+    raising the cap made it allocate more (the attr-chunk budget scales with it, DEC-622), so
+    "give it more memory" was the wrong lever. With a **documented override `seq_len=512,
+    batch=32`** the same run peaks at **2.08 GB**. This is a genuine finding about the recipe's
+    portability: the pipeline consumes any schema, but its *auto-derived* sequence length assumes
+    demo-like density.
+  - **3 · a measurement I nearly reported from a truncated log.** The first SaaS attempt failed
+    before writing products and my `tail -12` discarded the traceback, so the first visible
+    symptom was "database does not exist". Lesson recorded: capture the full log for any run whose
+    artifact is instrumented, or the failure mode is invisible.
+  - **STATUS.** The full SaaS training (5000 customers, seq_len 512, batch 32, 16 GB cap) is
+    running; the gate measurement follows automatically. This is the cross-stream test of the
+    foundation claim (DEC-683).
