@@ -13252,3 +13252,26 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     all three; available memory returned 2 → **54 GB** immediately.
   - **STATE.** Nothing is running. The card is stale (the chain was killed twice mid-run); it is
     not called green. The records stand on their own receipts (1.142094 served / 1.221320 encoder).
+
+- **DEC-683 (a SECOND synthetic stream — the cross-stream test of the foundation claim; operator: "sure make a second synthetic stream").**
+  - **WHY.** Everything certified so far is one synthetic ecommerce prototype. The foundation claim
+    ("universal, schema-agnostic, transferable") cannot be tested on one schema — a second,
+    structurally different stream is the cheapest honest test.
+  - **WHAT WAS BUILT.** `scripts/gen_synthetic_stream.py` — a deterministic **B2B SaaS telemetry**
+    domain, deliberately unlike the retail schema: 8 event types (`signup`, `login`, `feature_use`,
+    `ticket`, `upgrade`, `downgrade`, `renewal`, `cancel`), attributes `plan`/`region`/`channel`/
+    `seats`/`feature`, MRR on billing events. The next event depends on **state** (plan, latent
+    engagement, recency), not only on the last event — which is exactly the structure the customer
+    stream lacks.
+  - **GENERATED.** `looking_glass/artifacts/saas_synth`: **5000 customers, 11,080,235 events**,
+    window 2024-01-01 + 540 days, `as_of` 2025-01-01; distribution feature_use 9.36M, login 1.61M,
+    ticket 51.5k, renewal 51.3k, signup 5k, upgrade 2.3k, downgrade 717, cancel 222. Canonical
+    six columns + `manifest.json`, so every existing producer reads it unchanged (no code edits).
+  - **THE TEST (next).** Train the SAME recipe (SSM, 5000 customers, anchors 6, as_of) on this
+    stream, then measure B9.1's statistic: does the encoder beat the pooled 1-gram, and does the
+    encoder ALONE beat it? Report the served object and the encoder-only number side by side with
+    the customer stream's (1.142094 / 1.221320). A weaker margin is not a failure — the claim is
+    that the RECIPE travels, and the number must be reported either way.
+  - **COST NOTE.** 11.08M events is 4.7× demo_v2; it runs as the single heavy job under the DEC-682
+    guard (12 GB, 2 workers, 5 cores). If prep or the step loop exceeds the budget, that is a
+    recorded wall, not a silent retry.
