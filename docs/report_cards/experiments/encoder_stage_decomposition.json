@@ -2,8 +2,8 @@
   "_meta": {
     "behavior_hash": "ae8061a48f9d41c2",
     "command": "measure_stage_decomposition.py --products looking_glass/artifacts/cfm_v2k_vf2_port --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_stage_decomposition.json",
-    "generated_at": "2026-11-26T02:47:15+00:00",
-    "git_commit": "5f8a2153d7e91cd8fb61ccfdefd77c4acd63ab01",
+    "generated_at": "2026-11-26T04:03:53+00:00",
+    "git_commit": "ea5e744b2c9144c7721389bfd1b6fc366e26791e",
     "producer": "measure_stage_decomposition.py"
   },
   "attribution": {
@@ -21,7 +21,7 @@
     "registry_sha256": "070789564a52b578",
     "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
   },
-  "seconds": 4.8,
+  "seconds": 4.6,
   "stages": {
     "M0_exact_counter": {
       "dim": 39,

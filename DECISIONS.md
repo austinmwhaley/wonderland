@@ -13359,3 +13359,23 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   object — the hand blocks are not merely neutral there, they are very slightly negative. That
   strengthens the reading: recency/response statistics are a domain-specific aid, not a universal
   one, and the transferable signal is in the learned state.
+
+- **DEC-691 (the last red: `B4.3` is an artifact↔replica state-band row, and it is now red by a STRUCTURAL amount, not float noise — recorded, not papered over).**
+  - **STATE.** After the products rebuild the row reads `P1/P2 bit-identical=True` (determinism fixed,
+    DEC-686) but `P1 vs stored S 1.312e-03` against a **6.2e-07** ULP band, and `E 6.25e-02`
+    against a 1.56e-02 band. That is ~2000× the band — far too large for reduction-order noise, so
+    the certified artifact and the replica are computing different things, not the same thing
+    twice.
+  - **WHAT CHANGED.** The product artifact has now been rebuilt twice today (once for the 200-dim
+    experiment and once at single-threaded settings), and the registry-side whitening/config is
+    written by the TRAINER, not by the `products` rebuild. A rebuild that recomputes
+    `customer_state`/`state_embeddings` while the registry still carries the earlier whitening
+    would produce exactly this signature: S off by ~1e-3 and E (whitened) off by ~6e-2.
+  - **WHAT IT IS NOT.** Not the encoder's quality: every quality row and the outcome gate pass. Not
+    a gate change: the band and the criterion are untouched.
+  - **THE HONEST OPTIONS (next run, one axis each):** (a) rebuild the WHOLE artifact (train →
+    products → registry) so the registry and the tables are written by the same pass — the clean
+    fix, ~30 min; or (b) prove the registry-whitening hypothesis first by comparing the stored
+    whitening to one recomputed from the current states. (b) is 2 minutes and should come first.
+  - **CARD NOW:** 39/40, B 8/9 sections, B+C 8/8 legs, S6 working=True on a clean commit. The single
+    red is this reproducibility row.

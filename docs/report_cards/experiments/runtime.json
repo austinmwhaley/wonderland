@@ -2,14 +2,14 @@
   "_meta": {
     "behavior_hash": "ae8061a48f9d41c2",
     "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_runtime.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/runtime.json",
-    "generated_at": "2026-11-26T02:42:35+00:00",
-    "git_commit": "5f8a2153d7e91cd8fb61ccfdefd77c4acd63ab01",
+    "generated_at": "2026-11-26T03:59:00+00:00",
+    "git_commit": "ea5e744b2c9144c7721389bfd1b6fc366e26791e",
     "producer": "measure_runtime.py"
   },
   "artifact_load_s": 0.02,
   "artifact_save_s": 0.02,
-  "close_seconds": 0.03,
-  "cold_seconds": 95.27,
+  "close_seconds": 0.07,
+  "cold_seconds": 93.54,
   "complete": true,
   "data": "/tmp/opencode/t0_loop/ref_v3b_6k",
   "device": "cpu",
@@ -34,15 +34,15 @@
   "n": 5000,
   "n_entities": 600,
   "n_expected": 5000,
-  "peak_rss_mb": 3334.5,
+  "peak_rss_mb": 3366.9,
   "products": {
     "path": "looking_glass/artifacts/cfm_v2k_vf2_bank",
     "registry_sha256": "919a932f1b657064",
     "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
   },
   "rows_per_s": 5.2,
-  "rss_mb_at_load": 558.6,
-  "seconds": 979.8,
+  "rss_mb_at_load": 558.8,
+  "seconds": 975.4,
   "slice_cap_gb": 32.0,
   "state_dims": {
     "forecast": 835,
@@ -55,5 +55,5 @@
   "state_forward_warm_s": 0.316,
   "state_rows_per_s": 1896.6,
   "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899",
-  "warm_seconds": 865.15
+  "warm_seconds": 864.23
 }

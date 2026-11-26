@@ -1,6 +1,6 @@
 # REPORT_CARD — B foundational, then PATH B > PATH A
 
-*Generated `2026-11-26T02:47:42+00:00` · commit `5f8a215` (`main` · dirty) · encoder behavior `ae8061a48f9d41c2`*
+*Generated `2026-11-26T04:04:20+00:00` · commit `ea5e744` (`main` · dirty) · encoder behavior `ae8061a48f9d41c2`*
 
 **Assessment:**
 
@@ -185,7 +185,7 @@ The judge below is the **consequence** (B+C). This section is **B itself**: a ro
 |---|---|---|---|---|---|
 | B4.1 | B-only dose-response / argmax | action-conditional response shape readable from the state (not through a judge leg) | quality | ✅ PASS | E share 0.2976 vs table 0.2438 (CI [+0.0242, +0.0848]) · random 0.2586 · destroyed 0.2384 · n=1485 · oracle ceiling 0.6404 |
 | B4.2 | OPE / IPS known-effect recovery | E recovers the known effect with a paired CI excluding 0 | quality | ✅ PASS | E policy IPS 0.1593 vs table 0.1517 (diff +0.01 [+0.00, 0.0141] > 0) · accE 0.296 vs accT 0.247 · random IPS None · n_test=74746 · levels {'0': 0.2515, '1': 0.2482, '2': 0.252, '3': 0.2482} |
-| B4.3 | Action-invariance | representation invariant to assignment, still predictive of the outcome | reporting | ❌ FAIL | encoder_decision_law.json: cutoff band cert not ok — P1/P2 bit-identical=False; P1 vs stored S 0.000e+00 (band 6.199e-07) / E 9.585e-04 (band 1.557e-02); P3 (eager) S 2.018e-04 / E 1.028e-02 (<= 4x band); teeth faded 0.000e+00 < raw 8.502e-01 over 5000 gapped customers; close_at 1735689600.0 |
+| B4.3 | Action-invariance | representation invariant to assignment, still predictive of the outcome | reporting | ❌ FAIL | encoder_decision_law.json: cutoff band cert not ok — P1/P2 bit-identical=True; P1 vs stored S 1.312e-03 (band 6.199e-07) / E 6.248e-02 (band 1.557e-02); P3 (eager) S 0.000e+00 / E 9.585e-04 (<= 4x band); teeth faded 1.312e-03 < raw 8.502e-01 over 5000 gapped customers; close_at 1735689600.0 |
 
 ### B5 — Minimal & affordable · ✅ PASS
 
@@ -194,7 +194,7 @@ The judge below is the **consequence** (B+C). This section is **B itself**: a ro
 | # | Property | Metric | Green means | Verdict | Evidence / missing producer |
 |---|---|---|---|---|---|
 | B5.1 | Minimality k_min | served rank = the frozen reconstruction certificate | quality | ✅ PASS | served shape rank 32 == k_min 32 (shape full 32) · explicit block 16 · joint floor 32 (unconstrained) · n_train 451 / n_test 439 · noise 0.04773 |
-| B5.2 | Cost / runtime / constant-state | runtime, memory and incremental-update receipt | reporting | ✅ PASS | 5000/5000 customers · cold 95.27s / warm 865.15s · 5.2 rows/s · dims 256/256 · peak RSS 3334.5 MB (slice 32.0 GB) · incremental (absorbed 0, idle 5000, wall 3.45s) |
+| B5.2 | Cost / runtime / constant-state | runtime, memory and incremental-update receipt | reporting | ✅ PASS | 5000/5000 customers · cold 93.54s / warm 864.23s · 5.2 rows/s · dims 256/256 · peak RSS 3366.9 MB (slice 32.0 GB) · incremental (absorbed 0, idle 5000, wall 3.45s) |
 
 ### B6 — Transferable · ✅ PASS
 
@@ -286,12 +286,12 @@ The leg verdict above is computed from these rows; a task can PASS while its leg
 
 | Stage | Working-state proof | Verdict | Evidence |
 |---|---|---|---|
-| **S1** Schema resolution (universal input) | renamed-schema + new-field pass, zero code edits | ✅ PASS | [renamed_end_to_end] OK: renamed client_id/occurred_at/event/attributes/total -> onboard resolved {'customer_key': 'client_id', 'event_ts':   ·measure_input_law.py on 5f8a215 |
-| **S2** Vocabulary & numeric encoding | unseen-value path exercised; transform receipts; permutation invariance <= tol | ✅ PASS | [unseen_value_path] OK: frozen schema (7 event types, vocab sizes [1, 10, 4, 3, 7, 3, 1, 4, 4, 396, 1, 1, 1, 4, 4]) encoded a batch containi  ·measure_input_law.py on 5f8a215 |
-| **S3** Lawful dynamics (the engine) | merge/equivariance/mass-additivity exact on data; tau receipted from spectra; stable from step 0 | ✅ PASS | [scan_associativity] OK: merge law F(g∘f)=F(g)∘F(f) on 6 real sequences x 5 split points (float64, model's own decay/drive, continuous_time=  ·measure_dynamics_law.py on 5f8a215 |
-| **S4** Buckets (the outlets) | per-bucket accessibility parity + per-bucket negative controls | ✅ PASS | [outlet_schema] OK: 8 views / 40000 rows; declared-not-served [] advertised | [decodability] OK: linear-head decoders beat random+destroyed   ·measure_views_law.py on 5f8a215 |
-| **S5** The objective battery | every content pressure beats its naive comparator (or is excluded and reported) | ✅ PASS | [ledger_reconstruction] OK: ledger recomputed from the raw stream by DuckDB (not a table copy); LINEAR head on the learned-shape donor (embe  ·measure_battery_law.py on 5f8a215 |
-| **S6** Certification (the card) | one command regenerates the card at a recorded commit + hashes | ✅ PASS | [full_chain_in_one_invocation] OK: 6 producer(s) run by this one command (S1+S2 190.0s, S3 19.4s, S4 498.4s, S5 8.8s, legs 218.2s, prov 2.2s  ·measure_certification_law.py on 5f8a215 |
+| **S1** Schema resolution (universal input) | renamed-schema + new-field pass, zero code edits | ✅ PASS | [renamed_end_to_end] OK: renamed client_id/occurred_at/event/attributes/total -> onboard resolved {'customer_key': 'client_id', 'event_ts':   ·measure_input_law.py on ea5e744 |
+| **S2** Vocabulary & numeric encoding | unseen-value path exercised; transform receipts; permutation invariance <= tol | ✅ PASS | [unseen_value_path] OK: frozen schema (7 event types, vocab sizes [1, 10, 4, 3, 7, 3, 1, 4, 4, 396, 1, 1, 1, 4, 4]) encoded a batch containi  ·measure_input_law.py on ea5e744 |
+| **S3** Lawful dynamics (the engine) | merge/equivariance/mass-additivity exact on data; tau receipted from spectra; stable from step 0 | ✅ PASS | [scan_associativity] OK: merge law F(g∘f)=F(g)∘F(f) on 6 real sequences x 5 split points (float64, model's own decay/drive, continuous_time=  ·measure_dynamics_law.py on ea5e744 |
+| **S4** Buckets (the outlets) | per-bucket accessibility parity + per-bucket negative controls | ✅ PASS | [outlet_schema] OK: 8 views / 40000 rows; declared-not-served [] advertised | [decodability] OK: linear-head decoders beat random+destroyed   ·measure_views_law.py on ea5e744 |
+| **S5** The objective battery | every content pressure beats its naive comparator (or is excluded and reported) | ✅ PASS | [ledger_reconstruction] OK: ledger recomputed from the raw stream by DuckDB (not a table copy); LINEAR head on the learned-shape donor (embe  ·measure_battery_law.py on ea5e744 |
+| **S6** Certification (the card) | one command regenerates the card at a recorded commit + hashes | ✅ PASS | [full_chain_in_one_invocation] OK: 6 producer(s) run by this one command (S1+S2 192.2s, S3 19.1s, S4 511.8s, S5 9.5s, legs 215.4s, prov 2.2s  ·measure_certification_law.py on ea5e744 |
 
 ## Certification hygiene
 
@@ -305,7 +305,7 @@ The leg verdict above is computed from these rows; a task can PASS while its leg
 
 ## What is blocking (exact missing receipts)
 
-- `B B4.3 [P2·B4] Action-invariance — encoder_decision_law.json: cutoff band cert not ok — P1/P2 bit-identical=False; P1 vs stored S 0.000e+00 (band 6.199e-07) / E 9.585e-04 (band 1.557e-02); P3 (eager) S 2.018e-04 / E 1.028e-02 (<= 4x band); teeth faded 0.000e+00 < raw 8.502e-01 over 5000 gapped customers; close_at 1735689600.0`
+- `B B4.3 [P2·B4] Action-invariance — encoder_decision_law.json: cutoff band cert not ok — P1/P2 bit-identical=True; P1 vs stored S 1.312e-03 (band 6.199e-07) / E 6.248e-02 (band 1.557e-02); P3 (eager) S 0.000e+00 / E 9.585e-04 (<= 4x band); teeth faded 1.312e-03 < raw 8.502e-01 over 5000 gapped customers; close_at 1735689600.0`
 
 ## Backward requirements (from PROMPT_BACKWARD)
 

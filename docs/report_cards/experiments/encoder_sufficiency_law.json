@@ -2,8 +2,8 @@
   "_meta": {
     "behavior_hash": "ae8061a48f9d41c2",
     "command": "measure_sufficiency_law.py --products looking_glass/artifacts/cfm_v2k_vf2 --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_sufficiency_law.json",
-    "generated_at": "2026-11-26T02:43:51+00:00",
-    "git_commit": "5f8a2153d7e91cd8fb61ccfdefd77c4acd63ab01",
+    "generated_at": "2026-11-26T04:00:25+00:00",
+    "git_commit": "ea5e744b2c9144c7721389bfd1b6fc366e26791e",
     "producer": "measure_sufficiency_law.py"
   },
   "arms": {
@@ -199,7 +199,7 @@
       "loss": {
         "floor": 1.066937,
         "full": 0.945003,
-        "learned_only": 0.835767,
+        "learned_only": 0.835766,
         "served_object": 0.922514
       },
       "n_A": 3515,
@@ -275,7 +275,7 @@
       "u": {
         "floor": 2.0,
         "full": 1.0,
-        "learned_only": 1.076492,
+        "learned_only": 1.076493,
         "served_object": 0.980225
       }
     },
@@ -299,15 +299,15 @@
     "registry_sha256": "676e52359995983a",
     "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
   },
-  "seconds": 38.5,
+  "seconds": 44.0,
   "u": {
-    "learned_only": 1.076492,
+    "learned_only": 1.076493,
     "served_object": 0.980225
   },
   "u_all_arms": {
     "floor": 2.0,
     "full": 1.0,
-    "learned_only": 1.076492,
+    "learned_only": 1.076493,
     "served_object": 0.980225
   },
   "validation": {
