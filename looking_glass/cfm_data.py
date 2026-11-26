@@ -104,6 +104,16 @@ def _read_stream(
     import duckdb
 
     db = str(cfg.db)
+    # DEC-699: detect a DuckDB database by its MAGIC, not by its extension. The real store is
+    # `data/duckdb/customer_event_stream.parquet` — a DuckDB database with a misleading name —
+    # so the extension-based branch sent it to read_parquet and failed on magic bytes.
+    def _is_duckdb_file(path: str) -> bool:
+        try:
+            with open(path, "rb") as fh:
+                return fh.read(12)[8:12] == b"DUCK"
+        except OSError:
+            return False
+
     is_ipc = db.endswith((".arrow", ".feather", ".ipc"))
     con = None
     try:
@@ -114,7 +124,7 @@ def _read_stream(
             src = "_stream"
             tcols = set(raw.columns)
         else:
-            is_file = db.endswith((".duckdb", ".ddb"))
+            is_file = db.endswith((".duckdb", ".ddb")) or _is_duckdb_file(db)
             con = duckdb.connect(db, read_only=True) if is_file else duckdb.connect()
             # Parquet/other files are queried in place via read_parquet (the
             # canonical compressed form); DuckDB files use their table.
