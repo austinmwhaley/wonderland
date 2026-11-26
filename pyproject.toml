@@ -35,7 +35,9 @@ testpaths = [
     "white_queen/tribunal/ope/tests",
     "rabbit_hole/tests",
 ]
-addopts = "-q"
+# DEC-681: 4 workers by default. The box also hosts an LLM server and the operator's desktop;
+# 8-16 workers starved it to the point of freezing on 2026-11-25. A CLI `-n` still overrides.
+addopts = "-q -n 4"
 markers = [
     "slow: integration/acceptance tests >~20s (inner loop: pytest -m 'not slow')",
 ]

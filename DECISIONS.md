@@ -13209,3 +13209,24 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     `pytest -n 8/16` while anything else is executing; or start a second GPU job. The parallel
     speedups were real (S4 546→124 s, sufficiency 488→27 s) but they are 4-worker speedups from
     now on, and they only run when the box is otherwise idle.
+
+- **DEC-681 (the freeze made impossible, not discouraged — a launch-time guard; operator direction 2026-11-25: "ensure that can't happen again and then start doing all your stuff again").**
+  - **MEASURED CAUSE.** Load ~13.7 on 20 cores with 54 GB free: a training job + a certification
+    chain + four subagent workstreams + `pytest -n 8/16` on a box that also runs the LLM server and
+    the operator's desktop. Memory was never the constraint; CPU contention was.
+  - **THREE MECHANICAL GUARDS (in `scripts/safe_run.py`, the canonical launcher).**
+    1. **One heavy job, ever.** An `flock` on `/tmp/wonderland-heavy.lock` held for the child's
+       lifetime; a second launch REFUSES and prints the holder's command. The lock is
+       deliberately NOT overridable — two heavy jobs is the exact situation that froze the box.
+       Nested launches inherit `WONDERLAND_HEAVY_HELD` and do not deadlock.
+    2. **Load gate.** Refuses to START when 1-minute load exceeds **0.35 per core** (7.0 on 20
+       cores), with `--force` for an explicit override of the LOAD check only.
+    3. **CPU quota + priority.** Every launched job runs under `CPUQuota=50% of cores` and
+       `Nice=10`, so even a runaway producer cannot starve the desktop or the LLM server.
+  - **TESTS RUN.** `--print-plan` OK; a trivial job runs; a concurrent second job is REFUSED with
+    the holder named; the same job runs immediately after the first releases the lock.
+  - **PYTEST.** `addopts = "-q -n 4"` (was `-q`), `pytest-xdist` pinned in `requirements-dev.txt`,
+    and `compute_policy.MAX_DEFAULT_JOBS = 4` (DEC-680). Three layers, because the freeze came
+    from three layers at once.
+  - **RESUME.** Work restarts only through `safe_run.py`, therefore one heavy job at a time by
+    construction.

@@ -32,6 +32,7 @@ This is a launcher, not a gate: it records what it did and returns the job's exi
 from __future__ import annotations
 
 import argparse
+import fcntl
 import os
 import resource
 import shutil
@@ -54,6 +55,68 @@ DEFAULT_FLOOR_GB = 8.0
 #: a systemd slice and not a container because the venv, the data and the GPU device live on this
 #: host; the enforcement is the same kernel cgroup Docker's --memory uses.
 DEFAULT_SLICE = "wonderland.slice"
+
+#: Load gate (DEC-681). Measured 2026-11-25: a training job + a certification chain + 4 subagent
+#: workstreams + `pytest -n 8/16` drove load to ~13.7 on 20 cores and the operator's desktop
+#: froze. Memory was never the constraint; contention was. These are policy, not tuning knobs.
+HEAVY_LOCK = "/tmp/wonderland-heavy.lock"
+LOAD_PER_CORE_MAX = 0.35  # refuse to START above this; leaves room for the LLM + desktop
+CPU_QUOTA_FRACTION = 0.5  # a heavy job may use at most half the cores, enforced by systemd
+
+#: Set on a child launched by this launcher so a nested invocation does not deadlock on the lock.
+_HEAVY_ENV = "WONDERLAND_HEAVY_HELD"
+
+
+def _load1() -> float:
+    try:
+        return float(open("/proc/loadavg").read().split()[0])
+    except OSError:
+        return 0.0
+
+
+def heavy_gate(*, force: bool = False) -> "object | None":
+    """One heavy job at a time, and only when the box has headroom.
+
+    Returns an open lock handle to hold for the child's lifetime (or None when inherited).
+    Exits with a clear refusal otherwise. `force` (or WONDERLAND_HEAVY_FORCE=1) overrides the
+    LOAD check but never the lock: two heavy jobs are never allowed, whatever the operator says,
+    because that is the specific situation that froze the machine.
+    """
+    if os.environ.get(_HEAVY_ENV):
+        return None
+    fh = open(HEAVY_LOCK, "a+")
+    try:
+        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        fh.seek(0)
+        held = fh.read().strip().splitlines()[-1:] or ["(unknown)"]
+        print(
+            f"safe-run: REFUSING — another heavy job is already running ({held[0]}).\n"
+            f"          One heavy job at a time (DEC-681); wait for it or kill it first.",
+            file=sys.stderr,
+        )
+        sys.exit(3)
+    fh.seek(0)
+    fh.truncate()
+    fh.write(" ".join(sys.argv) + "\n")
+    fh.flush()
+    load = _load1()
+    cores = os.cpu_count() or 1
+    if not (force or os.environ.get("WONDERLAND_HEAVY_FORCE") == "1"):
+        if load > LOAD_PER_CORE_MAX * cores:
+            print(
+                f"safe-run: REFUSING to start — load {load:.1f} on {cores} cores exceeds the "
+                f"{LOAD_PER_CORE_MAX:.2f}/core policy ceiling ({LOAD_PER_CORE_MAX * cores:.1f}). "
+                "Wait for the box to settle, or pass --force if you accept the contention.",
+                file=sys.stderr,
+            )
+            sys.exit(3)
+    return fh
+
+
+def _quota_pct() -> int:
+    cores = os.cpu_count() or 1
+    return max(100, int(round(cores * CPU_QUOTA_FRACTION)) * 100)
 
 
 def mem_available_gb(path: str = "/proc/meminfo") -> float:
@@ -212,6 +275,11 @@ def capped_command(
                 "--quiet",
                 f"--slice={slice_name}",
                 *tighter,
+                # DEC-681: never let one job monopolise the box — half the cores at most, and
+                # at a lower scheduling priority than the operator's desktop and the LLM server.
+                "-p",
+                f"CPUQuota={_quota_pct()}%",
+                "--nice=10",
                 "--",
                 *argv,
             ],
@@ -307,6 +375,11 @@ def main(argv: list[str] | None = None) -> int:
         help="systemd user slice holding the project's memory ceiling ('' disables)",
     )
     ap.add_argument("--print-plan", action="store_true", help="report the budget and exit")
+    ap.add_argument(
+        "--force",
+        action="store_true",
+        help="start despite a high load average (the one-heavy-job lock still applies)",
+    )
     ap.add_argument("--quiet", action="store_true", help="suppress the receipt line")
     ap.add_argument("cmd", nargs=argparse.REMAINDER)
     a = ap.parse_args(argv)
@@ -323,6 +396,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"safe-run: REFUSING to start — {why}", file=sys.stderr)
         return 2
 
+    lock = heavy_gate(force=a.force)
     run_argv, mechanism = capped_command(cmd, cap, a.slice or None)
     if not a.quiet:
         print(
@@ -340,6 +414,8 @@ def main(argv: list[str] | None = None) -> int:
     else:
         rc = subprocess.run(run_argv).returncode
 
+    if lock is not None:
+        lock.close()  # releases the one-heavy-job lock for the next caller
     if rc in (-9, 137):
         print(
             f"safe-run: the job was KILLED at the {cap:.1f} GB cap — it tried to use more than the "
