@@ -143,7 +143,14 @@ def main() -> int:
 
     df = (
         pl.DataFrame(rows)
-        .with_columns(pl.from_epoch(pl.col("event_ts"), time_unit="s").alias("event_ts"))
+        # CANONICAL CONTRACT: `event_ts` is ISO-8601 TEXT (demo_v2: "2024-01-01T00:00:00.000000").
+        # A Datetime here broke ingestion downstream (a strict strptime raised) — emit exactly
+        # the shape the contract names.
+        .with_columns(
+            pl.from_epoch(pl.col("event_ts"), time_unit="s")
+            .dt.strftime("%Y-%m-%dT%H:%M:%S.%6f")
+            .alias("event_ts")
+        )
         .sort(["customer_key", "event_ts", "event_type"])
     )
 
@@ -162,6 +169,18 @@ def main() -> int:
         "generator": "scripts/gen_synthetic_stream.py",
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+
+    # FAIL SAFE: the stream must be readable by the pipeline's own reader before anyone trains
+    # on it — a schema slip found after a 40-minute run is exactly the waste this prevents.
+    import sys as _sys
+
+    _sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from looking_glass.cfm_config import CFMConfig as _C
+    from looking_glass.cfm_data import _read_stream as _rs
+
+    _back = _rs(_C(db=str(dst), sample_customers=None))
+    assert _back.height == df.height, f"read-back row mismatch: {_back.height} != {df.height}"
+    assert {"customer_key", "event_ts", "event_type"} <= set(_back.columns), _back.columns
     print(
         f"{out}: {manifest['counts']['customers']} customers, "
         f"{manifest['counts']['events']:,} events, as_of {a.as_of}"
