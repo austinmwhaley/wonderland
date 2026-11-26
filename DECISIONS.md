@@ -13610,3 +13610,14 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **WHY NOT np.linalg.solve.** The serial head is not a plain ridge solve — RidgeCV selects λ via
     GCV. A hand-rolled solve would replace the alpha-selection machinery and risk parity; the
     shared factorization (one eigh + one loop per (view, control)) keeps the exact algorithm.
+
+- **DEC-706 (the encoder-only claim on the real stream: the learned state alone beats the 1-gram).**
+  - **MEASURED (same 5 k real model, same demo, --dims 0:256 = the raw learned contractive state, no
+    counter/level blocks).** head=logistic, no temperature: **nll_enc=1.504295 vs nll_base=1.5495**,
+    beats_unigram=True, paired CI **[−0.0608, −0.0299]**, n_B=1498.
+  - **WHY IT MATTERS.** The served-object claim (DEC-704) is the consumer-facing one; this is the
+    foundation claim — the encoder's learned state ALONE, with no deterministic blocks (counter,
+    level, generic measure) appended, beats the 1-gram by the same margin (−0.0453 served vs
+    −0.0452 encoder-only). The deterministic blocks add nothing measurable on this stream.
+  - **Honest reading.** The CI barely differs from the served object's, so the deterministic blocks
+    are not harmful but are not load-bearing either; the foundation value lives in the learned state.
