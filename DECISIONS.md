@@ -13379,3 +13379,22 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     whitening to one recomputed from the current states. (b) is 2 minutes and should come first.
   - **CARD NOW:** 39/40, B 8/9 sections, B+C 8/8 legs, S6 working=True on a clean commit. The single
     red is this reproducibility row.
+
+- **DEC-692 (the last red, solved: `build_cfm_from_blob` dropped the learned-measure head and the MTP heads — my E1 refactor's bug).**
+  - **ROOT CAUSE (measured, not inferred).** `build_cfm_from_blob` never recreated two things the
+    trainer creates dynamically:
+    * `measure_head` — attached by `cfm_training` after model construction, and part of the SERVED
+      measure. Without it the rebuilt model's E lost the learned measure → **E off by 6.2e-2**;
+    * `head_mtp` — built from `mtp_k`, which the blob does not store; the blob's own tensors say
+      there were 4 modules.
+    The load reported `missing=3 unexpected=10`; after the fix it is `missing=3` (only the new,
+    unused hazard head) and **`unexpected=0`**.
+  - **WHY IT MATTERED.** B4.3 compares a fresh rebuild to the stored artifact; a rebuild that
+    silently dropped a head is *not* the same model, so the row was reporting exactly what it
+    exists to report. The band (6.2e-7) was never the problem.
+  - **FIX.** Recreate `measure_head` from the blob's own weight shape before loading, and derive
+    `mtp_k` by counting `head_mtp.*.weight` when the blob omits it. Nothing else changed.
+  - **PROCESS NOTE.** This is the third defect today caused by a refactor whose *unit test passed*:
+    the E1 tests compared a rebuild built by the same builder (self-consistent), so they could not
+    see that the builder had drifted from the TRAINER. The lesson: a rebuild test must compare
+    against a TRAINER-produced artifact, not against another rebuild.

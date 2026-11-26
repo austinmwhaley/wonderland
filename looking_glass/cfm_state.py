@@ -281,7 +281,24 @@ def build_cfm_from_blob(blob: dict, *, tag: str = "", strict: bool = False) -> C
         survive_dim=int(blob.get("survive_dim", 0) or 0),
         rate_dim=int(blob.get("rate_dim", 0) or 0),
         profile_dim=int(blob.get("action_profile_dim", 0) or 0),
+        # DEC-692: `mtp_k` was MISSING from the rebuild, so a model loaded via
+        # `build_cfm_from_blob` silently lacked `head_mtp`; the learned measure head is
+        # attached separately below (the trainer creates it dynamically), and dropping it
+        # moved the SERVED embedding by 6e-2 — B4.3's artifact-vs-replica band failed ~2000x.
+        mtp_k=int(
+            blob.get("mtp_k")
+            or sum(1 for k in (blob.get("state") or {}) if k.startswith("head_mtp.") and k.endswith(".weight"))
+        ),
     )
+    # DEC-692: the trainer attaches `measure_head` dynamically (cfm_training), so a rebuild
+    # must recreate it from the blob's own tensor shape BEFORE loading — otherwise the served
+    # measure is silently dropped and E drifts.
+    _mh = (blob.get("state") or {}).get("measure_head.weight")
+    if _mh is not None:
+        import torch.nn as _nn
+
+        model.measure_head = _nn.Linear(int(_mh.shape[1]), int(_mh.shape[0]))
+
     # tolerate checkpoints from earlier revisions (e.g. a head added later):
     # load what matches, report what did not. The encoder trunk must match.
     missing, unexpected = model.load_state_dict(blob["state"], strict=strict)
