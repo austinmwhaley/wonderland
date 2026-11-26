@@ -13590,3 +13590,23 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     comparison is encoder vs a *customer-level* 1-gram — the same comparator family as the
     certified synthetic result, not a claim about the population. 1 k/5 k rungs differ by
     training budget; the numbers are the 5 k rung.
+
+- **DEC-705 (the S4 ridge fits are batched per view — 6.65× on the ridge path, parity measured).**
+  - **WHAT WAS CHANGED (scripts/measure_views_law.py, one file, +127/−8).** `_ridge_oos_batch`: one
+    standardized `RidgeCV(alphas=np.logspace(-3,3,25), alpha_per_target=True)` fit for ALL of a
+    view's targets — the scaler fit, the GCV eigendecomposition and the 25-alpha loop are done ONCE
+    per (view, control) instead of once per target. `alpha_per_target=True` is required for parity:
+    it selects one alpha per target, exactly what the serial per-target fits select. `_fit_view`
+    assembles the same records (same paired CIs, same MLP diagnostic, same record schema).
+    `--serial-ridge` forces the historical per-(view,target) path; the default is the batched one.
+  - **MEASURED PARITY (real fixture cfm_v2k_vf2_cert + demo_v2, 8 views × 7 targets).** Max |delta|
+    on r2_linear 3.2e-11; CI relative deltas 5.3e-12/6.6e-12; **0** `beats_controls` mismatches,
+    **0** `gap` mismatches; real-fixture joblib smoke with real MLPs: r2_mlp identical, r2_linear
+    ≤ 2.1e-12.
+  - **MEASURED SPEED.** Ridge-only, in-process, real fixture: **94.1 s → 14.2 s (6.65×)**;
+    e.g. `shape` (256 feats) 13.7→1.8 s (7.4×), `measure` (595 feats) 43.4→6.9 s (6.3×).
+    End-to-end wall-clock improves less than that — the ~56 per-cell MLPs (~15 s each, unchanged)
+    dominate the producer; the batched ridge removes the ridge cost, not the MLP cost.
+  - **WHY NOT np.linalg.solve.** The serial head is not a plain ridge solve — RidgeCV selects λ via
+    GCV. A hand-rolled solve would replace the alpha-selection machinery and risk parity; the
+    shared factorization (one eigh + one loop per (view, control)) keeps the exact algorithm.
