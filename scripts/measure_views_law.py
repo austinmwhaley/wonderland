@@ -147,6 +147,41 @@ def _jobs() -> int:
     return jobs()
 
 
+def _ridge_oos_batch(Ea, Ya, Eb, Yb):
+    """One standardized RidgeCV fit for ALL targets at once — the batched analogue of
+    `_ridge_oos`, with the SAME head and the SAME GCV alpha selection, per target.
+
+    The serial path fits a fresh `StandardScaler()` + `RidgeCV()` per (view, target) cell,
+    which re-does the scaler fit, the GCV decomposition (the shared eigendecomposition of the
+    covariance matrix) and the 25-alpha loop n_targets times for one view. Here the scaler
+    fit, the GCV decomposition and the per-alpha work are done ONCE per (view, control) and
+    shared across the stacked targets (alpha_per_target=True selects one alpha per target,
+    which is exactly what the serial per-target fits select). Same alphas, same head — the
+    predictions match the serial path to float tolerance (measured: max |delta| ~ 3e-15 on
+    1776 x 601 synthetic data).
+
+    Ya: (N_a, n_targets), Yb: (N_b, n_targets). Returns (P, r2) with P (N_b, n_targets) and
+    r2 (n_targets,), or (None, None) when the view is not measurable (fewer than 8 A rows).
+    """
+    if len(Ea) < 8:
+        return None, None
+    from sklearn.linear_model import RidgeCV
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
+    m = make_pipeline(
+        StandardScaler(),
+        RidgeCV(alphas=np.logspace(-3, 3, 25), alpha_per_target=True),
+    )
+    m.fit(Ea, Ya)
+    p = m.predict(Eb)
+    if p.ndim == 1:
+        p = p.reshape(-1, 1)
+    ss = np.sum((Yb - Yb.mean(axis=0)) ** 2, axis=0)
+    r2 = 1.0 - np.sum((Yb - p) ** 2, axis=0) / ss
+    return p, r2
+
+
 def _fit_pair(view, name, Ea, Eb, ya, yb, rand, destroyed):
     """One (view, target) cell: the linear head, its two controls, and the MLP diagnostic.
 
@@ -178,6 +213,63 @@ def _fit_pair(view, name, Ea, Eb, ya, yb, rand, destroyed):
         "ci_lo_vs_destroyed": float(lo_d),
         "gap": gap,
     }
+
+
+def _fit_view(view, names, Ya, Yb, Ea, Eb, rand, destroyed):
+    """Batched per-view fit: ONE ridge for all targets per control, instead of
+    n_targets separate sklearn fits.
+
+    Semantically identical to the serial loop over (view, target) cells in `_fit_pair` —
+    the same head (standardized RidgeCV, GCV alpha selection), the same controls, the same
+    paired CIs and the same MLP diagnostic per target — but the scaler fit, the GCV
+    decomposition and the per-alpha work are shared across the targets of one view.
+    Returns a list of records (one per evaluable target, in `names` order), or [] when the
+    view is not measurable (fewer than 8 A rows).
+    """
+    if len(Ea) < 8:
+        return []
+    mask = np.array(
+        [
+            float(np.std(Ya[:, j])) >= 1e-12 and float(np.std(Yb[:, j])) >= 1e-12
+            for j in range(Ya.shape[1])
+        ]
+    )
+    if not mask.any():
+        return []
+    idx = np.nonzero(mask)[0]
+    Ya_v, Yb_v = Ya[:, idx], Yb[:, idx]
+    # The controls go through the SAME head as the real view — a control beaten by a weaker
+    # head proves nothing, and this is where a fake "signal" would hide.
+    p_lin, r2_lin = _ridge_oos_batch(Ea, Ya_v, Eb, Yb_v)
+    p_rand, _ = _ridge_oos_batch(Ea, Ya_v, rand, Yb_v)
+    p_dest, _ = _ridge_oos_batch(Ea, Ya_v, destroyed, Yb_v)
+    if p_lin is None or p_rand is None or p_dest is None:
+        return []
+    recs = []
+    for k, j in enumerate(idx):
+        name, ya, yb = names[j], Ya[:, j], Yb[:, j]
+        p_l, p_r, p_d = p_lin[:, k], p_rand[:, k], p_dest[:, k]
+        _, lo_r, _ = _paired_ci((yb - p_r) ** 2 - (yb - p_l) ** 2)
+        _, lo_d, _ = _paired_ci((yb - p_d) ** 2 - (yb - p_l) ** 2)
+        p_mlp, r2_mlp = _mlp_oos(Ea, ya, Eb, yb)
+        gap = None
+        if p_mlp is not None:
+            mean, lo, hi = _paired_ci((yb - p_l) ** 2 - (yb - p_mlp) ** 2)
+            if lo > 0 and mean > PARITY_SIGMAS * (hi - lo) / 2.0:
+                gap = f"{view}/{name}: MLP R2={r2_mlp:.3f} > linear R2={r2_lin[k]:.3f}"
+        recs.append(
+            {
+                "view": view,
+                "target": name,
+                "r2_linear": float(r2_lin[k]),
+                "r2_mlp": None if r2_mlp is None else float(r2_mlp),
+                "beats_controls": bool(lo_r > 0 and lo_d > 0 and r2_lin[k] > 0),
+                "ci_lo_vs_random": float(lo_r),
+                "ci_lo_vs_destroyed": float(lo_d),
+                "gap": gap,
+            }
+        )
+    return recs
 
 
 def _matrix(view_map: dict, keys: list[str]):
@@ -256,13 +348,20 @@ def check_outlet_schema(views: dict, faceplate: dict, keys: list[str]) -> dict:
     }
 
 
-def _evaluate(views: dict, truth: dict, akeys, bkeys):
+def _evaluate(views: dict, truth: dict, akeys, bkeys, batched: bool = True):
     """Fit every head ONCE per (view, target) and return the records both gates read.
 
     Both S4 gates consume the same fits: computing them separately would fit the ridge twice
     and could report two different numbers for one pair (single source of truth).
+
+    By default the per-view ridge is FIT ONCE per control for all of the view's targets
+    (`_fit_view`, batched): the scaler fit, the GCV decomposition and the per-alpha work are
+    shared across targets. `batched=False` keeps the historical per-(view, target) cell loop
+    (`_fit_pair`, serial sklearn fits) as the fallback — the two paths are numerically
+    equivalent (same head, same alphas, same GCV selection); `--serial-ridge` forces it.
     """
     usable, excluded = _target_matrix(truth, akeys, bkeys)
+    names = list(usable)
     rng = np.random.default_rng(SEED)
     tasks, unreadable = [], []
     for view, by_key in views.items():
@@ -273,14 +372,29 @@ def _evaluate(views: dict, truth: dict, akeys, bkeys):
         # drawn HERE, in the historical sequential order, so the control matrices are
         # identical to the serial loop's; only the fits move to workers.
         rand, destroyed = _controls(rng, Eb)
-        for name, (ya, yb) in usable.items():
-            tasks.append((view, name, Ea, Eb, ya, yb, rand, destroyed))
+        if not names:
+            # no evaluable target: the serial path simply appends no cells for this view
+            # (the same view is then reported as undecodable, not as ragged).
+            continue
+        if batched:
+            Ya = np.column_stack([usable[n][0] for n in names])
+            Yb = np.column_stack([usable[n][1] for n in names])
+            tasks.append((view, names, Ya, Yb, Ea, Eb, rand, destroyed))
+        else:
+            for name, (ya, yb) in usable.items():
+                tasks.append((view, name, Ea, Eb, ya, yb, rand, destroyed))
     from joblib import Parallel, delayed
 
-    results = Parallel(n_jobs=_jobs(), prefer="processes")(
-        delayed(_fit_pair)(*args) for args in tasks
-    )
-    recs = [r for r in results if r is not None]
+    if batched:
+        results = Parallel(n_jobs=_jobs(), prefer="processes")(
+            delayed(_fit_view)(*args) for args in tasks
+        )
+        recs = [r for sub in results for r in sub if r is not None]
+    else:
+        results = Parallel(n_jobs=_jobs(), prefer="processes")(
+            delayed(_fit_pair)(*args) for args in tasks
+        )
+        recs = [r for r in results if r is not None]
     return recs, unreadable, excluded
 
 
@@ -600,6 +714,11 @@ def main() -> int:
     )
     ap.add_argument("--demo", default=str(ROOT / "rabbit_hole" / "data"))
     ap.add_argument("--out", default=str(ROOT / "docs/report_cards/experiments/judge_stages.json"))
+    ap.add_argument(
+        "--serial-ridge",
+        action="store_true",
+        help="force the historical per-(view, target) sklearn fits instead of the batched one",
+    )
     a = ap.parse_args()
 
     db = _products_db(a.products)
@@ -621,7 +740,7 @@ def main() -> int:
             file=sys.stderr,
         )
 
-    recs, unreadable, excluded = _evaluate(views, truth, akeys, bkeys)
+    recs, unreadable, excluded = _evaluate(views, truth, akeys, bkeys, batched=not a.serial_ridge)
     checks = {
         "outlet_schema": check_outlet_schema(views, faceplate, akeys + bkeys),
         "decodability": check_decodability(recs, unreadable, excluded, len(views)),
