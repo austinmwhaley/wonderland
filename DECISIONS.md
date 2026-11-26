@@ -13521,3 +13521,16 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     benchmark was. The right next test is the **real stream** (`data/duckdb`: 120k customers,
     12.4M events, 3 years, real funnel), where the 1-gram is weak for real reasons and the
     sequential structure is genuine.
+
+- **DEC-701 (the real-stream run must use the SAMPLE ladder — passing the whole population starves the GPU budget).**
+  - **MEASURED FAILURE.** `--customers 120000` on the real store reads the full 12.4 M events (~several
+    GB of frame + page cache), which drops `MemAvailable` enough that the derived GPU budget collapses
+    to **5.13 GiB** mid-run; the fused attr head then OOMs on a 20 MiB allocation.
+  - **WHY IT WAS MY MISTAKE.** The pipeline is explicitly built around samples: `--customers N`
+    (sample size), `--sample-a N` (population A, encoder training), `--sample-b N` (population B,
+    plugin training), and the sampling happens in SQL (a hash threshold), so a 5k sample reads ~1/24
+    of the store. Using the whole population is not the designed path and is not needed: the gate's
+    split is 70/30 of whatever sample is drawn.
+  - **RULE.** On the real stream, run the sample ladder (5k first); scale N only after the step time
+    and the memory receipt say it fits. This is the same "smallest rung that can answer the question"
+    rule the project already applies to models.
