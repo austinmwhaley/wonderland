@@ -13534,3 +13534,19 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **RULE.** On the real stream, run the sample ladder (5k first); scale N only after the step time
     and the memory receipt say it fits. This is the same "smallest rung that can answer the question"
     rule the project already applies to models.
+
+- **DEC-702 (the sampling rule made mechanical — a population-sized read is now refused at launch; operator direction: "add something to AGENTS.md ... ensure that issue doesn't happen again").**
+  - **MEASURED FACT THAT CAUSED IT.** The reader samples **3×** `--customers` (the A/B split needs a
+    margin): `--customers 5000` → ~15 000 customers. The derived GPU budget comes from
+    `MemAvailable` at launch, and a large frame (plus its page cache) lowers that number — measured:
+    the allowance collapsed to **5.1 GiB** and the run OOM'd on a 20 MiB allocation while 18 GiB of
+    device memory sat free.
+  - **DOCTRINE (AGENTS.md §"Data scale and sampling", binding):** never pass the population; a large
+    frame starves the derived GPU budget; climb the sample ladder (start `--customers 1500` ≈ 4.5 k),
+    read the `[read]` and `[gpu-budget]` lines, scale only when they say it fits. The gate's split is
+    70/30 of whatever sample is drawn, so the protocol never requires the population.
+  - **CODE GUARD.** `customer_foundation_model` refuses any request whose implied read
+    (`3 × --customers`) exceeds `--max-sample-customers` (default 20 000) unless
+    `--allow-large-sample` is passed, and the refusal prints the implied size and the reason.
+    Verified: `--customers 120000` → refused with "implies a ~360000 customer read"; `--customers
+    5000` → allowed, `[read] ... sampled ~15000`.

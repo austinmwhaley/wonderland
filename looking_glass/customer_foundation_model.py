@@ -285,6 +285,18 @@ def main(argv=None):
     ap.add_argument("--db", default=CFMConfig.db)
     ap.add_argument("--customers", type=int, default=CFMConfig.sample_customers)
     ap.add_argument(
+        "--max-sample-customers",
+        type=int,
+        default=20000,
+        help="refuse a request whose implied read (3x --customers) exceeds this; the derived GPU "
+        "budget collapses on a large frame (AGENTS.md: data scale and sampling)",
+    )
+    ap.add_argument(
+        "--allow-large-sample",
+        action="store_true",
+        help="explicitly accept a sample above --max-sample-customers (it will likely OOM)",
+    )
+    ap.add_argument(
         "--anchors",
         type=int,
         default=None,
@@ -333,6 +345,18 @@ def main(argv=None):
         "--set state_half_life_days=7 --set dim=128",
     )
     a = ap.parse_args(argv)
+    # DEC-702: refuse a population-sized read BEFORE it costs 20 minutes and an OOM. The reader
+    # samples 3x, so the implied frame is 3 * --customers; the derived GPU allowance depends on
+    # MemAvailable, which a large frame lowers.
+    _implied = 3 * int(a.customers or 0)
+    if _implied > int(a.max_sample_customers) and not a.allow_large_sample:
+        raise SystemExit(
+            f"refusing: --customers {a.customers} implies a ~{_implied} customer read "
+            f"(the reader samples 3x for the A/B split), above --max-sample-customers "
+            f"{a.max_sample_customers}. A frame that large lowers MemAvailable and collapses the "
+            "derived GPU budget. Climb the sample ladder (start ~1500) or pass "
+            "--allow-large-sample explicitly."
+        )
     anchors = a.anchors if a.anchors is not None else CFMConfig.n_anchors
     cfg = sample_a(a.customers, anchors, db=a.db, epochs=a.epochs, device=a.device)
     cfg.out_dir = a.out_dir

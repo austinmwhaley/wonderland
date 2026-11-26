@@ -438,6 +438,26 @@ principle is *wrong*. When principles conflict, apply the conflict order
 (**Robust → Adaptive → Universal → Lawful → Efficient → Honest**; Lawful and Robust outrank
 convenience).
 
+### Data scale and sampling (binding — how NOT to OOM the box)
+
+The trainer is built around **samples**, never the population. Three rules, all learned the hard way:
+
+1. **Never pass the population to `--customers`.** The reader samples `3 × --customers` customers
+   (the A/B split needs a margin), so `--customers 5000` means ~15 000 customers. Asking for
+   120 000 reads the entire store.
+2. **A large frame starves the GPU budget.** `gpu_budget.derive` computes the device allowance from
+   `MemAvailable` at launch. Reading a multi-GB frame (and the page cache it leaves behind) lowers
+   that number — measured: a population read collapsed the allowance to **5.1 GiB** and the run
+   OOM'd on a 20 MiB allocation even though the GPU had 18 GiB free.
+3. **Climb the sample ladder.** Start at the smallest rung that can answer the question
+   (`--customers 1500` → ~4.5 k customers), read the `[read]` line and the `[gpu-budget]` line, and
+   only scale N after those numbers say it fits. The gate's split is 70/30 of whatever sample is
+   drawn, so the protocol does not require the population.
+
+`customer_foundation_model` refuses a request whose implied sample exceeds `--max-sample-customers`
+(default 20 000 → a ~60 k-customer read) unless `--allow-large-sample` is passed explicitly. The
+refusal names the derived number so the operator can see what was about to happen.
+
 ### Compute policy (binding — the directive, made mechanical)
 
 `AGENTS.md` binds this project to **maximise GPU utilisation, parallelism and
