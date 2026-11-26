@@ -13422,3 +13422,25 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     artifact change; (b) B producers are independent and could run 2-wide, but the memory ceiling
     makes that a marginal ~2 min for real OOM risk — not adopted; (c) S1+S2 is now the longest
     stage at ~200 s and is dominated by three genuine training spikes, not by overhead.
+
+- **DEC-694 (throughput ceiling, measured: the workload is a 996-step sequential recurrence; ~60–70k tok/s is the architecture's limit, not the GPU's).**
+  - **EXPERIMENTS (all on demo_v2, 500 customers, batch 64, seq 996 unless stated).**
+    | config | s/step | tok/s | note |
+    |---|---|---|---|
+    | baseline | 1.074 | 59.3k | armijo 4 |
+    | `torch.compile(model, max-autotune)` | 1.062 | 60.0k | **no gain** — the GPU is busy, not launch-bound |
+    | lean objectives (8 of 20) | 0.927 | 68.7k | **+16%** — the loss family is not the main cost |
+    | batch 128 + armijo 16 | 1.798 | 70.8k | +19%, needs 20 GB |
+  - **WHY.** The step is a **sequential scan over 996 time steps**; time scales with TOKENS, not with
+    batch, and the per-token cost is dominated by elementwise work inside the recurrence and the
+    loss masks (~80% of GPU time; matmuls are 6.7%). At 60–70k tok/s the GB10 is executing a
+    serial workload; there are no idle SMs to reclaim.
+  - **THE ONLY LARGE LEVERS, and their real costs.** (a) A trunk that parallelises over time
+    (attention/looped GPT) — measured WORSE on the served embedding (1.2245 vs 1.2041), so it
+    trades quality for speed; (b) fewer training tokens (fewer epochs / shorter seq_len) —
+    linear time savings, a quality question the governor already partially decides; (c) a
+    multi-hour fused-loss rewrite — the profile says it caps out around 2–3×, not 10–50×.
+  - **WHAT IS ALREADY FAST.** The certification chain went from ~25 min to **~14 min** (thread
+    caps, DEC-693); S4 6.5×, legs 4×, runtime 9×. Iteration runs are 65 s (skip_products) vs 183 s.
+  - **`LG_COMPILE`** remains available (opt-in, default off) but is not adopted: it measured a
+    0.6% difference and adds recompile warnings.

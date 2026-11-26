@@ -354,6 +354,17 @@ def train_cfm(cfg: CFMConfig):
         except Exception as _e:  # noqa: BLE001
             print(f"[distill] unavailable: {_e}", flush=True)
             _DISTILL = None
+    # DEC-694: whole-model compilation, opt-in. The step is thousands of tiny kernels; the
+    # scan-only compile left them untouched. `max-autotune` lets inductor fuse the elementwise
+    # chains across the trunk AND the heads. Numerics may shift in the last bits — accepted in
+    # exchange for using the hardware (operator direction 2026-11-25).
+    if os.environ.get("LG_COMPILE") == "1":
+        try:
+            model = torch.compile(model, mode="max-autotune", dynamic=False)
+            print("[compile] model compiled (max-autotune)", flush=True)
+        except Exception as exc:  # noqa: BLE001 - never break a run for a speed flag
+            print(f"[compile] failed ({exc}); running eager", flush=True)
+
     params = [q for q in model.parameters() if q.requires_grad]
     tau = 0.99  # EMA of the JEPA target encoder (documented fallback)
     # ---- train/val split of sample A (shared with the portfolio grade) ----
