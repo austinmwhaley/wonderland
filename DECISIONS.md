@@ -13165,3 +13165,30 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     readout side), then I2+I3 as one hazard upgrade, then I5 so the next claims are measured at
     two horizons. I6 is queued for an operator decision because it changes the project's own
     definition of a foundation model.
+
+- **DEC-679 (two encoder-side ideas measured — both NEGATIVE; recorded once, not retried).**
+  - **I1 · last+mean pooling (DEC-678)** — appended the masked mean of the frozen encoder's `y`
+    to the served object (200 → 456 dims; `scripts/build_meanpool_e.py`, no retrain, 12 s):
+    **nll 1.146073 vs the 1.142094 record ⇒ +0.004 WORSE**. The mean adds nothing the last state
+    does not already carry at this horizon. **Rejected.**
+  - **I2-as-MSE · the hazard objective (DEC-676)** — trained at the full population with
+    `use_hazard=true` (574 steps, served 5000 customers), measured on the SAME object type as the
+    SSM baseline:
+    * served 272-dim: **1.204967 vs 1.204132** (+0.0008, indistinguishable)
+    * learned shape slice (0:256): **1.204238 vs 1.203603** (+0.0006); per class purchase
+      +0.0056, search +0.0100, view +0.0038, email −0.0098.
+    So forcing "time until the next occurrence" into the state via an **MSE on log-gaps** did not
+    move phase. **Rejected as implemented** — the objective is live and correct (6 hazard losses,
+    sane scales), the *loss* is the weak link: the TPP literature models the inter-event
+    distribution with a proper likelihood (log-normal mixtures), not squared error (DEC-678 I2).
+  - **WHAT THIS NARROWS TO.** Two independent readout-side interventions (mean pooling, hazard)
+    both failed while the hand recency block succeeds, and the exhaustive subset sweep says the
+    current 200-dim object is within **0.015 nats** of the best achievable subset (1.126928,
+    which contains NO learned state). Conclusion: on this stream, with this encoder, the
+    next-event information is essentially saturated — further gains need a genuinely different
+    training signal (a proper TPP likelihood, or a future-window target), not another readout.
+  - **BEST SUBSET CONTAINING THE LEARNED STATE (measured, not adopted):**
+    `shape+response+action+elapsed` = **61 dims, nll 1.137327** (−0.0048 vs the 200-dim object,
+    and it keeps the encoder). Not adopted because the served composition is referenced by
+    B5.1's rank/width receipt and the delivery port; a 0.005 gain does not justify re-cutting the
+    certified contract without a full chain.

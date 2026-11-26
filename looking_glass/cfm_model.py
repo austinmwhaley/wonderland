@@ -1163,7 +1163,7 @@ class CFM(nn.Module):
         # the objective costs one head, not one per type. Guarded by the objective name, so
         # checkpoints trained without it keep an identical state dict.
         self.head_haz = nn.Linear(dim, 1)
-        self.haz_type_emb = nn.Embedding(max(int(getattr(vocab, 'n_et', 0)), 1), dim)
+        self.haz_type_emb = nn.Embedding(max(int(getattr(vocab, "n_et", 0)), 1), dim)
         self.head_recency = nn.Linear(dim, 1)  # recent-activity level (velocity)
         self.head_foresight = nn.Linear(dim, dim)  # multi-horizon future-state prediction
         self.head_psr = nn.Linear(dim, 6)  # PSR: 3 horizons x [count, value]
