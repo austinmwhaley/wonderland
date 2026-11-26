@@ -29,10 +29,16 @@ the customer event stream is mastered.
 (`measure_certification_law.py` → S1–S6 + the four judge legs + path-A provenance + **all 13 B
 producers**), S6 `working=True` 6/6, **B CERTIFIED 9/9 sections (24/24 rows)**, **B+C DONE 8/8
 legs**, no open BREAKING/MAJOR requirement. **The outcome gate B9.1 PASSES**: the encoder's served
-object beats the pooled 1-gram on the customer event stream — nll **1.173099 vs 1.423192**, margin
-**−0.250093**, paired CI **[−0.2908, −0.2116]** — recorded as **M1** in
-`docs/report_cards/experiments/best_known.json` (7 records, monotone). **M1 is a floor**: every run
-must beat the record (DEC-647).
+object beats the pooled 1-gram on the customer event stream — nll **1.142094 vs 1.423192**, margin
+**−0.281098**, paired CI **[−0.3237, −0.2417]**; the **encoder ALONE** (the learned shape block)
+scores **1.221320 / −0.201872**, CI **[−0.2383, −0.1683]** — both published in
+`docs/report_cards/experiments/best_known.json` (9 records, monotone). **Every record is a floor**:
+each run must beat it (DEC-647). The served-object gain includes ~0.079 nats of hand statistics
+(recency/response/action), which the encoder-only record isolates and discloses (DEC-674).
+**Measured negatives this campaign, not retried:** mean+last pooling (+0.004 worse), the
+MSE-on-log-gap hazard objective (+0.0008), block-equalised consumer (+0.004 worse, classes traded),
+dual-trunk concatenation (1.212 vs 1.204), the looped GPT trunk (1.224 vs 1.204 on the same object;
+it does win 29/34 portfolio rows).
 **Honest qualifiers, recorded not narrated:** (i) the certified 1-gram is event-level while the
 target is customer-level, so its per-class numbers carry a prior tilt — the margin against a
 customer-level 1-gram is **0.127 [0.104, 0.151]**, still a win, half the headline (DEC-665);
