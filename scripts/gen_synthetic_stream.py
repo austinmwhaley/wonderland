@@ -33,17 +33,22 @@ CHANNELS = ("inbound", "outbound", "partner")
 
 
 def _customer_events(rng, start_ts: int, days: int, pid: int) -> list[dict]:
-    """One customer's timeline. Every event carries the fields a real schema would."""
+    """One customer's timeline as a STATE-DEPENDENT event process.
+
+    DEC-688: the first version made every session start with a `login`, so the first event
+    after any cutoff was ~98% `login` — a degenerate next-event target that no model can be
+    fairly tested on. Here each step DRAWS the next event type from a distribution that
+    depends on the customer's latent state (plan + engagement), so the target after a random
+    cutoff is varied by construction — which is the property this stream exists to test.
+    """
     plan_i = int(rng.choice(3, p=(0.45, 0.40, 0.15)))
     plan = PLANS[plan_i]
     region = REGIONS[int(rng.integers(0, len(REGIONS)))]
     channel = CHANNELS[int(rng.integers(0, len(CHANNELS)))]
     seats = int(max(1, rng.lognormal(1.2, 0.6)))
-    # latent engagement: drives login rate and the upgrade/cancel hazard
     eng = float(np.clip(rng.beta(2.0, 3.0) + (0.25 if plan_i else 0.0), 0.02, 0.98))
     mrr = {0: 0.0, 1: 29.0 * seats, 2: 199.0 * seats}[plan_i]
 
-    t = start_ts + int(rng.integers(0, 7 * 86400))
     out: list[dict] = []
 
     def emit(ts: int, etype: str, value: float = 0.0, **attrs):
@@ -60,11 +65,7 @@ def _customer_events(rng, start_ts: int, days: int, pid: int) -> list[dict]:
                         "region": region,
                         "channel": channel,
                         "seats": seats,
-                        **(
-                            {"source": "billing"}
-                            if etype in ("renewal", "upgrade", "downgrade")
-                            else {}
-                        ),
+                        **({"source": "billing"} if etype in ("renewal", "upgrade", "downgrade") else {}),
                         **attrs,
                     },
                     separators=(",", ":"),
@@ -72,52 +73,47 @@ def _customer_events(rng, start_ts: int, days: int, pid: int) -> list[dict]:
             }
         )
 
+    t = start_ts + int(rng.integers(0, 7 * 86400))
     emit(t, "signup", mrr, source="app")
     end = start_ts + days * 86400
-    login_gap = 86400.0 / max(eng * 1.2, 0.05)  # engaged customers log in more often
+    # mean inter-event gap: engaged customers act several times a week, others rarely
+    mean_gap = 86400.0 * (0.8 + 12.0 * (1.0 - eng))
     while t < end:
-        # activity in sessions: a login, then some feature use, occasionally a ticket
-        t += int(max(3600, rng.exponential(login_gap)))
+        t += int(max(600, rng.exponential(mean_gap)))
         if t >= end:
             break
-        emit(t, "login")
-        for _ in range(int(rng.poisson(2.0 + 6.0 * eng))):
-            t += int(max(30, rng.exponential(900)))
-            if t >= end:
-                break
+        # state-dependent type draw (paid customers can churn/renew; free ones upgrade)
+        p_login = 0.16 + 0.30 * (1.0 - eng)
+        p_feat = 0.40 + 0.25 * eng
+        p_ticket = 0.05 + 0.10 * (1.0 - eng)
+        p_up = 0.05 * eng if plan_i < 2 else 0.0
+        p_down = 0.02 * (1.0 - eng) if plan_i > 0 else 0.0
+        p_cancel = 0.015 * (1.0 - eng) ** 2 if plan_i > 0 else 0.0
+        p_renew = 0.08 if plan_i > 0 else 0.0
+        probs = np.array([p_login, p_feat, p_ticket, p_up, p_down, p_cancel, p_renew], float)
+        probs = probs / probs.sum()
+        kind = int(rng.choice(7, p=probs))
+        if kind == 6:  # renewal, monthly cadence
+            emit(t, "renewal", mrr)
+        elif kind == 3:
+            plan_i += 1
+            plan = PLANS[plan_i]
+            mrr = {0: 0.0, 1: 29.0 * seats, 2: 199.0 * seats}[plan_i]
+            emit(t, "upgrade", mrr)
+        elif kind == 4:
+            plan_i -= 1
+            plan = PLANS[plan_i]
+            mrr = {0: 0.0, 1: 29.0 * seats, 2: 199.0 * seats}[plan_i]
+            emit(t, "downgrade", mrr)
+        elif kind == 5:
+            emit(t, "cancel", -mrr)
+            break
+        elif kind == 2:
+            emit(t, "ticket", 0.0, severity=int(rng.integers(1, 4)))
+        elif kind == 1:
             emit(t, "feature_use", 0.0, feature=f"f{int(rng.integers(0, 7))}")
-        if rng.random() < 0.06 * (1 - eng) + 0.01:
-            t += int(max(60, rng.exponential(3600)))
-            if t < end:
-                emit(t, "ticket", 0.0, severity=int(rng.integers(1, 4)))
-        # commercial events: upgrades for engaged free/pro users, churn for disengaged ones
-        if rng.random() < 0.004 * eng and plan_i < 2:
-            t += int(max(60, rng.exponential(7200)))
-            if t < end:
-                plan_i += 1
-                plan = PLANS[plan_i]
-                seats = int(max(seats, rng.lognormal(1.4, 0.5)))
-                mrr = {0: 0.0, 1: 29.0 * seats, 2: 199.0 * seats}[plan_i]
-                emit(t, "upgrade", mrr)
-        if plan_i > 0 and rng.random() < 0.002 * (1 - eng):
-            t += int(max(60, rng.exponential(7200)))
-            if t < end:
-                plan_i -= 1
-                plan = PLANS[plan_i]
-                mrr = {0: 0.0, 1: 29.0 * seats, 2: 199.0 * seats}[plan_i]
-                emit(t, "downgrade", mrr)
-        if plan_i > 0 and rng.random() < 0.0015 * (1 - eng) ** 2:
-            t += int(max(60, rng.exponential(7200)))
-            if t < end:
-                emit(t, "cancel", -mrr)
-                break
-    # monthly renewals for paid customers
-    if plan_i > 0:
-        rt = start_ts + 30 * 86400
-        while rt < min(end, t):
-            if rng.random() < 0.97:
-                emit(rt, "renewal", mrr)
-            rt += 30 * 86400
+        else:
+            emit(t, "login")
     out.sort(key=lambda r: r["event_ts"])
     return out
 

@@ -13297,3 +13297,22 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **STATUS.** The full SaaS training (5000 customers, seq_len 512, batch 32, 16 GB cap) is
     running; the gate measurement follows automatically. This is the cross-stream test of the
     foundation claim (DEC-683).
+
+- **DEC-688 (the second stream's FIRST version had a degenerate target — a test that could not have told us anything; fixed and verified BEFORE training).**
+  - **MEASURED.** In the first SaaS generator every session began with a `login`, so the first
+    event after any cutoff was **98% `login`** (split A: login 3351, renewal 36, feature_use 32,
+    ticket 2; max share **0.980**, entropy **0.08 nats**). A 1-gram that always predicts `login`
+    would be near-perfect and the encoder could only lose. Training on it would have produced a
+    meaningless "negative" — exactly the kind of confounded test this project has been burned by.
+  - **THE FIX.** The event process is now a **state-dependent draw** at every step (plan × latent
+    engagement: login / feature_use / ticket / upgrade / downgrade / cancel / renewal), with gaps
+    scaled by engagement and commercial events changing the state. Regenerated: 5000 customers,
+    **558,332 events**, and the target is varied — split A **feature_use 1742, login 908,
+    ticket 307, renewal 168, upgrade 27, downgrade 18, cancel 5**; max share **0.549**, entropy
+    **1.149 nats**.
+  - **THE PROCEDURE CHANGE (kept).** The label distribution is now checked BEFORE a training run
+    (a 10-second computation), because a degenerate target makes a 20-minute run worthless. This
+    is the same principle as the population guard: the measurement's preconditions are verified,
+    not assumed.
+  - **STATUS.** Training the same recipe on the corrected stream (5000 customers, batch 32,
+    derived seq_len, 16 GB cap) is running; the gate measurement follows.
