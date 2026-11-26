@@ -13444,3 +13444,20 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     caps, DEC-693); S4 6.5×, legs 4×, runtime 9×. Iteration runs are 65 s (skip_products) vs 183 s.
   - **`LG_COMPILE`** remains available (opt-in, default off) but is not adopted: it measured a
     0.6% difference and adds recompile warnings.
+
+- **DEC-695 (the step is GPU-EXECUTION bound, not Python/launch bound — measured with phase timers).**
+  - **MEASURED (warm, per `_task_losses` call):** `collate 3 ms · encode launch 2 ms · losses
+    launches 25 ms`, while the step wall time is **~1.04–1.24 s**. So the Python side contributes
+    ~30 ms; the remaining ~1 s is the GPU EXECUTING the queued graph (trunk + counter/level/distill
+    branches + ~20 losses + backward).
+  - **WHAT THIS KILLS.** The "launch overhead / CPU-bound" story that motivated compiling the model
+    (measured 0.6% gain) and trimming objectives (13%) and position-subsampling the field losses
+    (16–19%). Those are all consistent with a graph whose GPU execution dominates.
+  - **THE HONEST CEILING.** ~60–70k tok/s for this trunk+branch+objective set on this box. To go
+    materially faster you either (a) do strictly less GPU work per token (fewer branches/losses:
+    measured ≤20% each), (b) fuse independent ops so tensor cores are used on larger tiles
+    (est. 2–3×, multi-hour refactor), or (c) change the trunk to one that parallelises over time
+    (attention) — measured WORSE on quality (1.2245 vs 1.2041).
+  - **KEPT (harmless, opt-in):** `aux_stride` (score auxiliary losses every Nth position; measured
+    stride 2/4/8 = 0.96/0.90/0.87 s per step on the 500-customer probe) and `LG_TIMING` phase
+    timers. Neither changes behaviour at its default.

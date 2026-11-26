@@ -257,6 +257,12 @@ class CFMConfig:
     # the test every k-th step and accepts unconditionally on the others, amortising 2 of the
     # ~4 forward-equivalents. Recorded in the tag (protocol axis), so receipts never mix.
     armijo_every: int = 1
+    # DEC-695: score the AUXILIARY losses on every Nth time position. Measured: the trunk
+    # forward+backward is 162 ms of a 1070 ms step; the other ~908 ms is ~20 objectives each
+    # doing logits/masks/CE over ALL 63k positions. Subsampling positions cuts that work
+    # proportionally. 1 = every position (historical behaviour); 4 = a quarter of the work.
+    # The next-event and dt losses keep every position (they are the primary signal).
+    aux_stride: int = 1
     batch: int = 64
     lr: float = 3e-3
     mask_frac: float = 0.15

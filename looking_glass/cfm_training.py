@@ -1291,9 +1291,19 @@ def _attr_mce(model, y_m1, emb_row, tgt_flat, valid_flat, nv, dev, cfg=None):
 
 def _task_losses(model, vocab, items, cfg, aux: dict | None = None):
     dev = model._dev()
+    _timing_on = os.environ.get("LG_TIMING") == "1"
+    if _timing_on:
+        import time as _time
+
+        _t0 = _time.perf_counter()
     t = _collate(items, vocab, dev)
+    if _timing_on:
+        _t1 = _time.perf_counter()
     x = model.tokens_batch(t)
     y, h = model.encode(t)
+    if _timing_on:
+        _t2 = _time.perf_counter()
+        print(f"[timing] collate {(_t1 - _t0) * 1000:.0f}ms encode {(_t2 - _t1) * 1000:.0f}ms", flush=True)
     B, T, _ = y.shape
     # Targets whose NEXT event is an exogenous ACTION are never predicted (the model
     # predicts the next BEHAVIOUR event). Pad targets stay masked too.
@@ -1323,26 +1333,36 @@ def _task_losses(model, vocab, items, cfg, aux: dict | None = None):
     }
     # Generic per-field self-supervision (no named roles). The heads are SHARED and
     # field-conditioned, so capacity is bounded and the schema is permutation-equivariant.
+    # DEC-695: auxiliary losses see every Nth position (cfg.aux_stride).
+    _s = max(1, int(getattr(cfg, "aux_stride", 1) or 1))
+    _ys = y[:, :-1:_s] if _s > 1 else y[:, :-1]
+    _vt = valid_t[:, ::_s] if _s > 1 else valid_t
+    _v = _vt.reshape(-1)
+    _nv = _v.sum().clamp(min=1)
     for f in getattr(model, "attr_fields", ()):
         if f in t and model.head_attr is not None:
             j = model._attr_index[f]
+            _tg = t[f][:, 1::_s] if _s > 1 else t[f][:, 1:]
             T_[f"attr_next:{f}"] = _attr_mce(
                 model,
-                y[:, :-1],
+                _ys,
                 model.attr_field_emb.weight[j],
-                t[f][:, 1:].reshape(-1),
-                valid,
-                nv,
+                _tg.reshape(-1),
+                _v,
+                _nv,
                 dev,
                 cfg,
             )
     for f in getattr(model, "numeric_fields", ()):
         if f in t and model.head_num is not None:
             nm = (t.get("num_mask") or {}).get(f)
-            m = valid_t * (nm[:, 1:].to(valid_t.dtype) if nm is not None else 1.0)
-            tgt = model._numeric_feature(f, t[f][:, 1:])
+            if nm is not None:
+                nm = nm[:, 1::_s] if _s > 1 else nm[:, 1:]
+            m = _vt * (nm.to(_vt.dtype) if nm is not None else 1.0)
+            _tf = t[f][:, 1::_s] if _s > 1 else t[f][:, 1:]
+            tgt = model._numeric_feature(f, _tf)
             j = model._num_index[f]
-            pred = model.head_num(y[:, :-1] + model.num_field_emb.weight[j]).squeeze(-1)
+            pred = model.head_num(_ys + model.num_field_emb.weight[j]).squeeze(-1)
             loss = F.mse_loss(pred, tgt, reduction="none")
             T_[f"num_next:{f}"] = (loss * m).sum() / m.sum().clamp(min=1)
     # DEC-676: per-type hazard. Target = the (log) time from each position to the next
@@ -1978,6 +1998,8 @@ def _task_losses(model, vocab, items, cfg, aux: dict | None = None):
             _tgt = _DISTILL["X"][torch.tensor(_rows, device=dev)]
             T_["distill_measure"] = F.mse_loss(_pred[torch.tensor(_keep, device=dev)], _tgt)
 
+    if _timing_on:
+        print(f"[timing] losses {(_time.perf_counter() - _t2) * 1000:.0f}ms", flush=True)
     return T_, h
 
 
