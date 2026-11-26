@@ -82,7 +82,7 @@ python3 scripts/report_card.py           # regenerate REPORT_CARD.md
 
 # gates (parallel: ~70 s instead of ~4 min)
 python3 scripts/principle_audit.py --all --strict
-ruff check . && ruff format --check . && pytest -m "not slow" -n 8
+ruff check . && ruff format --check . && pytest -m "not slow" -n 4
 ```
 
 ### Fast iteration vs certification — pick deliberately
@@ -90,7 +90,7 @@ ruff check . && ruff format --check . && pytest -m "not slow" -n 8
 | goal | command | cost |
 |---|---|---|
 | iterate on training | add `--set skip_products=true` | ~65 s (40 steps, 500 customers) vs ~183 s |
-| test gate | `pytest -m "not slow" -n 8` | ~70 s |
+| test gate | `pytest -m "not slow" -n 4` | ~2 min (leaves the box responsive) |
 | re-stamp one B row | `python3 scripts/measure_<name>.py` | seconds to minutes |
 | **full certification** | the one-command chain | ~20 min, all 13 B producers included |
 
@@ -100,7 +100,11 @@ never cite a number from such a run.
 ### Compute policy (`scripts/compute_policy.py`)
 
 * **PyTorch/CUDA is mandatory** for training and every model forward.
-* **joblib parallelism is the default** for independent fits (`LG_JOBS`, default 8).
+* **joblib parallelism is the default** for independent fits (`LG_JOBS`, default **4** —
+  the box hosts an LLM server and a desktop; 8–16 workers froze it on 2026-11-25).
+* **One heavy job at a time.** A training run, a certification chain, a swarm and a test suite
+  are four different ways to own the machine; running two of them at once is what made it
+  unresponsive.
 * **GPU Polars is opt-in** (`LG_POLARS_GPU=1`): proven to run on this GB10 but measured 0.9× on
   the real demo query, so it is not the default — re-measure before adopting for a new shape.
 * **DuckDB is CPU-only**: it has no GPU execution backend.

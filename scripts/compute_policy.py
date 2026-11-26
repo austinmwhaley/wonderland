@@ -29,12 +29,19 @@ from __future__ import annotations
 import os
 
 
+#: Hard ceiling on default worker count. Measured 2026-11-25: the box also hosts an LLM server
+#: (sglang) and a desktop; running 8-16 workers starved the whole machine to the point of
+#: freezing. Four workers leaves the co-tenant and the desktop responsive and still gives the
+#: 4x speedups the parallel producers were built for; an operator who wants more sets LG_JOBS.
+MAX_DEFAULT_JOBS = 4
+
+
 def jobs() -> int:
-    """Worker count for independent CPU fits. LG_JOBS overrides; default min(8, cores)."""
+    """Worker count for independent CPU fits. LG_JOBS overrides; default min(4, cores)."""
     env = os.environ.get("LG_JOBS")
     if env:
         return max(1, int(env))
-    return max(1, min(8, os.cpu_count() or 2))
+    return max(1, min(MAX_DEFAULT_JOBS, os.cpu_count() or 2))
 
 
 def polars_engine():

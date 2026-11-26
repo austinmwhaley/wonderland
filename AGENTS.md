@@ -447,13 +447,15 @@ measurement behind each choice:
 | tier | status | evidence |
 |---|---|---|
 | **PyTorch / CUDA** | **mandatory** for training and every model forward | step is GPU-bound after the collate rewrite (DEC-659) |
-| **CPU cores (joblib)** | **default** for independent fits | S4: 546 s → 124 s (4.4×), byte-identical (DEC-660) |
+| **CPU cores (joblib)** | **default** for independent fits, **capped at 4 workers** | S4: 546 s → 124 s (4.4×), byte-identical (DEC-660); the cap exists because 8–16 workers froze the box on 2026-11-25 (it also hosts an LLM server and a desktop) |
 | **GPU Polars** | **available, opt-in** (`LG_POLARS_GPU=1`), not default | works on this GB10; measured 0.9× on the real demo query — too small to repay transfer (DEC-661) |
 | **DuckDB** | **CPU only** | it has no GPU execution backend; there is no GPU option to choose |
 
 Rules: a producer states which tier it uses and why; a new GPU path is adopted only after a
 paired measurement on the real shape; "serial because it was easier" is a defect, not a
-default.
+default. **One heavy job at a time** — a training run, a certification chain, a subagent
+swarm and a test suite each own the machine; two at once makes the operator's desktop
+unusable, and an unresponsive box is a failure of this policy, not a cost of the work.
 
 ### The trunk axis (binding — the architecture is a means, and both trunks coexist)
 

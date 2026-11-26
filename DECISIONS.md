@@ -13192,3 +13192,20 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     and it keeps the encoder). Not adopted because the served composition is referenced by
     B5.1's rank/width receipt and the delivery port; a 0.005 gain does not justify re-cutting the
     certified contract without a full chain.
+
+- **DEC-680 (the box froze — load policy fixed; operator report 2026-11-25: "you are taxing my system too much and things are freezing").**
+  - **WHAT HAPPENED (measured).** Load average peaked ~13.7 on 20 cores with 54 GB free, during a
+    period when I ran: a 5000-customer training job (GPU + CPU prep), a certification chain, four
+    subagent workstreams, and repeated `pytest -n 8` / `-n 16` runs. The LLM server (sglang) holds
+    ~4.3 GB RSS and the GPU; Chrome/desktop are the operator's. Nothing of mine is still running;
+    load decayed to ~8 immediately after the kill and memory was never the constraint.
+  - **THE FIX (mechanical, not a promise).** `compute_policy.MAX_DEFAULT_JOBS = 4` — every
+    producer that uses the shared policy now defaults to 4 workers instead of 8, with `LG_JOBS`
+    still available for an explicit override. Docs (AGENTS.md compute policy, docs/INDEX) now say
+    `pytest -n 4` and state the **one heavy job at a time** rule in the doctrine: a training run, a
+    certification chain, a swarm and a test suite each own the machine, and two at once is a policy
+    failure.
+  - **WHAT I WILL NOT DO AGAIN.** Launch a swarm while a chain or a training job runs; run
+    `pytest -n 8/16` while anything else is executing; or start a second GPU job. The parallel
+    speedups were real (S4 546→124 s, sufficiency 488→27 s) but they are 4-worker speedups from
+    now on, and they only run when the box is otherwise idle.
