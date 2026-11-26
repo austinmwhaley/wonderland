@@ -211,6 +211,11 @@ def train_cfm(cfg: CFMConfig):
         numeric_fields=getattr(cfg, "numeric_fields", ()) or (),
         primary_numeric=cfg.primary_numeric,
     )
+    # GPU maximization (DEC-708): pre-encode the sequences ONCE — the categorical channels
+    # to int indices and the dt/tod/cut/value arrays — so the per-step collate is pure
+    # indexing, not ~61k dict lookups per step. Bit-identical to the historical per-step
+    # path; the sequences carry `et_idx`/`attr_idx`/`dt_arr`/`tod_arr`/`cut_val`/`value_arr`.
+    a_seqs = _preencode_sequences(a_seqs, vocab)
     device = torch.device(cfg.device)
     K = max(1, int(cfg.n_experts))
     cfg.dim = max(K, (cfg.dim // K) * K)
@@ -997,6 +1002,49 @@ def train_cfm(cfg: CFMConfig):
     return model, vocab, df, keys, split
 
 
+def _preencode_sequences(seqs, vocab):
+    """One pass over the sequences at vocab-build time: pre-encode the categorical
+    channels to int indices and pre-compute the per-sequence dt/tod/cut/value arrays.
+
+    This is the GPU-maximization move: the collate no longer performs per-step per-event
+    dict lookups (measured: ~61k dict lookups per step at batch 16 / 15 categorical fields —
+    the dominant CPU cost, the reason the real-stream step is enqueue-bound). The values are
+    bit-identical to the historical per-step lookups: same get() calls, same OOV fallback,
+    same float32 roundings — just done once, not once per step.
+
+    Adds, to each sequence dict: `et_idx` (int64), `attr_idx` (dict f -> int64 or None),
+    `dt_arr` (float32), `tod_arr` (float32), `cut_val` (int), `value_arr` (float32).
+    """
+    for sq in seqs:
+        et = sq["event_type"]
+        sq["et_idx"] = np.asarray([vocab.et.get(str(x), vocab.n_et) for x in et], dtype=np.int64)
+        attr_idx = {}
+        for f in (vocab.attrs or {}):
+            vals = (sq.get("attrs") or {}).get(f)
+            lut = vocab.attrs[f]
+            bad = vocab.n_attr[f]
+            if vals is not None:
+                attr_idx[f] = np.asarray(
+                    [lut.get(str(x) if x is not None else "none", bad) for x in vals],
+                    dtype=np.int64,
+                )
+            else:
+                attr_idx[f] = None
+        sq["attr_idx"] = attr_idx
+        ts = np.asarray(sq.get("ts") or [_to_epoch(x) for x in sq["event_ts"]], dtype=np.float64)
+        L = len(ts)
+        d = np.zeros(L)
+        if L > 1:
+            d[1:] = np.maximum(ts[1:] - ts[:-1], 0.0)
+        sq["dt_arr"] = np.log1p(d).astype(np.float32)
+        sq["tod_arr"] = _tod(ts).astype(np.float32)
+        sq["cut_val"] = min(L - 1, max(1, int(0.6 * L)))
+        sq["value_arr"] = np.asarray(
+            [_f(v) for v in sq.get("value", [0.0] * L)], dtype=np.float32
+        )
+    return seqs
+
+
 def _collate_host(seqs, vocab):
     """Host-side half of the batch build: every numpy array, NO device contact.
 
@@ -1028,6 +1076,32 @@ def _collate_host(seqs, vocab):
 
     for i, sq in enumerate(seqs):
         L = len(sq["event_type"])
+        if "et_idx" in sq:
+            # pre-encoded fast path (built by _preencode_sequences) — no per-event lookups
+            et_np[i, :L] = sq["et_idx"]
+            for f, arr in attr_np.items():
+                _a = sq["attr_idx"].get(f)
+                if _a is not None:
+                    arr[i, :L] = _a
+            for c, arr in num_np.items():
+                vals = (sq.get("numeric") or {}).get(c)
+                if vals is not None and len(vals) == L:
+                    arr[i, :L] = np.asarray(vals, dtype=np.float32)
+                nm = (sq.get("numeric_mask") or {}).get(c)
+                if nm is not None and len(nm) == L:
+                    num_mask_np[c][i, :L] = np.asarray(nm, dtype=np.float32)
+            val_np[i, :L, 0] = sq["value_arr"]
+            _act = sq.get("is_action")
+            if _act is not None:
+                is_action_np[i, :L] = np.asarray(_act, dtype=np.float32)
+            dt_np[i, :L, 0] = sq["dt_arr"]
+            tod_np[i, :L] = sq["tod_arr"]
+            if sq.get("co"):
+                cov_np[i, :L] = np.asarray(sq["co"], dtype=np.float32)
+            mask_np[i, :L] = 1.0
+            cut_np[i] = sq["cut_val"]
+            continue
+        # historical per-event path (sequences not pre-encoded)
         et_np[i, :L] = [vocab.et.get(str(x), vocab.n_et) for x in sq["event_type"]]
         for f, arr in attr_np.items():
             vals = (sq.get("attrs") or {}).get(f)

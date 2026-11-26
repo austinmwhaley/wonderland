@@ -13643,3 +13643,18 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     cheaper build (vectorizing the per-sequence Python loop), not more prefetch.
   - **Honest bottom line.** Correct, honest, keep — but do NOT record it as a 2x win. The
     enqueue-bound diagnosis (0.42 s CPU vs 0.46 s step) is still the binding constraint.
+
+- **DEC-708 (sequences pre-encoded at vocab-build time — bit-identical, but NOT the bottleneck).**
+  - **WHAT WAS CHANGED (looking_glass/cfm_training.py).** `_preencode_sequences`: one pass over the
+    sequences at vocab-build time that pre-computes `et_idx` (int indices), `attr_idx` (per-field
+    int indices), `dt_arr`/`tod_arr`/`cut_val`/`value_arr` — the per-step collate then does pure
+    numpy assignment, no per-event dict lookups. The collate keeps its historical path as a
+    fallback for un-pre-encoded sequences.
+  - **MEASURED PARITY.** Pre-encoded fast path vs historical per-event path: bit-identical
+    (shape/dtype/values, all fields, eff-path excluded). The 61k per-step dict lookups (15
+    categorical fields × 16 sequences × ~256 events) are now one-time.
+  - **MEASURED SPEED (real stream, 400 steps).** 0.5224 s/step — NOT better than the prefetch-only
+    0.5051 s/step. **The bottleneck is NOT the collate build.** The step is CPU-dispatch bound:
+    ~0.46 s of per-step Python work (transfer + GPU dispatch + Armijo evals + optimizer), with
+    the numpy build already hidden by the background thread. The pre-encoding is kept (it is
+    correct, simpler, and cheaper at startup) but is NOT a throughput win — recorded honestly.
