@@ -3,22 +3,22 @@
     "_stamp": {
       "behavior_hash": "ae8061a48f9d41c2",
       "command": "measure_input_law.py --data looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/judge_stages.json",
-      "generated_at": "2026-11-26T00:33:15+00:00",
-      "git_commit": "4c1ae7cdfa4f25877525665b12c3571d2f815a28",
+      "generated_at": "2026-11-26T02:07:37+00:00",
+      "git_commit": "5f8a2153d7e91cd8fb61ccfdefd77c4acd63ab01",
       "producer": "measure_input_law.py"
     },
     "checks": {
       "new_field_ingested": {
         "evidence": "injected loyalty_tier (novel categories) + session_seconds into every event's attributes: resolved into catspec=['acquisition_channel', 'brand', 'category_code', 'channel', 'dow', 'freq', 'hour', 'loyalty_tier', 'offer', 'product_id', 'qty', 'reason', 'region', 'segment', 'touch'] num=['discount', 'margin', 'price', 'session_seconds', 'signup_ts', 'value']; encoder trained on the variant (d=64,L=1,e=1): E finite=True, best=106.7826; zero pipeline-code edits",
         "n_rows": 2341648,
-        "seconds": 103.3,
+        "seconds": 97.0,
         "working": true
       },
       "renamed_end_to_end": {
         "evidence": "renamed client_id/occurred_at/event/attributes/total -> onboard resolved {'customer_key': 'client_id', 'event_ts': 'occurred_at', 'event_type': 'event', 'brand': None, 'entity_type': None, 'entity_id': None, 'source_table': 'source_table', 'value': 'value', 'event_attributes': ['attributes', 'total']}; 2341648 rows kept (source 2341648); 5000 customers encoded; encoder trained on the resolved stream (d=64,L=1,e=1): E finite=True, best=50.8919; zero pipeline-code edits",
         "n_customers": 5000,
         "n_rows": 2341648,
-        "seconds": 112.1,
+        "seconds": 101.9,
         "working": true
       }
     },
@@ -29,8 +29,8 @@
     "_stamp": {
       "behavior_hash": "ae8061a48f9d41c2",
       "command": "measure_input_law.py --data looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/judge_stages.json",
-      "generated_at": "2026-11-26T00:33:15+00:00",
-      "git_commit": "4c1ae7cdfa4f25877525665b12c3571d2f815a28",
+      "generated_at": "2026-11-26T02:07:37+00:00",
+      "git_commit": "5f8a2153d7e91cd8fb61ccfdefd77c4acd63ab01",
       "producer": "measure_input_law.py"
     },
     "checks": {
@@ -48,13 +48,13 @@
       "training_determinism": {
         "evidence": "two seed-0 runs (d=64,L=1,e=1,batch=128 shared: {'batch': 'n_seqs=5000 seq_len=257 hw_cap=256 -> 128'}) on identical prepared inputs: E bit-identical=True, best-val equal (32.092237 == 32.092237)",
         "n_customers": 5000,
-        "seconds": 88.7,
+        "seconds": 82.0,
         "working": true
       },
       "unseen_value_path": {
         "evidence": "frozen schema (7 event types, vocab sizes [1, 10, 4, 3, 7, 3, 1, 4, 4, 396, 1, 1, 1, 4, 4]) encoded a batch containing unseen event types/categories/1e12 numerics: rows=1523894, entities=5002, all arrays finite=True, novel rows -> OOV slot 0 = True, vocab unchanged after serving = True (never re-derived)",
         "n_rows": 1523894,
-        "seconds": 8.6,
+        "seconds": 8.3,
         "working": true
       }
     },
@@ -65,14 +65,14 @@
     "_stamp": {
       "behavior_hash": "ae8061a48f9d41c2",
       "command": "measure_dynamics_law.py --ckpt-dir looking_glass/artifacts/cfm_v2k_vf2_bank --db looking_glass/artifacts/demo_v2/customer_event_stream.parquet --train-log looking_glass/artifacts/cfm_train_baseline.log --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/judge_stages.json",
-      "generated_at": "2026-11-26T00:33:35+00:00",
-      "git_commit": "4c1ae7cdfa4f25877525665b12c3571d2f815a28",
+      "generated_at": "2026-11-26T02:07:57+00:00",
+      "git_commit": "5f8a2153d7e91cd8fb61ccfdefd77c4acd63ab01",
       "producer": "measure_dynamics_law.py"
     },
     "checks": {
       "clock_periodicity": {
         "evidence": "week-shift (exact cycle multiple): worst state/E drift 0.000e+00 (gate 1e-4); gaps-x10 control (tokens fixed): min state/E drift 4.744e-01 (gate >1e-3) \u2014 the spring responds to elapsed time. DISCLOSED: absolute-clock features used, w_tod norm 9.29; cfm_data stored ts vs model _to_epoch differ 0s (UTC vs local frame) \u2014 reconcile before horizons depend on it",
-        "seconds": 3.1,
+        "seconds": 3.0,
         "working": true
       },
       "governed_stability": {
@@ -88,14 +88,14 @@
       },
       "scan_associativity": {
         "evidence": "merge law F(g\u2218f)=F(g)\u2218F(f) on 6 real sequences x 5 split points (float64, model's own decay/drive, continuous_time=True): worst relative error 1.224e-15 (gate 1e-10)",
-        "seconds": 3.0,
+        "seconds": 2.9,
         "working": true,
         "worst_rel_err": 1.2237142154758927e-15
       },
       "ssm_merge_exact": {
         "evidence": "one-shot vs split-at-midpoint continuation WITH all recurrent states carried (scan h + intent-filter f + wrapper g) over 6 real sequences: state rel err 9.127e-08, readout 3.578e-07 (gate 5e-05); DISCLOSED: h-only continuation (today's cfm_state.absorb) drifts 1.519e-02 \u2014 the filter state is not carried by serving, a bought approximation awaiting its O6 receipt",
         "h_only_drift": 0.015188813418558107,
-        "seconds": 2.3,
+        "seconds": 2.2,
         "working": true,
         "worst_state_rel": 9.127267144704241e-08
       },
@@ -106,7 +106,7 @@
       },
       "tau_from_spectrum": {
         "evidence": "taus are gap quantiles of the stream (no literal): base taus=[0.185, 0.72, 3.347]s days -> cadence x100 taus=[18.52, 72.009, 334.659] (median ratio 100.0x, gate >=10x, non-constant=True)",
-        "seconds": 6.8,
+        "seconds": 6.9,
         "working": true
       }
     },
@@ -117,8 +117,8 @@
     "_stamp": {
       "behavior_hash": "ae8061a48f9d41c2",
       "command": "measure_views_law.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/judge_stages.json",
-      "generated_at": "2026-11-26T00:42:22+00:00",
-      "git_commit": "4c1ae7cdfa4f25877525665b12c3571d2f815a28",
+      "generated_at": "2026-11-26T02:16:16+00:00",
+      "git_commit": "5f8a2153d7e91cd8fb61ccfdefd77c4acd63ab01",
       "producer": "measure_views_law.py"
     },
     "checks": {
@@ -842,14 +842,14 @@
     "_stamp": {
       "behavior_hash": "ae8061a48f9d41c2",
       "command": "measure_battery_law.py --products looking_glass/artifacts/cfm_v2k_vf2_bank/cfm_products.duckdb --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/judge_stages.json",
-      "generated_at": "2026-11-26T00:42:30+00:00",
-      "git_commit": "4c1ae7cdfa4f25877525665b12c3571d2f815a28",
+      "generated_at": "2026-11-26T02:16:24+00:00",
+      "git_commit": "5f8a2153d7e91cd8fb61ccfdefd77c4acd63ab01",
       "producer": "measure_battery_law.py"
     },
     "checks": {
       "action_conditioned_outcome": {
         "evidence": "known-effect uplift from the one-factor-daily randomized offer arm (P(buy|offer=opt) - P(buy|off>=2), >= 10 arm-days/side): 1149 holdout B customers identified from 1485, head fitted on 2691 A customers; brain OOS R2=0.243 vs population-constant naive R2=-0.001; Spearman(brain,truth)=0.511; paired MSE-gain 95%CI [0.00549,0.00811] (gate lo>0)",
-        "seconds": 1.5,
+        "seconds": 1.1,
         "working": true
       },
       "distance_regression": {
@@ -859,7 +859,7 @@
       },
       "ledger_reconstruction": {
         "evidence": "ledger recomputed from the raw stream by DuckDB (not a table copy); LINEAR head on the learned-shape donor (embedding = model.proj(h), no served measure blocks \u2014 the claim is learned-only), fitted on 3515 split-A customers and scored on the 1485 holdout B; naive comparator = same head on the full event-type bag + recency (target-defining type excluded \u2014 no label leakage into the comparator); spend: brain R2=1.000 naive R2=0.613 MSE-gain 95%CI[0.337,0.387] | margin: brain R2=1.000 naive R2=0.613 MSE-gain 95%CI[0.335,0.385] | n_purch: brain R2=0.999 naive R2=0.910 MSE-gain 95%CI[0.034,0.042] | n_ret: brain R2=0.977 naive R2=0.281 MSE-gain 95%CI[0.369,0.416]",
-        "seconds": 5.2,
+        "seconds": 6.1,
         "working": true
       },
       "prune_pass": {
@@ -880,8 +880,8 @@
     "_stamp": {
       "behavior_hash": "ae8061a48f9d41c2",
       "command": "measure_certification_law.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --demo looking_glass/artifacts/demo_v2",
-      "generated_at": "2026-11-26T01:14:06+00:00",
-      "git_commit": "4c1ae7cdfa4f25877525665b12c3571d2f815a28",
+      "generated_at": "2026-11-26T02:47:42+00:00",
+      "git_commit": "5f8a2153d7e91cd8fb61ccfdefd77c4acd63ab01",
       "producer": "measure_certification_law.py"
     },
     "artifacts": {
@@ -917,7 +917,7 @@
         "command": "measure_input_law.py --data looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/judge_stages.json",
         "exit": 0,
         "last_line": "S1 working=True  S2 working=True",
-        "seconds": 206.9
+        "seconds": 190.0
       },
       "S3": {
         "cap_gb": 12.0,
@@ -925,7 +925,7 @@
         "command": "measure_dynamics_law.py --ckpt-dir looking_glass/artifacts/cfm_v2k_vf2_bank --db looking_glass/artifacts/demo_v2/customer_event_stream.parquet --train-log looking_glass/artifacts/cfm_train_baseline.log --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/judge_stages.json",
         "exit": 0,
         "last_line": "S3 working=True",
-        "seconds": 19.5
+        "seconds": 19.4
       },
       "S4": {
         "cap_gb": 12.0,
@@ -933,7 +933,7 @@
         "command": "measure_views_law.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/judge_stages.json",
         "exit": 0,
         "last_line": "S4 -> /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/judge_stages.json",
-        "seconds": 526.8
+        "seconds": 498.4
       },
       "S5": {
         "cap_gb": 12.0,
@@ -941,15 +941,15 @@
         "command": "measure_battery_law.py --products looking_glass/artifacts/cfm_v2k_vf2_bank/cfm_products.duckdb --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/judge_stages.json",
         "exit": 0,
         "last_line": "S5 working=True",
-        "seconds": 8.4
+        "seconds": 8.8
       },
       "legs": {
         "cap_gb": 12.0,
         "cap_mechanism": "slice wonderland.slice MemoryMax + job MemoryMax 12.0 GB",
         "command": "measure_bc_bank.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --demo looking_glass/artifacts/demo_v2 --legs supervised,unsupervised,rl,simulator --out-dir /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments",
         "exit": 0,
-        "last_line": "WROTE judge_leg_*.json (230s)",
-        "seconds": 231.1
+        "last_line": "WROTE judge_leg_*.json (217s)",
+        "seconds": 218.2
       },
       "prov": {
         "cap_gb": 12.0,
@@ -957,7 +957,7 @@
         "command": "measure_path_a_provenance.py --demo looking_glass/artifacts/demo_v2 --products-dir looking_glass/artifacts/cfm_v2k_vf2_bank --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/path_a_provenance.json",
         "exit": 0,
         "last_line": "path_a_provenance working=True",
-        "seconds": 2.3
+        "seconds": 2.2
       }
     },
     "chain_b": {
@@ -970,17 +970,17 @@
           "fresh": true,
           "last_line": "WROTE /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_b_props.json",
           "receipt": "encoder_b_props.json",
-          "seconds": 35.6
+          "seconds": 35.0
         },
         "block_serving": {
           "cap_gb": 12.0,
           "cap_mechanism": "slice wonderland.slice MemoryMax + job MemoryMax 12.0 GB",
           "command": "measure_block_serving.py --products looking_glass/artifacts/cfm_v2k_vf2_port --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_block_serving.json",
-          "exit": 1,
-          "fresh": false,
-          "last_line": "stage decomposition: state_embeddings at looking_glass/artifacts/cfm_v2k_vf2_port is [328], not [307] \u2014 that is the base/bank object, not the DEC-604 delivery p",
+          "exit": 0,
+          "fresh": true,
+          "last_line": "  complete=True",
           "receipt": "encoder_block_serving.json",
-          "seconds": 1.7
+          "seconds": 21.5
         },
         "construction": {
           "cap_gb": 12.0,
@@ -990,7 +990,7 @@
           "fresh": true,
           "last_line": "WROTE /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_lawfulness.json",
           "receipt": "encoder_lawfulness.json",
-          "seconds": 127.1
+          "seconds": 124.3
         },
         "decision": {
           "cap_gb": 12.0,
@@ -1000,7 +1000,7 @@
           "fresh": true,
           "last_line": "WROTE /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_decision_law.json",
           "receipt": "encoder_decision_law.json",
-          "seconds": 170.8
+          "seconds": 171.5
         },
         "donor": {
           "cap_gb": 12.0,
@@ -1010,7 +1010,7 @@
           "fresh": true,
           "last_line": "WROTE /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_donor.json",
           "receipt": "encoder_donor.json",
-          "seconds": 17.0
+          "seconds": 18.0
         },
         "encoder_win": {
           "cap_gb": 12.0,
@@ -1020,7 +1020,7 @@
           "fresh": true,
           "last_line": "  head=logistic calibration=none beats_unigram=True  paired CI [-0.2908418362632496, -0.2115588551257826]  nll_enc=1.173099  nll_base=1.423192  n_B_rows=1500",
           "receipt": "encoder_win.json",
-          "seconds": 6.0
+          "seconds": 5.4
         },
         "minimality": {
           "cap_gb": 12.0,
@@ -1030,7 +1030,7 @@
           "fresh": true,
           "last_line": "WROTE /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_minimality.json",
           "receipt": "encoder_minimality.json",
-          "seconds": 17.6
+          "seconds": 18.6
         },
         "robustness": {
           "cap_gb": 12.0,
@@ -1040,7 +1040,7 @@
           "fresh": true,
           "last_line": "WROTE /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_robustness_law.json",
           "receipt": "encoder_robustness_law.json",
-          "seconds": 2.2
+          "seconds": 2.1
         },
         "runtime": {
           "cap_gb": 12.0,
@@ -1050,7 +1050,7 @@
           "fresh": true,
           "last_line": "WROTE /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/runtime.json",
           "receipt": "runtime.json",
-          "seconds": 996.4
+          "seconds": 981.4
         },
         "served_object": {
           "cap_gb": 12.0,
@@ -1060,17 +1060,17 @@
           "fresh": true,
           "last_line": "  complete=True",
           "receipt": "encoder_served_object.json",
-          "seconds": 203.4
+          "seconds": 196.8
         },
         "stage": {
           "cap_gb": 12.0,
           "cap_mechanism": "slice wonderland.slice MemoryMax + job MemoryMax 12.0 GB",
           "command": "measure_stage_decomposition.py --products looking_glass/artifacts/cfm_v2k_vf2_port --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_stage_decomposition.json",
-          "exit": 1,
-          "fresh": false,
-          "last_line": "stage decomposition: state_embeddings at looking_glass/artifacts/cfm_v2k_vf2_port is [328], not [307] \u2014 that is the base/bank object, not the DEC-604 delivery p",
+          "exit": 0,
+          "fresh": true,
+          "last_line": "  complete=True",
           "receipt": "encoder_stage_decomposition.json",
-          "seconds": 1.4
+          "seconds": 6.6
         },
         "sufficiency": {
           "cap_gb": 12.0,
@@ -1078,9 +1078,9 @@
           "command": "measure_sufficiency_law.py --products looking_glass/artifacts/cfm_v2k_vf2 --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_sufficiency_law.json",
           "exit": 0,
           "fresh": true,
-          "last_line": "  U served_object=0.980162  learned_only=1.076433  worst_probe={'served_object': 'next-type', 'learned_only': 'next-type'}  complete=True",
+          "last_line": "  U served_object=0.980225  learned_only=1.076492  worst_probe={'served_object': 'next-type', 'learned_only': 'next-type'}  complete=True",
           "receipt": "encoder_sufficiency_law.json",
-          "seconds": 42.5
+          "seconds": 40.4
         },
         "transfer": {
           "cap_gb": 12.0,
@@ -1090,7 +1090,7 @@
           "fresh": true,
           "last_line": "WROTE /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_transfer_law.json",
           "receipt": "encoder_transfer_law.json",
-          "seconds": 39.6
+          "seconds": 35.7
         }
       },
       "skip_slow_b": false,
@@ -1109,8 +1109,8 @@
         "working": true
       },
       "commit_recorded_clean": {
-        "evidence": "commit 4c1ae7cdfa4f on main, behavior ae8061a48f9d41c2; tree carries 2 non-generated change(s): scripts/best_known.py, scripts/safe_run.py",
-        "working": false
+        "evidence": "commit 5f8a2153d7e9 on main, behavior ae8061a48f9d41c2; tree clean apart from the generated artifacts this command rewrites",
+        "working": true
       },
       "comparator_provenance_certified": {
         "evidence": "38 comparator column(s), each stamped pre-`as_of` by the builder and confirmed against a rebuild from the lab's own relational inputs (as_of 2025-01-01); sub-checks ['columns_match', 'comparator_clean', 'provenance_complete', 'values_match']",
@@ -1121,7 +1121,7 @@
         "working": true
       },
       "full_chain_in_one_invocation": {
-        "evidence": "6 producer(s) run by this one command (S1+S2 206.9s, S3 19.5s, S4 526.8s, S5 8.4s, legs 231.1s, prov 2.3s); fresh receipts: stages ['S1', 'S2', 'S3', 'S4', 'S5'], legs ['rl', 'simulator', 'supervised', 'unsupervised']",
+        "evidence": "6 producer(s) run by this one command (S1+S2 190.0s, S3 19.4s, S4 498.4s, S5 8.8s, legs 218.2s, prov 2.2s); fresh receipts: stages ['S1', 'S2', 'S3', 'S4', 'S5'], legs ['rl', 'simulator', 'supervised', 'unsupervised']",
         "working": true
       },
       "render_is_deterministic": {
@@ -1129,7 +1129,7 @@
         "working": true
       }
     },
-    "evidence": "[full_chain_in_one_invocation] OK: 6 producer(s) run by this one command (S1+S2 206.9s, S3 19.5s, S4 526.8s, S5 8.4s, legs 231.1s, prov 2.3s); fresh receipts: stages ['S1', 'S2', 'S3', 'S4', 'S5'], legs ['rl', 'simulator', 'supervised', 'unsupervised'] | [render_is_deterministic] OK: rendered the card twice from the same receipts: identical apart from the timestamp line (41960 chars, 343 lines) | [commit_recorded_clean] FAILED: commit 4c1ae7cdfa4f on main, behavior ae8061a48f9d41c2; tree carries 2 non-generated change(s): scripts/best_known.py, scripts/safe_run.py | [artifact_hashes_recorded] OK: 6 input artifact(s) hashed (98.8 MB) \u2014 the bytes the receipts were measured against | [every_row_reports_n] OK: 28 live leg-row(s) in the regenerated receipts, all report N | [comparator_provenance_certified] OK: 38 comparator column(s), each stamped pre-`as_of` by the builder and confirmed against a rebuild from the lab's own relational inputs (as_of 2025-01-01); sub-checks ['columns_match', 'comparator_clean', 'provenance_complete', 'values_match']",
+    "evidence": "[full_chain_in_one_invocation] OK: 6 producer(s) run by this one command (S1+S2 190.0s, S3 19.4s, S4 498.4s, S5 8.8s, legs 218.2s, prov 2.2s); fresh receipts: stages ['S1', 'S2', 'S3', 'S4', 'S5'], legs ['rl', 'simulator', 'supervised', 'unsupervised'] | [render_is_deterministic] OK: rendered the card twice from the same receipts: identical apart from the timestamp line (41960 chars, 343 lines) | [commit_recorded_clean] OK: commit 5f8a2153d7e9 on main, behavior ae8061a48f9d41c2; tree clean apart from the generated artifacts this command rewrites | [artifact_hashes_recorded] OK: 6 input artifact(s) hashed (98.8 MB) \u2014 the bytes the receipts were measured against | [every_row_reports_n] OK: 28 live leg-row(s) in the regenerated receipts, all report N | [comparator_provenance_certified] OK: 38 comparator column(s), each stamped pre-`as_of` by the builder and confirmed against a rebuild from the lab's own relational inputs (as_of 2025-01-01); sub-checks ['columns_match', 'comparator_clean', 'provenance_complete', 'values_match']",
     "inputs": {
       "demo": "looking_glass/artifacts/demo_v2",
       "legs": "supervised,unsupervised,rl,simulator",
@@ -1141,13 +1141,13 @@
       "mechanism": "slice wonderland.slice MemoryMax + job MemoryMax 12.0 GB"
     },
     "n_rows": 28,
-    "working": false
+    "working": true
   },
   "_meta": {
     "behavior_hash": "ae8061a48f9d41c2",
     "command": "measure_certification_law.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --demo looking_glass/artifacts/demo_v2",
-    "generated_at": "2026-11-26T01:14:06+00:00",
-    "git_commit": "4c1ae7cdfa4f25877525665b12c3571d2f815a28",
+    "generated_at": "2026-11-26T02:47:42+00:00",
+    "git_commit": "5f8a2153d7e91cd8fb61ccfdefd77c4acd63ab01",
     "producer": "measure_certification_law.py"
   }
 }

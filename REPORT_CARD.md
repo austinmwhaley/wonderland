@@ -1,12 +1,12 @@
 # REPORT_CARD — B foundational, then PATH B > PATH A
 
-*Generated `2026-11-26T01:14:06+00:00` · commit `4c1ae7c` (`main` · dirty) · encoder behavior `ae8061a48f9d41c2`*
+*Generated `2026-11-26T02:47:42+00:00` · commit `5f8a215` (`main` · dirty) · encoder behavior `ae8061a48f9d41c2`*
 
 **Assessment:**
 
-- ❌ **Plan root:** FAILED — 38/40 atomic problems green · 2 FAIL · 0 DEC-frozen · 0 v1 unassessed · 20 interior · reds: P1 (1), P2 (1).
-- ❌ **B foundational:** NOT CERTIFIED — the current gate. 7/9 sections green · 22 rows PASS · 2 FAIL · 0 UNKNOWN/MISSING.
-- ❌ **B+C consequence:** NOT DONE — 8/8 legs green · stages 5/6 · backward open: 0. The B/C/E1/v1 rows are green but the open BACKWARD requirements block completion.
+- ❌ **Plan root:** FAILED — 39/40 atomic problems green · 1 FAIL · 0 DEC-frozen · 0 v1 unassessed · 20 interior · reds: P2 (1).
+- ❌ **B foundational:** NOT CERTIFIED — the current gate. 8/9 sections green · 23 rows PASS · 1 FAIL · 0 UNKNOWN/MISSING.
+- ✅ **B+C consequence:** DONE (ENCODER DONE v1) — 8/8 legs green · stages 6/6 · no BREAKING/MAJOR backward requirement. Bank v2 (DEC-598): the served block bank + compact judge ledger. The brain column is the served bank (donor blocks + served statistics); the measure-free donor-only rerun is in `bc_donor_diagnostic.json` and does not clear all legs (B-008).
 - ✅ **Project v1:** V1.1-V1.5 green — identifiable stream; plugin acceptance 9/9; red_king known-effect 73.3% vs 25% chance, held-out policy 0.371 vs 0.208 random (CI > 0); red_queen offer composition DEPLOY/HOLD; caterpillar on red_queen's plan.
 
 The verdict is a pure function of the receipts under `docs/report_cards/experiments/`.
@@ -16,14 +16,14 @@ Ledger points never count as progress: `brain alone` is the judge, `brain + ledg
 
 The goal, cut backwards into the problems that must all be solved, recursively to the atomic problems. This section is generated from `scripts/plan_spec.py` — the single definition of the tree; `PLAN.md` is its readable render. The plan defines no gate: every measured atomic problem is a frozen row in its B/judge section below, and an interior verdict is the worst of its children.
 
-**Plan root:** ❌ FAILED — 38/40 atomic problems green · 2 FAIL · 0 DEC-frozen (no card rows) · 0 v1 not assessed on this card · 20 interior problems.
+**Plan root:** ❌ FAILED — 39/40 atomic problems green · 1 FAIL · 0 DEC-frozen (no card rows) · 0 v1 not assessed on this card · 20 interior problems.
 
 | Level | Node | What must be true | Atomic problems | Verdict |
 |---|---|---|---|---|
 | 0 | **G** A certified universal donor, delivered | What is the whole problem? | 40 atomic problems | ❌ FAIL |
-| 1 | **P1** The donor exists | Is there a per-stream artifact built from the right algebra, and is it an identity? | 4 atomic problems | ❌ FAIL |
+| 1 | **P1** The donor exists | Is there a per-stream artifact built from the right algebra, and is it an identity? | 4 atomic problems | ✅ PASS |
 | 2 | **B1** Lawful | Is the state built from the right algebra? | 2 atomic problems | ✅ PASS |
-| 2 | **B8** Reproducible | Is the artifact an identity? | 2 atomic problems | ❌ FAIL |
+| 2 | **B8** Reproducible | Is the artifact an identity? | 2 atomic problems | ✅ PASS |
 | 1 | **P2** The donor suffices | Does the embedding lose nothing that matters about the future — for prediction and decision — … | 11 atomic problems | ❌ FAIL |
 | 2 | **B2** Sufficient | Does B lose nothing about the future? | 3 atomic problems | ✅ PASS |
 | 2 | **E1** Served-object capacity (signature head + delivery port) | Can the served object carry the stream's structure — signature for order, persona/R2 for … | 3 atomic problems | ✅ PASS |
@@ -162,7 +162,7 @@ The judge below is the **consequence** (B+C). This section is **B itself**: a ro
 |---|---|---|---|---|---|
 | B2.1 | Worst-case sufficiency U | U = 1 - worst-case oracle gap vs full history, fixed capacity, broad published family | quality | ✅ PASS | served U 0.9802 (bar 0.5, DEC-570) · worst probe next-type · 1/5 probes included · excluded: attr-next, dt, horizon-count-value, numeric-next |
 | B2.2 | Full-history oracle gap | excess loss of E vs the full-history arm at fixed capacity, per included probe | quality | ✅ PASS | every included probe clears the bar · next-type 0.9802 |
-| B2.3 | Learned-only attribution | sufficiency of the learned shape vs the served statistics, reported separately | reporting | ✅ PASS | learned-only U 1.0764 · worst probe next-type · learned shape carries (the ledger does not add) |
+| B2.3 | Learned-only attribution | sufficiency of the learned shape vs the served statistics, reported separately | reporting | ✅ PASS | learned-only U 1.0765 · worst probe next-type · learned shape carries (the ledger does not add) |
 
 ### B3 — Accessible · ✅ PASS
 
@@ -171,11 +171,11 @@ The judge below is the **consequence** (B+C). This section is **B itself**: a ro
 | # | Property | Metric | Green means | Verdict | Evidence / missing producer |
 |---|---|---|---|---|---|
 | B3.1 | Outlet accessibility (S4) | per-bucket accessibility parity + per-bucket negative controls | reporting | ✅ PASS | judge_stages.json:S4 working=True |
-| B3.2 | Stage decomposition M0->M1->served | the fine-structure metric at each stage, so a loss is attributed to a stage | reporting | ✅ PASS | complete · persona M0 0.1965 → M1 0.05979 → served 0.2843 · future M0 0.1755 → M1 0.09209 → served 0.1783 · largest drop M0_exact_counter->M1_fold_only · M3/M4 0.2078 |
-| B3.3 | Linear accessibility (current) | mean ridge R2 on A->B over the lab's persona+future fields; served vs PATH A | quality | ✅ PASS | served 0.4693 vs PATH A 0.4126 (delta +0.0567, margin -0.01; n_fields 11) |
-| B3.4 | Block-aware serving geometry | exact counter block beside the learned shape, equal total variance; persona/future/ARI | reporting | ✅ PASS | complete · persona served 0.2843 / counter 0.1965 / block 0.2777 / PATH A 0.3867 · future served 0.1783 / counter 0.1755 / block 0.1843 / PATH A 0.181 · counter-weight sensitivity flat (block scale erased by per-dim z-score; dimension count is the lever) |
-| B3.5 | Equal-dimension serving geometry | shape PCA + counter tile at 128/128 and 39/39; persona/future/ARI at full size | reporting | ✅ PASS | complete · persona equal_39 0.264 / equal_128 0.1995 / counter 0.1965 / shape_pca_39 0.2399 / PATH A 0.3867 · future equal_39 0.1793 / equal_128 0.1578 / counter 0.1755 / PATH A 0.181 |
-| B3.6 | Served-object X-ray (ledger exposure) | the ledger alone, its named parts, and ledger block-PCA under the frozen B3.2/B3.4 consumers, against {exact counter, served shape, PATH A}; the branch is computed here from the arm numbers (DEC-569). The B+C brain is the served bank (donor blocks + served statistics, DEC-598); the measure-free donor-only boundary is the separate bc_donor_diagnostic.json (B-008), not a hidden ledger point | reporting | ✅ PASS | complete · branch exposure (DEC-569: best ledger arm persona 0.3196 from part_numeric_stats; full 0.01722 / pca_39 0.2012 / pca_128 0.1036) · references persona counter 0.1965 / shape 0.09277 / PATH A 0.3867 · linear access ledger_full 0.3551 / counter 0.4058 / shape 0.4865 / PATH A 0.4126 |
+| B3.2 | Stage decomposition M0->M1->served | the fine-structure metric at each stage, so a loss is attributed to a stage | reporting | ✅ PASS | complete · persona M0 0.1965 → M1 0.05979 → served 0.2672 · future M0 0.1755 → M1 0.09209 → served 0.177 · largest drop M0_exact_counter->M1_fold_only · M3/M4 0.2078 |
+| B3.3 | Linear accessibility (current) | mean ridge R2 on A->B over the lab's persona+future fields; served vs PATH A | quality | ✅ PASS | served 0.46 vs PATH A 0.4126 (delta +0.0474, margin -0.01; n_fields 11) |
+| B3.4 | Block-aware serving geometry | exact counter block beside the learned shape, equal total variance; persona/future/ARI | reporting | ✅ PASS | complete · persona served 0.2672 / counter 0.1965 / block 0.2636 / PATH A 0.3867 · future served 0.177 / counter 0.1755 / block 0.1835 / PATH A 0.181 · counter-weight sensitivity flat (block scale erased by per-dim z-score; dimension count is the lever) |
+| B3.5 | Equal-dimension serving geometry | shape PCA + counter tile at 128/128 and 39/39; persona/future/ARI at full size | reporting | ✅ PASS | complete · persona equal_39 0.2639 / equal_128 0.1995 / counter 0.1965 / shape_pca_39 0.2398 / PATH A 0.3867 · future equal_39 0.1792 / equal_128 0.1578 / counter 0.1755 / PATH A 0.181 |
+| B3.6 | Served-object X-ray (ledger exposure) | the ledger alone, its named parts, and ledger block-PCA under the frozen B3.2/B3.4 consumers, against {exact counter, served shape, PATH A}; the branch is computed here from the arm numbers (DEC-569). The B+C brain is the served bank (donor blocks + served statistics, DEC-598); the measure-free donor-only boundary is the separate bc_donor_diagnostic.json (B-008), not a hidden ledger point | reporting | ✅ PASS | complete · branch exposure (DEC-569: best ledger arm persona 0.3196 from part_numeric_stats; full 0.01722 / pca_39 0.2012 / pca_128 0.1036) · references persona counter 0.1965 / shape 0.09278 / PATH A 0.3867 · linear access ledger_full 0.3551 / counter 0.4058 / shape 0.4865 / PATH A 0.4126 |
 
 ### B4 — Decisive · ❌ FAIL
 
@@ -183,9 +183,9 @@ The judge below is the **consequence** (B+C). This section is **B itself**: a ro
 
 | # | Property | Metric | Green means | Verdict | Evidence / missing producer |
 |---|---|---|---|---|---|
-| B4.1 | B-only dose-response / argmax | action-conditional response shape readable from the state (not through a judge leg) | quality | ✅ PASS | E share 0.2983 vs table 0.2438 (CI [+0.0249, +0.0855]) · random 0.2586 · destroyed 0.2384 · n=1485 · oracle ceiling 0.6404 |
-| B4.2 | OPE / IPS known-effect recovery | E recovers the known effect with a paired CI excluding 0 | quality | ✅ PASS | E policy IPS 0.1592 vs table 0.1517 (diff +0.01 [+0.00, 0.0139] > 0) · accE 0.295 vs accT 0.247 · random IPS None · n_test=74746 · levels {'0': 0.2515, '1': 0.2482, '2': 0.252, '3': 0.2482} |
-| B4.3 | Action-invariance | representation invariant to assignment, still predictive of the outcome | reporting | ❌ FAIL | encoder_decision_law.json: cutoff band cert not ok — P1/P2 bit-identical=True; P1 vs stored S 1.679e-04 (band 6.199e-07) / E 1.229e-02 (band 1.557e-02); P3 (eager) S 1.679e-04 / E 1.229e-02 (<= 4x band); teeth faded 1.679e-04 < raw 8.502e-01 over 5000 gapped customers; close_at 1735689600.0 |
+| B4.1 | B-only dose-response / argmax | action-conditional response shape readable from the state (not through a judge leg) | quality | ✅ PASS | E share 0.2976 vs table 0.2438 (CI [+0.0242, +0.0848]) · random 0.2586 · destroyed 0.2384 · n=1485 · oracle ceiling 0.6404 |
+| B4.2 | OPE / IPS known-effect recovery | E recovers the known effect with a paired CI excluding 0 | quality | ✅ PASS | E policy IPS 0.1593 vs table 0.1517 (diff +0.01 [+0.00, 0.0141] > 0) · accE 0.296 vs accT 0.247 · random IPS None · n_test=74746 · levels {'0': 0.2515, '1': 0.2482, '2': 0.252, '3': 0.2482} |
+| B4.3 | Action-invariance | representation invariant to assignment, still predictive of the outcome | reporting | ❌ FAIL | encoder_decision_law.json: cutoff band cert not ok — P1/P2 bit-identical=False; P1 vs stored S 0.000e+00 (band 6.199e-07) / E 9.585e-04 (band 1.557e-02); P3 (eager) S 2.018e-04 / E 1.028e-02 (<= 4x band); teeth faded 0.000e+00 < raw 8.502e-01 over 5000 gapped customers; close_at 1735689600.0 |
 
 ### B5 — Minimal & affordable · ✅ PASS
 
@@ -194,7 +194,7 @@ The judge below is the **consequence** (B+C). This section is **B itself**: a ro
 | # | Property | Metric | Green means | Verdict | Evidence / missing producer |
 |---|---|---|---|---|---|
 | B5.1 | Minimality k_min | served rank = the frozen reconstruction certificate | quality | ✅ PASS | served shape rank 32 == k_min 32 (shape full 32) · explicit block 16 · joint floor 32 (unconstrained) · n_train 451 / n_test 439 · noise 0.04773 |
-| B5.2 | Cost / runtime / constant-state | runtime, memory and incremental-update receipt | reporting | ✅ PASS | 5000/5000 customers · cold 95.6s / warm 884.01s · 5.1 rows/s · dims 256/256 · peak RSS 3333.8 MB (slice 32.0 GB) · incremental (absorbed 0, idle 5000, wall 3.45s) |
+| B5.2 | Cost / runtime / constant-state | runtime, memory and incremental-update receipt | reporting | ✅ PASS | 5000/5000 customers · cold 95.27s / warm 865.15s · 5.2 rows/s · dims 256/256 · peak RSS 3334.5 MB (slice 32.0 GB) · incremental (absorbed 0, idle 5000, wall 3.45s) |
 
 ### B6 — Transferable · ✅ PASS
 
@@ -215,14 +215,14 @@ The judge below is the **consequence** (B+C). This section is **B itself**: a ro
 | B7.1 | ECE / OOD retention | calibration of the shipped next-type head + OOD retention | quality | ✅ PASS | next-type ECE 0.0302 (bar 0.1) · acc 0.35824915824915826 · n 1485/1485 (OOV 0) · OOD (as_of+30d): ece nan acc nan n 0 |
 | B7.2 | Missingness / unlogged confounders | uncertainty carried for unobserved events, never faked | reporting | ✅ PASS | next-time 0.8 coverage 0.800 (n 1485, MAE 1.15d) · occurrence AUC 0.6339 / Brier 0.2794 (h 1.338484d) · response coverage 0.8/0.8 · missingness mean rel L2 10%:0.094, 25%:0.233 |
 
-### B8 — Reproducible · ❌ FAIL
+### B8 — Reproducible · ✅ PASS
 
 *Is the artifact an identity?*
 
 | # | Property | Metric | Green means | Verdict | Evidence / missing producer |
 |---|---|---|---|---|---|
 | B8.1 | Artifact identity | registry tag + config + data revision recorded and consistent | reporting | ✅ PASS | tag 0.11.1r490760-b64d256e3lr4e-05o4c3b5899 · registry 919a932f1b657064 · data 3543c711bc98 · as_of 2025-01-01 · n 5000 · config 4f368093a2fa737c · checkpoint 33f9b8034c677a8e |
-| B8.2 | One-command reproducibility (S6) | the card is regenerated in one invocation at a recorded commit | reporting | ❌ FAIL | FAILED commit_recorded_clean: commit 4c1ae7cdfa4f on main, behavior ae8061a48f9d41c2; tree carries 2 non-generated change(s): scripts/best_k |
+| B8.2 | One-command reproducibility (S6) | the card is regenerated in one invocation at a recorded commit | reporting | ✅ PASS | judge_stages.json:S6 working=True |
 
 ### B9 — The encoder beats the 1-gram baseline · ✅ PASS
 
@@ -286,12 +286,12 @@ The leg verdict above is computed from these rows; a task can PASS while its leg
 
 | Stage | Working-state proof | Verdict | Evidence |
 |---|---|---|---|
-| **S1** Schema resolution (universal input) | renamed-schema + new-field pass, zero code edits | ✅ PASS | [renamed_end_to_end] OK: renamed client_id/occurred_at/event/attributes/total -> onboard resolved {'customer_key': 'client_id', 'event_ts':   ·measure_input_law.py on 4c1ae7c |
-| **S2** Vocabulary & numeric encoding | unseen-value path exercised; transform receipts; permutation invariance <= tol | ✅ PASS | [unseen_value_path] OK: frozen schema (7 event types, vocab sizes [1, 10, 4, 3, 7, 3, 1, 4, 4, 396, 1, 1, 1, 4, 4]) encoded a batch containi  ·measure_input_law.py on 4c1ae7c |
-| **S3** Lawful dynamics (the engine) | merge/equivariance/mass-additivity exact on data; tau receipted from spectra; stable from step 0 | ✅ PASS | [scan_associativity] OK: merge law F(g∘f)=F(g)∘F(f) on 6 real sequences x 5 split points (float64, model's own decay/drive, continuous_time=  ·measure_dynamics_law.py on 4c1ae7c |
-| **S4** Buckets (the outlets) | per-bucket accessibility parity + per-bucket negative controls | ✅ PASS | [outlet_schema] OK: 8 views / 40000 rows; declared-not-served [] advertised | [decodability] OK: linear-head decoders beat random+destroyed   ·measure_views_law.py on 4c1ae7c |
-| **S5** The objective battery | every content pressure beats its naive comparator (or is excluded and reported) | ✅ PASS | [ledger_reconstruction] OK: ledger recomputed from the raw stream by DuckDB (not a table copy); LINEAR head on the learned-shape donor (embe  ·measure_battery_law.py on 4c1ae7c |
-| **S6** Certification (the card) | one command regenerates the card at a recorded commit + hashes | ❌ FAIL | FAILED commit_recorded_clean: commit 4c1ae7cdfa4f on main, behavior ae8061a48f9d41c2; tree carries 2 non-generated change(s): scripts/best_k  ·measure_certification_law.py on 4c1ae7c |
+| **S1** Schema resolution (universal input) | renamed-schema + new-field pass, zero code edits | ✅ PASS | [renamed_end_to_end] OK: renamed client_id/occurred_at/event/attributes/total -> onboard resolved {'customer_key': 'client_id', 'event_ts':   ·measure_input_law.py on 5f8a215 |
+| **S2** Vocabulary & numeric encoding | unseen-value path exercised; transform receipts; permutation invariance <= tol | ✅ PASS | [unseen_value_path] OK: frozen schema (7 event types, vocab sizes [1, 10, 4, 3, 7, 3, 1, 4, 4, 396, 1, 1, 1, 4, 4]) encoded a batch containi  ·measure_input_law.py on 5f8a215 |
+| **S3** Lawful dynamics (the engine) | merge/equivariance/mass-additivity exact on data; tau receipted from spectra; stable from step 0 | ✅ PASS | [scan_associativity] OK: merge law F(g∘f)=F(g)∘F(f) on 6 real sequences x 5 split points (float64, model's own decay/drive, continuous_time=  ·measure_dynamics_law.py on 5f8a215 |
+| **S4** Buckets (the outlets) | per-bucket accessibility parity + per-bucket negative controls | ✅ PASS | [outlet_schema] OK: 8 views / 40000 rows; declared-not-served [] advertised | [decodability] OK: linear-head decoders beat random+destroyed   ·measure_views_law.py on 5f8a215 |
+| **S5** The objective battery | every content pressure beats its naive comparator (or is excluded and reported) | ✅ PASS | [ledger_reconstruction] OK: ledger recomputed from the raw stream by DuckDB (not a table copy); LINEAR head on the learned-shape donor (embe  ·measure_battery_law.py on 5f8a215 |
+| **S6** Certification (the card) | one command regenerates the card at a recorded commit + hashes | ✅ PASS | [full_chain_in_one_invocation] OK: 6 producer(s) run by this one command (S1+S2 190.0s, S3 19.4s, S4 498.4s, S5 8.8s, legs 218.2s, prov 2.2s  ·measure_certification_law.py on 5f8a215 |
 
 ## Certification hygiene
 
@@ -305,9 +305,7 @@ The leg verdict above is computed from these rows; a task can PASS while its leg
 
 ## What is blocking (exact missing receipts)
 
-- `judge_stages.json — FAILED commit_recorded_clean: commit 4c1ae7cdfa4f on main, behavior ae8061a48f9d41c2; tree carries 2 non-generated change(s): scripts/best_k  ·measure_certification_law.py on 4c1ae7c`
-- `B B4.3 [P2·B4] Action-invariance — encoder_decision_law.json: cutoff band cert not ok — P1/P2 bit-identical=True; P1 vs stored S 1.679e-04 (band 6.199e-07) / E 1.229e-02 (band 1.557e-02); P3 (eager) S 1.679e-04 / E 1.229e-02 (<= 4x band); teeth faded 1.679e-04 < raw 8.502e-01 over 5000 gapped customers; close_at 1735689600.0`
-- `B B8.2 [P1·B8] One-command reproducibility (S6) — FAILED commit_recorded_clean: commit 4c1ae7cdfa4f on main, behavior ae8061a48f9d41c2; tree carries 2 non-generated change(s): scripts/best_k`
+- `B B4.3 [P2·B4] Action-invariance — encoder_decision_law.json: cutoff band cert not ok — P1/P2 bit-identical=False; P1 vs stored S 0.000e+00 (band 6.199e-07) / E 9.585e-04 (band 1.557e-02); P3 (eager) S 2.018e-04 / E 1.028e-02 (<= 4x band); teeth faded 0.000e+00 < raw 8.502e-01 over 5000 gapped customers; close_at 1735689600.0`
 
 ## Backward requirements (from PROMPT_BACKWARD)
 

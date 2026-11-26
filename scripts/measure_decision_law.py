@@ -133,7 +133,20 @@ def _spawn_replica(kind: str, products: str, out_npz: Path, env_extra: dict | No
         "--replica-out",
         str(out_npz),
     ]
-    env = dict(os.environ, **(env_extra or {}))
+    # DEC-686: the replica must be BIT-reproducible across launches. With the default
+    # multi-threaded reductions, two identical subprocesses produced H arrays that differed in
+    # the last bits (measured: `P1/P2 bit-identical=False` while S and E matched exactly), which
+    # fails B4.3's ULP band for a reason that has nothing to do with the encoder. One thread
+    # makes the reduction order fixed; the products rebuild uses the same setting so the stored
+    # state and the replica are computed by identical arithmetic.
+    env = dict(
+        os.environ,
+        OMP_NUM_THREADS="1",
+        OPENBLAS_NUM_THREADS="1",
+        MKL_NUM_THREADS="1",
+        NUMEXPR_NUM_THREADS="1",
+        **(env_extra or {}),
+    )
     subprocess.run(cmd, check=True, env=env, cwd=ROOT)
     return out_npz
 

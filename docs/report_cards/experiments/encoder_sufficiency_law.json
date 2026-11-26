@@ -2,8 +2,8 @@
   "_meta": {
     "behavior_hash": "ae8061a48f9d41c2",
     "command": "measure_sufficiency_law.py --products looking_glass/artifacts/cfm_v2k_vf2 --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_sufficiency_law.json",
-    "generated_at": "2026-11-26T01:10:32+00:00",
-    "git_commit": "4c1ae7cdfa4f25877525665b12c3571d2f815a28",
+    "generated_at": "2026-11-26T02:43:51+00:00",
+    "git_commit": "5f8a2153d7e91cd8fb61ccfdefd77c4acd63ab01",
     "producer": "measure_sufficiency_law.py"
   },
   "arms": {
@@ -76,26 +76,26 @@
         "dow": {
           "floor": 1.074405,
           "full": 1.069797,
-          "learned_only": 0.010717,
+          "learned_only": 0.010722,
           "served_object": 0.0
         },
         "freq": {
           "floor": 0.958845,
           "full": 0.973175,
-          "learned_only": 0.955598,
-          "served_object": 1.099122
+          "learned_only": 0.955595,
+          "served_object": 1.099129
         },
         "margin": {
           "floor": 0.988821,
           "full": 0.569955,
-          "learned_only": 0.564511,
+          "learned_only": 0.56451,
           "served_object": 0.621221
         },
         "offer": {
           "floor": 0.956347,
           "full": 0.962855,
-          "learned_only": 0.964373,
-          "served_object": 1.098415
+          "learned_only": 0.964349,
+          "served_object": 1.098403
         },
         "price": {
           "floor": 0.98879,
@@ -106,8 +106,8 @@
         "value": {
           "floor": 0.997063,
           "full": 0.972892,
-          "learned_only": 0.975384,
-          "served_object": 1.080319
+          "learned_only": 0.97538,
+          "served_object": 1.080316
         }
       },
       "fields": {
@@ -187,8 +187,8 @@
       "loss": {
         "floor": 0.994045,
         "full": 0.853107,
-        "learned_only": 0.672517,
-        "served_object": 0.753383
+        "learned_only": 0.672513,
+        "served_object": 0.753381
       },
       "reason": "headroom -0.140938 <= 0 \u2014 probe excluded, reported (degenerate)",
       "u": {}
@@ -199,8 +199,8 @@
       "loss": {
         "floor": 1.066937,
         "full": 0.945003,
-        "learned_only": 0.835757,
-        "served_object": 0.922516
+        "learned_only": 0.835767,
+        "served_object": 0.922514
       },
       "n_A": 3515,
       "n_B_scored": 1485,
@@ -212,8 +212,8 @@
       "count_losses": {
         "floor": 1.05528,
         "full": 0.924006,
-        "learned_only": 0.905964,
-        "served_object": 0.964735
+        "learned_only": 0.905959,
+        "served_object": 0.964734
       },
       "gap_p50_s": 47841.0,
       "gap_p95_s": 408548.6,
@@ -222,14 +222,14 @@
       "loss": {
         "floor": 0.870771,
         "full": 0.844062,
-        "learned_only": 0.832141,
-        "served_object": 0.890672
+        "learned_only": 0.832139,
+        "served_object": 0.890673
       },
       "mass_losses": {
         "floor": 0.686262,
         "full": 0.764119,
-        "learned_only": 0.758318,
-        "served_object": 0.816608
+        "learned_only": 0.758319,
+        "served_object": 0.816612
       },
       "n_gaps": 2336629,
       "reason": "headroom -0.026709 <= 0 \u2014 probe excluded, reported (degenerate)",
@@ -258,8 +258,8 @@
       "loss": {
         "floor": 1.31443,
         "full": 1.475424,
-        "learned_only": 1.463119,
-        "served_object": 1.478618
+        "learned_only": 1.463109,
+        "served_object": 1.478608
       },
       "n_A": 3515,
       "n_B_scored": 1485,
@@ -275,8 +275,8 @@
       "u": {
         "floor": 2.0,
         "full": 1.0,
-        "learned_only": 1.076433,
-        "served_object": 0.980162
+        "learned_only": 1.076492,
+        "served_object": 0.980225
       }
     },
     "numeric-next": {
@@ -285,8 +285,8 @@
       "loss": {
         "floor": 1.016928,
         "full": 0.998129,
-        "learned_only": 0.96059,
-        "served_object": 1.068761
+        "learned_only": 0.96066,
+        "served_object": 1.068785
       },
       "n_A": 3515,
       "n_B_scored": 1485,
@@ -299,16 +299,16 @@
     "registry_sha256": "676e52359995983a",
     "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
   },
-  "seconds": 40.4,
+  "seconds": 38.5,
   "u": {
-    "learned_only": 1.076433,
-    "served_object": 0.980162
+    "learned_only": 1.076492,
+    "served_object": 0.980225
   },
   "u_all_arms": {
     "floor": 2.0,
     "full": 1.0,
-    "learned_only": 1.076433,
-    "served_object": 0.980162
+    "learned_only": 1.076492,
+    "served_object": 0.980225
   },
   "validation": {
     "arm_alignment_note": "every arm is built over the SAME population (shape \u2229 ledger \u2229 table \u2229 every published part, per side): served_object drops nothing after alignment, and each probe's included rows are a subset of that population on every arm",

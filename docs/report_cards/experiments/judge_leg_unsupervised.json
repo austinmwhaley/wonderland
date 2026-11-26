@@ -2,8 +2,8 @@
   "_meta": {
     "behavior_hash": "ae8061a48f9d41c2",
     "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_bc_bank.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --demo looking_glass/artifacts/demo_v2 --legs supervised,unsupervised,rl,simulator --out-dir /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments",
-    "generated_at": "2026-11-26T00:44:44+00:00",
-    "git_commit": "4c1ae7cdfa4f25877525665b12c3571d2f815a28",
+    "generated_at": "2026-11-26T02:18:28+00:00",
+    "git_commit": "5f8a2153d7e91cd8fb61ccfdefd77c4acd63ab01",
     "producer": "measure_bc_bank.py"
   },
   "arms": {

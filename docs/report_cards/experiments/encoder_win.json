@@ -2,8 +2,8 @@
   "_meta": {
     "behavior_hash": "ae8061a48f9d41c2",
     "command": "measure_encoder_win.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_win.json --head logistic",
-    "generated_at": "2026-11-26T01:14:05+00:00",
-    "git_commit": "4c1ae7cdfa4f25877525665b12c3571d2f815a28",
+    "generated_at": "2026-11-26T02:47:42+00:00",
+    "git_commit": "5f8a2153d7e91cd8fb61ccfdefd77c4acd63ab01",
     "producer": "measure_encoder_win.py"
   },
   "complete": true,
@@ -81,5 +81,5 @@
     "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
   },
   "protocol": "DEC-635: the multinomial logistic head (the adopted consumer, DEC-649) on the frozen bank embedding must beat the pooled 1-gram baseline on the customer event stream. The head is fit on split A (70% of customers) and scored on split B, with the head's own categorical likelihood (no post-hoc temperature); the paired bootstrap CI (2000 resamples) of (nll_enc - nll_base) must exclude 0. The outcome: the encoder is a foundation, not a green receipt.",
-  "seconds": 5.2
+  "seconds": 4.6
 }
