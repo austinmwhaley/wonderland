@@ -1,6 +1,6 @@
 # REPORT_CARD — B foundational, then PATH B > PATH A
 
-*Generated `2026-11-27T17:48:30+00:00` · commit `c0e2ae5` (`main` · dirty) · encoder behavior `19cb8a0cbcdc755b`*
+*Generated `2026-11-27T18:09:33+00:00` · commit `a66320b` (`main` · clean) · encoder behavior `19cb8a0cbcdc755b`*
 
 **Assessment:**
 

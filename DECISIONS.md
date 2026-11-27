@@ -14876,3 +14876,37 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **MOVEMENT:** seq 800 on the certified demo_v2 regime = **NEGATIVE on both arms** (recorded once, not
     re-tried), positive on the purchase per-class record. The certified regime stays seq 996 (patience 2 +
     armijo 1): served 1.179751/−0.243441, encoder-only 1.225887/−0.197305.
+
+- **DEC-750 (the retrospective — loop run 3).**
+  - **THE MACRO + MICRO STATE (understood):**
+    - Card: 23 rows PASS, 1 FAIL (B4.3), 0 UNKNOWN. Plan root 39/40. B+C consequence DONE (8/8 legs,
+      6/6 stages). The record: the d179 certified records (patience 2 + armijo 1 — the certified bundle)
+      + the d272 real-stream records (patience 1 + armijo 4, n_loops=3) + the [encoder_only] records —
+      the certified marker is in place (d179 certified; untagged 200-dim not certified; real-stream not
+      certified on the card; encoder_only not certified). Receipts: the certified bundle's + the
+      patience-1 real-stream receipt (DEC-745 restoration) — the card reads those.
+    - **THE RECORDS ARE NOT CONSISTENT WITH THE CURRENT RECEIPTS, AND THE MISMATCH IS EXPLAINED.**
+      The aggregate d272 record matches the current receipt (tie). The per-class d272 records do NOT —
+      the patience-1 run's per-class values are worse than the record: order_placed 1.961 vs 1.953
+      (DEC-730), order_returned 4.613 vs 4.351 (DEC-735), product_view 1.722 vs 1.714 (DEC-735),
+      search 2.264 vs 2.250 (DEC-735), page_view 0.811 vs 0.811 (an earlier run). The mismatch is
+      explained: the per-class records were set from runs that beat the patience-1 run on those classes
+      — seq 512 (DEC-735) beat order_returned/product_view/search, patience 2 (DEC-730) beat order_placed.
+  - **WHAT THE PROCESS SHOULD ADD (the retrospective — honest):**
+    1. **A per-run identity on the record entries.** The record's per-class d272 entries carry
+       `receipt: real_gpt_win.json` — the CURRENT receipt file (the patience-1 run) — but the values
+       came from DIFFERENT runs. The record cannot be audited to the run that set each value. The fix:
+       extend the receipt with a run identity (the DEC tag / out-dir) and carry it in the record entry —
+       so each record is auditable to its run. (A small best_known.py + measure_encoder_win.py change.)
+    2. **A per-class consistency check.** The augmented process (C) covers the aggregate only. The
+       per-class records should also be checked: the value matches the current receipt OR the mismatch is
+       explained in the decision log. The honest process: the per-class mismatches above are recorded
+       here (the explanation), and the check should be mechanical.
+    3. **The non-certified run's per-class win is recorded in DEC-749, not in the record.** The seq 800
+       run beat the purchase per-class record (2.137 vs 2.140091) — a real win, recorded here, but the
+       d179 record stays 2.140091 (the certified bundle's value). Honest: the record reflects the
+       certified bundle. The process should note this explicitly — the d179 per-class records can only
+       come from the certified bundle's receipt.
+  - **THE CLOSURE:** the retrospective is recorded honestly — the process is extended (three findings,
+    two fixes). The remaining honest gaps: G3 (the real-stream certification — the operator's call) and
+    G5 (B4.3 — the operator's call).
