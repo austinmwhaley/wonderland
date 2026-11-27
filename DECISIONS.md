@@ -14520,3 +14520,39 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **MOVEMENT:** seq 384 on the real stream = **NEGATIVE on the aggregate** (recorded once, not re-tried).
     The real-stream aggregate record holds (patience 1 + armijo 4, seq 256, n_loops=3): served
     1.495553/−0.053947, encoder-only 1.494969/−0.054531.
+
+- **DEC-739 (loop run 22 — certified demo_v2: patience 2 + armijo 2, the middle line-search lever on the certified surface).**
+  - **WHY-NOT:** the certified demo_v2 record is patience 2 + armijo 1: served 1.179751/−0.243441
+    (410 steps, 1.3374 s/step). armijo 2 is the middle line-search lever — fewer evals than armijo 1
+    (every 2nd step), more than armijo 4 (every 4th). The certified regime with armijo 2 is unmeasured —
+    the finer speed lever on the certified surface.
+  - **EVIDENCE:** DEC-736 (patience 2, armijo 1): 1.179751/−0.243441 (410 steps). DEC-737 (patience 2,
+    armijo 4): 1.179940/−0.243252 (336.64 s).
+  - **GAP:** armijo 2 on the certified surface is unmeasured.
+  - **LAYER:** throughput/tuning (the Armijo cadence — a tuning lever).
+  - **THIS RUN:** certified demo_v2, 5k customers, anchors 6, as-of 2025-01-01, dim 256, batch 64,
+    lr 3e-4, armijo 2, train_patience=2, ledger_recency/serve_unfaded/use_counter/counter_type_values on.
+    Rebuild the 179-dim bank + measure the gate — target: beat the d179 record (1.179751 / −0.243441)
+    AND fewer steps (vs 410).
+  - **THE OUTCOME:** the certified demo_v2 margin + step count — target: beat −0.243441 AND fewer steps.
+  - **NODE/ROUTE/MOVE:** certified-demo speed axis; ROUTE: the loop's speed axis (the operator's priority);
+    MOVE: armijo 1 → armijo 2 (on the patience-2 regime).
+
+- **DEC-739 (loop run 22 — certified demo_v2: patience 2 + armijo 2, the middle line-search lever — NEGATIVE on the aggregate).**
+  - **WHAT HAPPENED:** certified demo_v2, 5k customers, anchors 6, as-of 2025-01-01, dim 256, batch 64,
+    lr 3e-4, armijo 2, train_patience=2, ledger_recency/serve_unfaded/use_counter/counter_type_values on.
+    410 steps (406.73 s), 0.992 s/step — 1.35x faster than the patience-2/armijo-1 certified regime
+    (1.3374 s/step), enqueue median 0.8816 s. Best val 3.9242 (at step 82). Rebuilt the 179-dim bank on
+    the current tree (identical shape) + measured the gate (fresh receipts, behavior 19cb8a0c).
+  - **GATE (DEC-635, head=logistic, no temperature):** served nll_enc=1.182441 vs nll_base=1.423192,
+    margin **−0.240751**, paired CI [−0.2811, −0.2023], n_B=1500. Encoder-only (shape block, 32 dims):
+    nll_enc=1.228718, margin −0.194474, paired CI [−0.2298, −0.1606]. Per-class (served): email_send
+    0.780 (worse), purchase 2.151 (worse), return 5.736 (3 rows), search 1.724 (tie), view
+    **0.965 (BEAT the record 0.966381)**.
+  - **HONEST READING:** the armijo 2 lever is NEGATIVE on the aggregate — served 1.182441 vs the record
+    1.179751 (margin −0.240751 vs −0.243441); encoder-only 1.228718 vs 1.225887. The 1.35x speedup is
+    real but the quality cost is real (worse than both armijo 1 and armijo 4). The view per-class record
+    is beaten (0.965 vs 0.966381). The line-search lever saturates at armijo 1 for the certified regime.
+  - **MOVEMENT:** armijo 2 on the certified demo_v2 regime = **NEGATIVE on the aggregate** (recorded once,
+    not re-tried), positive on the view per-class record. The certified regime stays patience 2 + armijo 1
+    (the certified artifact): served 1.179751/−0.243441, encoder-only 1.225887/−0.197305.
