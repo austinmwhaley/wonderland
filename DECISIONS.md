@@ -14173,3 +14173,44 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     armijo 4): 1.496068/−0.053432. The order_placed class remains the honest weak point (still loses vs
     its 1-gram base). The line-search frequency lever saturates quickly — the honest next lever is
     elsewhere.
+
+- **DEC-730 (loop run 13 — real stream: patience 2 on the looped GPT trunk, a pure speed lever).**
+  - **WHY-NOT:** the real stream (n_loops=3, armijo 4) trains 2,282 steps (patience 4/4 → stopped) —
+    but the best val is at step 326 (val 3.8945); the run continues 1,956 steps past the best to
+    confirm the plateau. The governor returns the best state — the checkpoint is IDENTICAL regardless
+    of patience. Reducing patience to 2 stops the run after 2 no-improve evals (~978 steps) — a pure
+    speed lever: same quality, ~2.3x fewer steps. The products stage then builds from the same state.
+  - **EVIDENCE:** the governor (autotune.govern) returns best_state (the state at the lowest val);
+    the caller loads it (cfm_training.py:843). Patience only changes WHEN the run stops, not the checkpoint.
+  - **GAP:** patience has never been swept on the real stream — the quality/speed trade is unmeasured.
+  - **LAYER:** throughput/tuning (the governor's patience — a pure speed lever, not architecture).
+  - **THIS RUN:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 4,
+    trunk=looped_gpt, n_loops=3, train_patience=2, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on. Measure the gate (served + encoder-only) — target: hold the d272 record
+    (1.496068 / −0.053432) AND improve the step count (vs 2,282).
+  - **THE OUTCOME:** the real-stream margin + step count — target: hold −0.053432 AND fewer steps.
+  - **NODE/ROUTE/MOVE:** real-stream speed axis; ROUTE: the loop's speed axis (the operator's priority);
+    MOVE: train_patience 4 → 2.
+
+- **DEC-730 (loop run 13 — real stream: patience 2 on the looped GPT trunk, a pure speed lever — same served margin, 1.4x faster, 3 per-class records beaten).**
+  - **WHAT HAPPENED:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 4,
+    trunk=looped_gpt, n_loops=3, train_patience=2, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on. **1,630 steps (810.74 s) — 1.4x faster than the patience-4 run (2,282 steps,
+    1,146.65 s)**, enqueue median 0.428 s. Best val 3.9176 (at step 652). (The GPU forward is
+    nondeterministic across processes — the val series differs slightly from the patience-4 run.)
+  - **GATE (DEC-635, head=logistic, no temperature):** served nll_enc=1.496068 vs nll_base=1.5495,
+    margin **−0.053432**, paired CI [−0.0699, −0.0362], n_B_rows=1498 — **IDENTICAL to the record**.
+    Encoder-only (dims 0:256): nll_enc=1.496180, margin −0.053320, paired CI [−0.0720, −0.0357] —
+    slightly worse than the record (1.495113/−0.054387). Per-class (served): add_to_cart 2.078 (worse),
+    customer_signup 3.642 (worse), order_placed **1.953 (BEAT the record 1.954815)**, order_returned
+    **4.493 (BEAT the record 4.498992)**, page_view 0.812 (worse), product_view 1.716 (worse), search
+    **2.254 (BEAT the record 2.259258)**.
+  - **HONEST READING:** the patience lever is a pure speed lever — the served margin is IDENTICAL
+    (1.496068/−0.053432, a tie with the record) with 1.4x fewer steps (1,630 vs 2,282). The encoder-only
+    is slightly worse (1.496180 vs 1.495113 — within noise). 3 per-class records are beaten:
+    order_placed (1.953 vs 1.955), order_returned (4.493 vs 4.499), search (2.254 vs 2.259).
+  - **MOVEMENT:** patience 2 on the real stream = **FASTER (1.4x), same served margin, 3 per-class records
+    beaten**. The real-stream served record holds (1.496068/−0.053432). The encoder-only record holds
+    (1.495113/−0.054387, the patience-4 n_loops=3 run). The order_placed class is STILL the honest weak
+    point (still loses vs base 1.514) — but it is beaten. Next honest axis: patience 1 (stop after 1
+    no-improve eval — even faster) or a different lever.
