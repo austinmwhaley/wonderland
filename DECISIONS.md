@@ -13884,3 +13884,16 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **MOVEMENT:** the looped GPT trunk on the real stream = **BETTER on the aggregate** (recorded once, not re-tried).
     The order_placed class remains the honest weak point. The looped GPT trunk is the better architecture
     on the real stream — the honest next step is to adopt it (or to investigate the order_placed class further).
+
+- **DEC-722 (loop run 6 — real stream: the looped GPT trunk, encoder-only foundation claim).**
+  - **WHAT HAPPENED:** the looped GPT trunk artifact (DEC-720) measured with --dims 0:256 (the raw learned
+    state, no deterministic blocks) — the foundation claim.
+  - **GATE (DEC-635, head=logistic, no temperature):** nll_enc=1.498793 vs nll_base=1.5495,
+    beats_unigram=True, paired CI **[−0.0663, −0.0353]**, n_B_rows=1498. Margin −0.0507.
+  - **HONEST READING:** the learned state ALONE beats the 1-gram on the real stream with the looped GPT
+    trunk (1.498793 vs 1.5495, margin −0.0507). The deterministic blocks add a tiny bit (served 1.497984
+    vs encoder-only 1.498793 — 0.0008 nats). The looped GPT trunk is the better architecture on the
+    real stream — the foundation value lives in the learned state.
+  - **MOVEMENT:** the encoder-only claim on the real stream (looped GPT trunk) = **BEATS 1-gram**
+    (recorded once, not re-tried). The served-object claim (DEC-721) and the encoder-only claim (this
+    decision) both pass.
