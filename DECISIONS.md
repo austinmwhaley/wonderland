@@ -14487,3 +14487,36 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     (within noise), beats the purchase per-class record**. The certified regime stays patience 2 + armijo 1
     (the certified artifact). The combined lever is disclosed — the certified bundle rebuild is the
     operator's call.
+
+- **DEC-738 (loop run 21 — real stream: seq 384, the middle sequence-length lever).**
+  - **WHY-NOT:** the real-stream record is seq 256 (patience 1 + armijo 4, n_loops=3): served
+    1.495553/−0.053947. The seq 512 lever (DEC-735) was NEGATIVE on the aggregate (1.496712/−0.052788)
+    but beat 3 per-class records (order_returned, product_view, search). seq 384 is the middle point —
+    the aggregate might hold while the per-class wins might hold.
+  - **EVIDENCE:** DEC-735 (seq 512): 1.496712/−0.052788 (worse on the aggregate). DEC-731 (seq 256):
+    1.495553/−0.053947 (the record).
+  - **GAP:** seq 384 on the real stream is unmeasured.
+  - **LAYER:** capability/tuning (the sequence length — a data-path lever).
+  - **THIS RUN:** real stream, 5k customers, batch 16, seq 384, dim 256, lr 3e-4, armijo 4,
+    train_patience=1, trunk=looped_gpt, n_loops=3, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on. Measure the gate (served + encoder-only) — target: beat the d272 record
+    (1.495553 / −0.053947).
+  - **THE OUTCOME:** the real-stream margin — target: beat −0.053947 (the DEC-731 record).
+  - **NODE/ROUTE/MOVE:** real-stream strengthening axis; ROUTE: the loop's outcome axis; MOVE: seq 256 → 384.
+
+- **DEC-738 (loop run 21 — real stream: seq 384, the middle sequence-length lever — NEGATIVE on the aggregate).**
+  - **WHAT HAPPENED:** real stream, 5k customers, batch 16, seq 384, dim 256, lr 3e-4, armijo 4,
+    train_patience=1, trunk=looped_gpt, n_loops=3, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on. 1,304 steps (648.05 s), enqueue median 0.4264 s — the step time is IDENTICAL
+    to seq 256 (0.497 s/step) — the enqueue-bound story means seq_len does not affect the step time.
+  - **GATE (DEC-635, head=logistic, no temperature):** served nll_enc=1.496059 vs nll_base=1.5495,
+    margin **−0.053441**, paired CI [−0.0700, −0.0370], n_B_rows=1498. Encoder-only (dims 0:256):
+    nll_enc=1.495099, margin −0.054401, paired CI [−0.0721, −0.0377]. Per-class (served): add_to_cart
+    2.083 (worse), customer_signup 3.292 (worse), order_placed 1.960 (worse), order_returned 4.638 (worse),
+    page_view 0.811 (tie), product_view 1.721 (worse), search 2.259 (worse).
+  - **HONEST READING:** seq 384 is NEGATIVE on the aggregate — served 1.496059 vs the record 1.495553
+    (margin −0.053441 vs −0.053947); encoder-only 1.495099 vs 1.494969. Every per-class record is worse
+    or tied. The seq 256 regime is the right one for the aggregate.
+  - **MOVEMENT:** seq 384 on the real stream = **NEGATIVE on the aggregate** (recorded once, not re-tried).
+    The real-stream aggregate record holds (patience 1 + armijo 4, seq 256, n_loops=3): served
+    1.495553/−0.053947, encoder-only 1.494969/−0.054531.
