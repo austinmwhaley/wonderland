@@ -15081,3 +15081,29 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     The remaining honest gaps: G3 (the real-stream certification — the operator's call) and G5 (B4.3 —
     the operator's call). The real-stream receipts are stale (behavior hash mismatch — the code change)
     but the values are bit-identical (the code change is bit-identical) — the honest explanation.
+
+- **DEC-757 (the process update — the 1-gram is a baseline, not the goal).**
+  - **THE CHANGE (the operator's call):** the 1-gram comparison is a baseline — a secondary check, not
+    the goal. The goal is the encoder being a universal donor: a frozen, self-supervised, schema-agnostic
+    encoder whose embedding is a universal donor — a bounded per-customer, per-time vector that loses
+    nothing that matters about the future — for prediction AND for decisions — readable by simple
+    consumers, transferable beyond the tasks we know, honest under shift, and certified at fixed
+    capacity against the full-history oracle. The 1-gram comparison is the "AND that" clause — a
+    baseline, not the goal. The process stops treating the 1-gram as the central axis.
+  - **THE UPDATE (the augmented process, extended):**
+    - **THE CENTRAL AXIS IS THE UNIVERSAL DONOR** — the sufficiency (the encoder loses nothing that
+      matters about the future), the transfer (beyond the tasks we know), the robustness (honest under
+      shift), and the B+C consequence (the universal donor — supervised, unsupervised, RL, simulator
+      consumers all get signal). The 1-gram comparison is a secondary check — recorded, not chased.
+    - **THE RECORD:** the 1-gram records (d179, d272) are secondary — the central records are the
+      sufficiency (U), the transfer, the robustness, the B+C consequence (8/8 legs). The 1-gram records
+      are recorded, not the central axis.
+    - **THE GAP-CLOSURE TRACKER:** the gaps are the universal donor claim — the sufficiency, the
+      transfer, the robustness — not the 1-gram certification. G2 (the ridge head) is a secondary gap —
+      the ridge head is a consumer head, not the certified outcome. G3 (the real-stream certification)
+      is a card-structure change — the operator's call. G5 (B4.3) is a gate change — the operator's call.
+    - **THE AUGMENTED PROCESS:** the freshness audit, the gap-closure tracker, the consistency check,
+      the speed budget, the retrospective — the central axis is the encoder being a universal donor.
+      The 1-gram comparison is a secondary check — recorded, not chased.
+  - **THE CLOSURE:** the process is updated — the 1-gram is a baseline, not the goal. The central axis
+    is the universal donor — the sufficiency, the transfer, the robustness, the B+C consequence.

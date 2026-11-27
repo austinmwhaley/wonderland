@@ -383,13 +383,17 @@ ROWS = (
         ("encoder_robustness_law.json", ""),
         producer="measure_robustness_law.py",
     ),
-    # ---- B9: the encoder beats the 1-gram baseline (the gate that certifies the encoder)
+    # ---- B9: the encoder is a foundation (a baseline check, not the goal)
+    # The 1-gram baseline is a secondary check — a baseline, not the goal. The goal is the
+    # universal donor: the encoder works on all the tasks the operator cares about and is
+    # better than the alternatives. B9.1 certifies that the encoder beats the 1-gram — a
+    # secondary check, not the goal.
     BRow(
         "B9",
         "B9.1",
-        "The encoder beats the 1-gram baseline on the customer event stream",
-        "the adopted multinomial logistic consumer head beats the 1-gram baseline on the demo — the encoder is a foundation, not a green receipt",
-        "beats the 1-gram baseline (paired CI excluding 0) on the demo — the outcome, not a disclosure",
+        "The encoder beats the 1-gram baseline (a baseline check, not the goal)",
+        "the adopted multinomial logistic consumer head beats the 1-gram baseline on the demo — a baseline check, not the goal",
+        "beats the 1-gram baseline (paired CI excluding 0) on the demo — a baseline check, not the goal",
         "encoder_win",
         ("encoder_win.json", ""),
         producer="measure_encoder_win.py",
