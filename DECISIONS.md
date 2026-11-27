@@ -14712,3 +14712,34 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     5.683→4.351, page_view 0.955→0.811, search 2.383→2.254) — not by order_placed.
   - **MOVEMENT:** G4 closed honestly — the honest lever list searched, the gap is structural. The remaining
     honest gaps: G3 (the real-stream certification — the operator's call) and G5 (B4.3 — the operator's call).
+
+- **DEC-744 (loop run 1 — the augmented process: the patience 3 lever on the certified surface).**
+  - **WHY-NOT:** the certified demo_v2 record is patience 2 + armijo 1: served 1.179751/−0.243441
+    (410 steps). patience 3 is the middle point — the governor stops after 3 no-improve evals — a bit
+    longer than patience 2 but shorter than patience 4 (which was 1.180043). patience 3 is unmeasured on
+    the certified surface — the record is moving (patience 2 BEAT the patience-4 record).
+  - **EVIDENCE:** DEC-736 (patience 2, armijo 1): 1.179751/−0.243441 (410 steps). DEC-724 (patience 4,
+    armijo 1): 1.180043/−0.243149 (574 steps). DEC-732 (patience 1, armijo 1): 1.180304/−0.242888 (328 steps).
+  - **GAP:** patience 3 on the certified surface is unmeasured.
+  - **LAYER:** throughput/tuning (the governor's patience — a pure speed lever).
+  - **THIS RUN:** certified demo_v2, 5k customers, anchors 6, as-of 2025-01-01, dim 256, batch 64,
+    lr 3e-4, armijo 1, train_patience=3, ledger_recency/serve_unfaded/use_counter/counter_type_values on.
+    Rebuild the 179-dim bank + measure the gate — target: beat the d179 record (1.179751 / −0.243441).
+  - **THE OUTCOME:** the certified demo_v2 margin — target: beat −0.243441 (the DEC-736 record).
+  - **NODE/ROUTE/MOVE:** certified-demo speed axis; ROUTE: the loop's outcome axis; MOVE: train_patience 2 → 3.
+
+- **DEC-744 (loop run 1 — the augmented process: patience 3 on the certified surface, NEGATIVE).**
+  - **WHAT HAPPENED:** certified demo_v2, 5k customers, anchors 6, as-of 2025-01-01, dim 256, batch 64,
+    lr 3e-4, armijo 1, train_patience=3, ledger_recency/serve_unfaded/use_counter/counter_type_values on.
+    **492 steps (864.19 s), 1.7565 s/step — SLOWER than patience 2 (1.3374 s/step, 410 steps)**, enqueue
+    median 1.6199 s. Best val 3.9983 (at step 82). Rebuilt the 179-dim bank + measured the gate.
+  - **GATE (DEC-635, head=logistic, no temperature):** served nll_enc=1.180347 vs nll_base=1.423192,
+    margin **−0.242845**, paired CI [−0.2842, −0.2044], n_B=1500. Encoder-only (shape block, 32 dims):
+    nll_enc=1.226740, margin −0.196452, paired CI [−0.2318, −0.1625]. Per-class (served): email_send
+    0.776 (worse), purchase 2.140 (tie), return 5.654 (3 rows), search 1.724 (tie), view 0.966 (tie).
+  - **HONEST READING:** patience 3 is NEGATIVE — slower (1.7565 s/step vs 1.3374) AND worse (1.180347 vs
+    1.179751; margin −0.242845 vs −0.243441; encoder-only 1.226740 vs 1.225887). The patience lever
+    saturates at patience 2 — the middle point is worse than both ends.
+  - **MOVEMENT:** patience 3 on the certified demo_v2 regime = **NEGATIVE** (recorded once, not re-tried).
+    The certified regime stays patience 2 + armijo 1 (the record): served 1.179751/−0.243441, encoder-only
+    1.225887/−0.197305.
