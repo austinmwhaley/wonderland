@@ -1,6 +1,6 @@
 # REPORT_CARD — B foundational, then PATH B > PATH A
 
-*Generated `2026-11-27T09:36:25+00:00` · commit `7689956` (`main` · dirty) · encoder behavior `19cb8a0cbcdc755b`*
+*Generated `2026-11-27T13:42:38+00:00` · commit `c751aae` (`main` · dirty) · encoder behavior `19cb8a0cbcdc755b`*
 
 **Assessment:**
 
@@ -230,7 +230,7 @@ The judge below is the **consequence** (B+C). This section is **B itself**: a ro
 
 | # | Property | Metric | Green means | Verdict | Evidence / missing producer |
 |---|---|---|---|---|---|
-| B9.1 | The encoder beats the 1-gram baseline on the customer event stream | the adopted multinomial logistic consumer head beats the 1-gram baseline on the demo — the encoder is a foundation, not a green receipt | quality | ✅ PASS | the encoder beats the 1-gram baseline on the demo (beats_unigram=True, paired CI [-0.2843, -0.2046] < 0, n=1500) — the outcome: the encoder is a foundation, not a green receipt |
+| B9.1 | The encoder beats the 1-gram baseline on the customer event stream | the adopted multinomial logistic consumer head beats the 1-gram baseline on the demo — the encoder is a foundation, not a green receipt | quality | ✅ PASS | the encoder beats the 1-gram baseline on the demo (beats_unigram=True, paired CI [-0.2847, -0.2050] < 0, n=1500) — the outcome: the encoder is a foundation, not a green receipt |
 
 ## The judge — four legs × two numbers
 

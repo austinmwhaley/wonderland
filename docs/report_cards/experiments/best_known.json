@@ -447,6 +447,41 @@
       "receipt": "real_gpt_win.json",
       "set_at": "2026-11-27T13:24:26+00:00",
       "value": 2.250478
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "demo_v2.next_event.nll_enc[d179]",
+      "receipt": "encoder_win.json",
+      "set_at": "2026-11-27T13:42:30+00:00",
+      "value": 1.179751
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "demo_v2.next_event.margin_vs_1gram[d179]",
+      "receipt": "encoder_win.json",
+      "set_at": "2026-11-27T13:42:30+00:00",
+      "value": -0.24344100000000002
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "demo_v2.next_event.nll_enc[email_send][d179]",
+      "receipt": "encoder_win.json",
+      "set_at": "2026-11-27T13:42:30+00:00",
+      "value": 0.774235
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "demo_v2.next_event.nll_enc[purchase][d179]",
+      "receipt": "encoder_win.json",
+      "set_at": "2026-11-27T13:42:30+00:00",
+      "value": 2.140091
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "demo_v2.next_event.nll_enc[view][d179]",
+      "receipt": "encoder_win.json",
+      "set_at": "2026-11-27T13:42:30+00:00",
+      "value": 0.966381
     }
   ],
   "kind": "best_known",
@@ -462,12 +497,12 @@
     },
     "demo_v2.next_event.margin_vs_1gram[d179]": {
       "behavior_hash": "19cb8a0cbcdc755b",
-      "detail": "paired CI [-0.28426860977227736, -0.20464302157602401]",
+      "detail": "paired CI [-0.284695225115499, -0.2050020726493912]",
       "direction": "lower",
-      "milestone": "NEW",
+      "milestone": "BEAT",
       "receipt": "encoder_win.json",
-      "set_at": "2026-11-27T09:02:46+00:00",
-      "value": -0.24314900000000006
+      "set_at": "2026-11-27T13:42:30+00:00",
+      "value": -0.24344100000000002
     },
     "demo_v2.next_event.margin_vs_1gram[encoder_only]": {
       "behavior_hash": "c9862643a2cebbe0",
@@ -491,10 +526,10 @@
       "behavior_hash": "19cb8a0cbcdc755b",
       "detail": "nll_base 1.423192 \u00b7 n_B 1500",
       "direction": "lower",
-      "milestone": "NEW",
+      "milestone": "BEAT",
       "receipt": "encoder_win.json",
-      "set_at": "2026-11-27T09:02:46+00:00",
-      "value": 1.180043
+      "set_at": "2026-11-27T13:42:30+00:00",
+      "value": 1.179751
     },
     "demo_v2.next_event.nll_enc[email_send]": {
       "behavior_hash": "e1646612b29976c2",
@@ -509,10 +544,10 @@
       "behavior_hash": "19cb8a0cbcdc755b",
       "detail": "per-class nll_enc on split B",
       "direction": "lower",
-      "milestone": "NEW",
+      "milestone": "BEAT",
       "receipt": "encoder_win.json",
-      "set_at": "2026-11-27T09:02:46+00:00",
-      "value": 0.775218
+      "set_at": "2026-11-27T13:42:30+00:00",
+      "value": 0.774235
     },
     "demo_v2.next_event.nll_enc[encoder_only]": {
       "behavior_hash": "c9862643a2cebbe0",
@@ -536,10 +571,10 @@
       "behavior_hash": "19cb8a0cbcdc755b",
       "detail": "per-class nll_enc on split B",
       "direction": "lower",
-      "milestone": "NEW",
+      "milestone": "BEAT",
       "receipt": "encoder_win.json",
-      "set_at": "2026-11-27T09:02:46+00:00",
-      "value": 2.140571
+      "set_at": "2026-11-27T13:42:30+00:00",
+      "value": 2.140091
     },
     "demo_v2.next_event.nll_enc[return]": {
       "behavior_hash": "0fccd9a89829f47d",
@@ -581,10 +616,10 @@
       "behavior_hash": "19cb8a0cbcdc755b",
       "detail": "per-class nll_enc on split B",
       "direction": "lower",
-      "milestone": "NEW",
+      "milestone": "BEAT",
       "receipt": "encoder_win.json",
-      "set_at": "2026-11-27T09:02:46+00:00",
-      "value": 0.966795
+      "set_at": "2026-11-27T13:42:30+00:00",
+      "value": 0.966381
     },
     "real_stream.next_event.margin_vs_1gram[d272]": {
       "behavior_hash": "19cb8a0cbcdc755b",

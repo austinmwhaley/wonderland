@@ -14408,3 +14408,43 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     **positive on 3 per-class records** (order_returned, product_view, search — 3 records promoted).
     The real-stream aggregate record holds (patience 1 + armijo 4, seq 256, n_loops=3): served
     1.495553/−0.053947, encoder-only 1.494969/−0.054531.
+
+- **DEC-736 (loop run 19 — certified demo_v2: patience 2, the middle speed lever on the certified surface).**
+  - **WHY-NOT:** the certified demo_v2 record is patience 4 + armijo 1: served 1.180043/−0.243149
+    (574 steps). The patience 1 lever (DEC-732) gave 1.75x faster for ~0.0003-nat cost; patience 2 is the
+    middle point — ~400 steps (1.4x faster) for a ~0.0002-nat cost. The certified regime with patience 2
+    is unmeasured — the finer speed lever on the certified surface.
+  - **EVIDENCE:** DEC-732 (patience 1, armijo 1): 1.180304/−0.242888 (328 steps). DEC-728 (armijo 4,
+    patience 4): 1.180693/−0.242499 (0.8184 s/step). DEC-724 (patience 4, armijo 1): 1.180043/−0.243149.
+  - **GAP:** patience 2 on the certified surface is unmeasured.
+  - **LAYER:** throughput/tuning (the governor's patience — a pure speed lever).
+  - **THIS RUN:** certified demo_v2, 5k customers, anchors 6, as-of 2025-01-01, dim 256, batch 64,
+    lr 3e-4, armijo 1, train_patience=2, ledger_recency/serve_unfaded/use_counter/counter_type_values on.
+    Rebuild the 179-dim bank + measure the gate — target: beat the d179 record (1.180043 / −0.243149)
+    AND fewer steps (vs 574).
+  - **THE OUTCOME:** the certified demo_v2 margin + step count — target: beat −0.243149 AND fewer steps.
+  - **NODE/ROUTE/MOVE:** certified-demo speed axis; ROUTE: the loop's speed axis (the operator's priority);
+    MOVE: train_patience 4 → 2.
+
+- **DEC-736 (loop run 19 — certified demo_v2: patience 2 on the certified regime, BEATS the record on both arms AND 1.4x faster).**
+  - **WHAT HAPPENED:** certified demo_v2, 5k customers, anchors 6, as-of 2025-01-01, dim 256, batch 64,
+    lr 3e-4, armijo 1, train_patience=2, ledger_recency/serve_unfaded/use_counter/counter_type_values on.
+    **410 steps (548.35 s) — 1.4x faster than the patience-4 certified regime (574 steps, 776.9 s)**,
+    enqueue median 1.4477 s. Best val 4.0109 (at step 82). Rebuilt the 179-dim bank on the current tree
+    (identical shape) + measured the gate (fresh receipts, behavior 19cb8a0c).
+  - **GATE (DEC-635, head=logistic, no temperature):** served nll_enc=1.179751 vs nll_base=1.423192,
+    margin **−0.243441**, paired CI [−0.2847, −0.2050], n_B=1500 — **BEAT the record (1.180043 /
+    −0.243149)**. Encoder-only (shape block, 32 dims): nll_enc=1.225887, margin **−0.197305**, paired CI
+    [−0.2327, −0.1634] — **BEAT the fresh patience-4 record (1.226359 / −0.196833)** (held vs the stale
+    1.221320 record, the monotone rule). Per-class (served): email_send **0.774 (BEAT the record 0.775218)**,
+    purchase **2.140 (BEAT the record 2.140571)**, return 5.589 (3 rows), search 1.725 (worse), view
+    **0.966 (BEAT the record 0.966795)**.
+  - **HONEST READING:** the patience lever on the certified surface is a pure speed lever that ALSO moves
+    the record — patience 2 (stop after 2 no-improve evals) beats the patience-4 record on the served
+    arm (1.179751/−0.243441 vs 1.180043/−0.243149) AND the encoder-only arm (1.225887/−0.197305 vs
+    1.226359/−0.196833), with 1.4x fewer steps (410 vs 574). 5 records promoted (d179 served + margin,
+    email_send, purchase, view). B9.1 PASS (fresh CI [−0.2847, −0.2050]).
+  - **MOVEMENT:** patience 2 on the certified demo_v2 regime = **BEAT the record on both arms AND 1.4x faster**
+    (5 records promoted). The certified regime moves to patience 2 — the certified object is re-certified
+    at the new record (the bundle rebuild is the operator's call). Next honest axis: patience 1 on the
+    certified surface (the even-faster lever) — or the real-stream patience 2/1 levers.
