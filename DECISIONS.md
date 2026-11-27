@@ -15021,3 +15021,44 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **THE CLOSURE:** the retrospective is recorded honestly — the certified surface is at the noise floor;
     the process is extended (one finding). The remaining honest gaps: G3 (the real-stream certification —
     the operator's call) and G5 (B4.3 — the operator's call).
+
+- **DEC-755 (loop run 6 — the speed axis: the CPU-side collate vectorization — the honest speed lever).**
+  - **WHY-NOT:** both surfaces are enqueue-bound — the host-side collate is the bottleneck (certified
+    demo_v2: 1.3374 s/step, enqueue median 1.1847 s; real stream: 0.4975 s/step, enqueue median 0.5019 s).
+    Every speed lever I tried (patience, armijo, seq, batch) is saturated — the step time only drops
+    when the quality worsens. The honest speed lever NOT tried: the host-side collate itself — the
+    pre-encoded fast path did per-step float64->float32 conversions (numeric channels, numeric_mask,
+    is_action) and a list->array conversion (co). The honest fix: pre-encode those channels once at
+    vocab-build time (bit-identical — verified: the pre-encoded fast path is bit-identical to the
+    historical path on 4 synthetic batches, and the 54 collate/objectives tests pass).
+  - **EVIDENCE:** DEC-742 (the speed budget per surface); DEC-707 (prefetch 3.5%); DEC-708 (pre-encoding).
+  - **GAP:** the host-side collate is the bottleneck — the numeric/is_action/co channels are the one
+    path NOT pre-encoded.
+  - **LAYER:** throughput/speed (the CPU-side collate — the operator's #1 priority).
+  - **THIS RUN:** certified demo_v2, 5k customers, anchors 6, as-of 2025-01-01, dim 256, batch 64,
+    seq 996, lr 3e-4, train_patience=2, armijo 1, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on — the code change in the working tree (the pre-encoded numeric/is_action/co
+    channels). Target: the step time drops (the honest speed lever) — and the quality holds (the record).
+  - **THE OUTCOME:** the step time — target: beat 1.3374 s/step (the record) without losing the record.
+  - **NODE/ROUTE/MOVE:** certified-demo speed axis; ROUTE: the loop's outcome axis; MOVE: the pre-encoded
+    numeric/is_action/co channels.
+
+- **DEC-755 (loop run 6 — the speed axis: the CPU-side collate vectorization — NEGATIVE on the step time, bit-identical values).**
+  - **WHAT HAPPENED:** the CPU-side collate vectorization — the pre-encoded fast path now pre-encodes the
+    numeric channels, numeric_mask, is_action and co once at vocab-build time (bit-identical — verified:
+    the pre-encoded fast path is bit-identical to the historical path on 4 synthetic batches; the 54
+    collate/objectives tests pass). Certified demo_v2, 5k customers, anchors 6, as-of 2025-01-01, dim 256,
+    batch 64, seq 996, lr 3e-4, train_patience=2, armijo 1. **410 steps (617.05 s), 1.505 s/step — slightly
+    WORSE than the record (1.3374 s/step)**, enqueue median 1.6179 s. Best val 4.0061 (at step 82).
+  - **GATE (DEC-635, head=logistic, no temperature):** served nll_enc=1.180043 vs nll_base=1.423192,
+    margin **−0.243149**, paired CI [−0.2843, −0.2046], n_B=1500. Encoder-only (shape block, 32 dims):
+    nll_enc=1.226359, margin −0.196833, paired CI [−0.2321, −0.1631]. Per-class: email_send 0.779,
+    purchase 2.139, return 5.542, search 1.720, view 0.964 (all within noise of the record).
+  - **HONEST READING:** the pre-encoded numeric/is_action/co channels are NEGATIVE on the step time —
+    the bottleneck is the Python loop over sequences with ~12 numpy slice assignments per sequence
+    (the per-step conversion was a small part of the bottleneck). The values are bit-identical (verified)
+    and the quality holds (within noise of the record). The change is KEPT (bit-identical, the tests pass,
+    it removes the per-step conversion) — but the honest speed lever is NOT this; the honest bottleneck is
+    the per-sequence loop.
+  - **MOVEMENT:** the CPU-side collate vectorization = NEGATIVE on the step time (1.505 s/step vs 1.3374),
+    bit-identical values, quality holds. The certified regime stays patience 2 + armijo 1 + lr 3e-4.

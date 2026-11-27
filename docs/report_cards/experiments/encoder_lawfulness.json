@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "behavior_hash": "19cb8a0cbcdc755b",
+    "behavior_hash": "75f02a95a3b84a0a",
     "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_construction_law.py --products looking_glass/artifacts/cfm_v2k_vf2_cert --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_lawfulness.json",
-    "generated_at": "2026-11-27T16:10:02+00:00",
-    "git_commit": "6ea05125e7ed958ac2bb372d353860ff4d4865f1",
+    "generated_at": "2026-11-27T19:56:20+00:00",
+    "git_commit": "37d98ea96d593e1821ff339887cf069936c35771",
     "producer": "measure_construction_law.py"
   },
   "checks": {
@@ -27,13 +27,13 @@
     },
     "mass_additivity": {
       "evidence": "mass additivity scan(d, b1+b2) == scan(d,b1)+scan(d,b2) on real drives (disjoint event supports, float64): worst relative error 4.311e-16 (gate 1e-10)",
-      "seconds": 0.1,
+      "seconds": 3.6,
       "working": true,
       "worst_rel_err": 4.311338564087616e-16
     },
     "scan_associativity": {
       "evidence": "merge law F(g\u2218f)=F(g)\u2218F(f) on 20 real sequences x 5 split points (float64, model's own decay/drive, continuous_time=True): worst relative error 1.528e-15 (gate 1e-10)",
-      "seconds": 0.2,
+      "seconds": 7.6,
       "working": true,
       "worst_rel_err": 1.5276556472588693e-15
     },
@@ -41,7 +41,7 @@
       "evidence": "renamed client_id/occurred_at/event/attributes/total -> onboard resolved {'customer_key': 'client_id', 'event_ts': 'occurred_at', 'event_type': 'event', 'brand': None, 'entity_type': None, 'entity_id': None, 'source_table': 'source_table', 'value': 'value', 'event_attributes': ['attributes', 'total']}; 2341648 rows kept (source 2341648); 5000 customers encoded; encoder trained on the resolved stream (d=64,L=1,e=1): E finite=True, best=50.8919; zero pipeline-code edits",
       "n_customers": 5000,
       "n_rows": 2341648,
-      "seconds": 92.8,
+      "seconds": 87.7,
       "working": true
     }
   },
@@ -78,6 +78,6 @@
     "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
   },
   "scan_merge_delta": 8.881784197001252e-16,
-  "seconds": 106.4,
+  "seconds": 122.1,
   "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
 }

@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "behavior_hash": "19cb8a0cbcdc755b",
+    "behavior_hash": "75f02a95a3b84a0a",
     "command": "measure_sufficiency_law.py --products looking_glass/artifacts/cfm_v2k_vf2 --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_sufficiency_law.json",
-    "generated_at": "2026-11-27T16:14:22+00:00",
-    "git_commit": "6ea05125e7ed958ac2bb372d353860ff4d4865f1",
+    "generated_at": "2026-11-27T20:12:20+00:00",
+    "git_commit": "37d98ea96d593e1821ff339887cf069936c35771",
     "producer": "measure_sufficiency_law.py"
   },
   "arms": {
@@ -299,7 +299,7 @@
     "registry_sha256": "b02c0c067472dc3f",
     "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
   },
-  "seconds": 19.8,
+  "seconds": 23.3,
   "u": {
     "learned_only": 1.072946,
     "served_object": 0.97782

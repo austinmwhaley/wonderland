@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "behavior_hash": "19cb8a0cbcdc755b",
+    "behavior_hash": "75f02a95a3b84a0a",
     "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_robustness_law.py --products looking_glass/artifacts/cfm_v2k_vf2 --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_robustness_law.json",
-    "generated_at": "2026-11-27T16:13:01+00:00",
-    "git_commit": "6ea05125e7ed958ac2bb372d353860ff4d4865f1",
+    "generated_at": "2026-11-27T19:59:49+00:00",
+    "git_commit": "37d98ea96d593e1821ff339887cf069936c35771",
     "producer": "measure_robustness_law.py"
   },
   "as_of": "2025-01-01",
@@ -87,7 +87,7 @@
     "sigma_unrandomized": 1.786932,
     "source": "view_faceplate.response_calibration"
   },
-  "seconds": 0.9,
+  "seconds": 0.5,
   "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899",
   "why": "B7.2 reports the served uncertainty's measured coverage and its sensitivity to unlogged events: next-time 80% interval calibrated on A and scored on B; occurrence calibration on B; the response head's own calibration quoted; the level block recomputed under seeded 10%/25% event dropping. No missing event is treated as observed."
 }

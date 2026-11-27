@@ -1013,6 +1013,8 @@ def _preencode_sequences(seqs, vocab):
     same float32 roundings — just done once, not once per step.
 
     Adds, to each sequence dict: `et_idx` (int64), `attr_idx` (dict f -> int64 or None),
+    `num_arr` (dict f -> float32 or None), `num_mask_arr` (dict f -> float32 or None),
+    `is_action_arr` (float32 or None), `co_arr` (float32 or None),
     `dt_arr` (float32), `tod_arr` (float32), `cut_val` (int), `value_arr` (float32).
     """
     for sq in seqs:
@@ -1031,6 +1033,22 @@ def _preencode_sequences(seqs, vocab):
             else:
                 attr_idx[f] = None
         sq["attr_idx"] = attr_idx
+        # The remaining channels were left to the per-step collate (the dominant CPU
+        # cost on the numeric path: float64->float32 conversion + list->array for co).
+        # Pre-encode them once here — the collate fast path becomes pure indexing.
+        num_arr = {}
+        num_mask_arr = {}
+        for f in (vocab.numeric_fields or ()):
+            vals = (sq.get("numeric") or {}).get(f)
+            num_arr[f] = np.asarray(vals, dtype=np.float32) if vals is not None else None
+            nm = (sq.get("numeric_mask") or {}).get(f)
+            num_mask_arr[f] = np.asarray(nm, dtype=np.float32) if nm is not None else None
+        sq["num_arr"] = num_arr
+        sq["num_mask_arr"] = num_mask_arr
+        _act = sq.get("is_action")
+        sq["is_action_arr"] = np.asarray(_act, dtype=np.float32) if _act is not None else None
+        _co = sq.get("co")
+        sq["co_arr"] = np.asarray(_co, dtype=np.float32) if _co is not None else None
         ts = np.asarray(sq.get("ts") or [_to_epoch(x) for x in sq["event_ts"]], dtype=np.float64)
         L = len(ts)
         d = np.zeros(L)
@@ -1084,20 +1102,21 @@ def _collate_host(seqs, vocab):
                 if _a is not None:
                     arr[i, :L] = _a
             for c, arr in num_np.items():
-                vals = (sq.get("numeric") or {}).get(c)
-                if vals is not None and len(vals) == L:
-                    arr[i, :L] = np.asarray(vals, dtype=np.float32)
-                nm = (sq.get("numeric_mask") or {}).get(c)
+                _n = (sq.get("num_arr") or {}).get(c)
+                if _n is not None and len(_n) == L:
+                    arr[i, :L] = _n
+                nm = (sq.get("num_mask_arr") or {}).get(c)
                 if nm is not None and len(nm) == L:
-                    num_mask_np[c][i, :L] = np.asarray(nm, dtype=np.float32)
+                    num_mask_np[c][i, :L] = nm
             val_np[i, :L, 0] = sq["value_arr"]
-            _act = sq.get("is_action")
+            _act = sq.get("is_action_arr")
             if _act is not None:
-                is_action_np[i, :L] = np.asarray(_act, dtype=np.float32)
+                is_action_np[i, :L] = _act
             dt_np[i, :L, 0] = sq["dt_arr"]
             tod_np[i, :L] = sq["tod_arr"]
-            if sq.get("co"):
-                cov_np[i, :L] = np.asarray(sq["co"], dtype=np.float32)
+            _co = sq.get("co_arr")
+            if _co is not None:
+                cov_np[i, :L] = _co
             mask_np[i, :L] = 1.0
             cut_np[i] = sq["cut_val"]
             continue
