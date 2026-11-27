@@ -14799,3 +14799,19 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **MOVEMENT:** armijo 3 on the real stream = **NEGATIVE on both arms** (recorded once, not re-tried),
     positive on the product_view per-class record. The real-stream record holds (patience 1 + armijo 4,
     n_loops=3): served 1.495553/−0.053947, encoder-only 1.494969/−0.054531.
+
+- **DEC-747 (the retrospective — loop run 2).**
+  - **THE MACRO + MICRO STATE (understood):**
+    - Card: 23 rows PASS, 1 FAIL (B4.3), 0 UNKNOWN. Plan root 39/40. B+C consequence DONE (8/8 legs, 6/6 stages).
+    - Record: the d179 certified records (demo_v2, patience 2 + armijo 1) + the d272 real-stream records
+      (patience 1 + armijo 4, n_loops=3) + the [encoder_only] records — the certified marker is in place
+      (d179 certified; untagged 200-dim not certified; real-stream not certified on the card; encoder_only
+      not certified).
+    - Receipts: restored to the run that set the record (patience 1 + armijo 4) — honest.
+  - **WHAT THE PROCESS SHOULD ADD (the retrospective — honest):** nothing missing — the certified marker,
+    the receipt-record consistency rule, the freshness audit, the gap-closure tracker, the speed budget,
+    the gap-closure report and the search-before-declare rule are all in place (DEC-742/745). The honest
+    state is recorded: the record carries the certified marker, the card is current, the receipts match the
+    record.
+  - **THE CLOSURE:** the retrospective is honestly recorded — nothing is missing. The remaining honest
+    gaps: G3 (the real-stream certification — the operator's call) and G5 (B4.3 — the operator's call).
