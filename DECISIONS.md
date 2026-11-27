@@ -14050,3 +14050,40 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     −0.053432 (n_loops=3), encoder-only 1.495113/−0.054387 (n_loops=3). Next honest axis: a DIFFERENT
     lever (the objective set × the trunk, or the demo_v2 certified surface) — not another point on the
     n_loops range.
+
+- **DEC-727 (loop run 10 — real stream: the objective set × the looped GPT trunk).**
+  - **WHY-NOT:** the real-stream record is the looped GPT trunk (n_loops=3): served 1.496068/
+    −0.053432, encoder-only 1.495113/−0.054387. DEC-716 measured the objective-set lever (drop jepa/
+    sf — the latent/self-supervised objectives) on the SSM trunk: marginal improvement (1.504209 →
+    1.503116). The combination (looped GPT trunk + the 10 predictive objectives) is unmeasured. The
+    latent/self-supervised objectives (jepa, sf) may be less useful on the real stream (8 event types,
+    strong sequential structure, not a latent-manifold problem).
+  - **EVIDENCE:** DEC-716 (SSM + drop jepa/sf): 1.503116/−0.0464 (marginal). DEC-725 (looped GPT, 12
+    objectives, n_loops=3): 1.496068/−0.053432.
+  - **GAP:** the looped GPT trunk + the reduced objective set is unmeasured.
+  - **LAYER:** objective (the objective set is a lever the record has not seen on this trunk).
+  - **THIS RUN:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 4,
+    trunk=looped_gpt, n_loops=3, objectives=next,entity,dt,value,mask,contrast,occur,order,query,agg
+    (drop jepa/sf), ledger_recency/serve_unfaded/use_counter/counter_type_values on. Measure the gate
+    (served + encoder-only) — target: beat the d272 record (1.496068 / −0.053432).
+  - **THE OUTCOME:** the real-stream margin — target: beat −0.053432 (the DEC-725 record).
+  - **NODE/ROUTE/MOVE:** real-stream strengthening axis; ROUTE: the loop's outcome axis; MOVE: the
+    objective set (drop jepa/sf).
+
+- **DEC-727 (loop run 10 — real stream: the objective set × the looped GPT trunk, NEGATIVE).**
+  - **WHAT HAPPENED:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 4,
+    trunk=looped_gpt, n_loops=3, objectives=next,entity,dt,value,mask,contrast,occur,order,query,agg
+    (drop jepa/sf), ledger_recency/serve_unfaded/use_counter/counter_type_values on. 2,282 steps
+    (patience 4/4 → stopped), 0.4985 s/step (1,137.64 s), enqueue median 0.4277 s.
+  - **GATE (DEC-635, head=logistic, no temperature):** served nll_enc=1.497933 vs nll_base=1.5495,
+    margin **−0.051567**, paired CI [−0.0683, −0.0344], n_B_rows=1498. Encoder-only (dims 0:256):
+    nll_enc=1.497137, margin **−0.052363**, paired CI [−0.0694, −0.0357]. Per-class (served):
+    add_to_cart 2.078 (worse), customer_signup 3.434 (worse), order_placed 1.960 (tie), order_returned
+    4.581 (worse), page_view 0.811 (tie), product_view 1.720 (worse), search 2.271 (worse).
+  - **HONEST READING:** dropping jepa/sf on the looped GPT trunk is NEGATIVE — served 1.497933 vs the
+    record 1.496068; margin −0.051567 vs −0.053432; encoder-only 1.497137 vs 1.495113. The objective-set
+    lever (marginal on the SSM trunk, DEC-716) is worse on the looped GPT trunk. The 12-objective set
+    is the right one for this trunk.
+  - **MOVEMENT:** the objective-set lever on the looped GPT trunk = **NEGATIVE** (recorded once, not re-tried).
+    The real-stream record holds: served 1.496068/−0.053432 (n_loops=3, 12 objectives), encoder-only
+    1.495113/−0.054387. Next honest axis: a different lever entirely.
