@@ -3,8 +3,8 @@
   "_meta": {
     "behavior_hash": "75f02a95a3b84a0a",
     "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_b_props.py --products looking_glass/artifacts/cfm_v2k_vf2_cert --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_b_props.json",
-    "generated_at": "2026-11-27T19:54:16+00:00",
-    "git_commit": "37d98ea96d593e1821ff339887cf069936c35771",
+    "generated_at": "2026-11-27T21:07:58+00:00",
+    "git_commit": "6265a7caf139f491015d3e86f70387cd96c51509",
     "producer": "measure_b_props.py"
   },
   "access_ridge_E": -1.1936,
@@ -15,8 +15,8 @@
     "as_of_epoch": 1735689600.0,
     "complete": true,
     "device": "cuda:0",
-    "ece_next_event": 0.018013322433638665,
-    "ece_next_event_raw": 0.11266980682960664,
+    "ece_next_event": 0.018046570024907754,
+    "ece_next_event_raw": 0.11266980486285405,
     "n_calib_A": 3515,
     "n_next": 1485,
     "n_oov": 0,
@@ -28,9 +28,9 @@
       "n": 0
     },
     "protocol": "v2 (DEC-593): one temperature fit on split A; logits/T on split B",
-    "seconds": 33.0,
-    "temperature": 0.516845,
-    "why": "multiclass ECE (10 equal-width max-confidence bins) of the shipped head_next; one temperature T=0.5168 fit on split A (n_calib_A=3515) by NLL, applied as logits/T on split B; the primary ece_next_event is the calibrated value, ece_next_event_raw=0.112670 is recorded; population=1485 split-B customers, 1485 with a next full-stream event; in-window <= as_of+30d; OOD recorded (no OOD bar); OOV -> n_et bucket; DEC-593 protocol v2"
+    "seconds": 34.5,
+    "temperature": 0.516946,
+    "why": "multiclass ECE (10 equal-width max-confidence bins) of the shipped head_next; one temperature T=0.5169 fit on split A (n_calib_A=3515) by NLL, applied as logits/T on split B; the primary ece_next_event is the calibrated value, ece_next_event_raw=0.112670 is recorded; population=1485 split-B customers, 1485 with a next full-stream event; in-window <= as_of+30d; OOD recorded (no OOD bar); OOV -> n_et bucket; DEC-593 protocol v2"
   },
   "complete": true,
   "ece_next_event": 0.0482,
@@ -55,6 +55,6 @@
     "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
   },
   "runtime_seed0_val": 29.234517574310303,
-  "seconds": 34.9,
+  "seconds": 36.4,
   "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
 }

@@ -1,24 +1,24 @@
 {
   "S1": {
     "_stamp": {
-      "behavior_hash": "19cb8a0cbcdc755b",
+      "behavior_hash": "75f02a95a3b84a0a",
       "command": "measure_input_law.py --data looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/judge_stages.json",
-      "generated_at": "2026-11-27T16:05:07+00:00",
-      "git_commit": "6ea05125e7ed958ac2bb372d353860ff4d4865f1",
+      "generated_at": "2026-11-27T20:55:10+00:00",
+      "git_commit": "6265a7caf139f491015d3e86f70387cd96c51509",
       "producer": "measure_input_law.py"
     },
     "checks": {
       "new_field_ingested": {
         "evidence": "injected loyalty_tier (novel categories) + session_seconds into every event's attributes: resolved into catspec=['acquisition_channel', 'brand', 'category_code', 'channel', 'dow', 'freq', 'hour', 'loyalty_tier', 'offer', 'product_id', 'qty', 'reason', 'region', 'segment', 'touch'] num=['discount', 'margin', 'price', 'session_seconds', 'signup_ts', 'value']; encoder trained on the variant (d=64,L=1,e=1): E finite=True, best=106.7826; zero pipeline-code edits",
         "n_rows": 2341648,
-        "seconds": 74.6,
+        "seconds": 69.7,
         "working": true
       },
       "renamed_end_to_end": {
         "evidence": "renamed client_id/occurred_at/event/attributes/total -> onboard resolved {'customer_key': 'client_id', 'event_ts': 'occurred_at', 'event_type': 'event', 'brand': None, 'entity_type': None, 'entity_id': None, 'source_table': 'source_table', 'value': 'value', 'event_attributes': ['attributes', 'total']}; 2341648 rows kept (source 2341648); 5000 customers encoded; encoder trained on the resolved stream (d=64,L=1,e=1): E finite=True, best=50.8919; zero pipeline-code edits",
         "n_customers": 5000,
         "n_rows": 2341648,
-        "seconds": 84.4,
+        "seconds": 80.3,
         "working": true
       }
     },
@@ -27,17 +27,17 @@
   },
   "S2": {
     "_stamp": {
-      "behavior_hash": "19cb8a0cbcdc755b",
+      "behavior_hash": "75f02a95a3b84a0a",
       "command": "measure_input_law.py --data looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/judge_stages.json",
-      "generated_at": "2026-11-27T16:05:07+00:00",
-      "git_commit": "6ea05125e7ed958ac2bb372d353860ff4d4865f1",
+      "generated_at": "2026-11-27T20:55:10+00:00",
+      "git_commit": "6265a7caf139f491015d3e86f70387cd96c51509",
       "producer": "measure_input_law.py"
     },
     "checks": {
       "field_permutation_invariance": {
         "evidence": "attribute field order ['value', 'margin', 'price', 'qty']... vs permuted ['signup_ts', 'price', 'target_key', 'touch']... over 60000 rows: sequence digests identical (76b044ec00500be3 vs 76b044ec00500be3)",
         "n_rows": 60000,
-        "seconds": 1.9,
+        "seconds": 1.7,
         "working": true
       },
       "numeric_transform_law": {
@@ -48,13 +48,13 @@
       "training_determinism": {
         "evidence": "two seed-0 runs (d=64,L=1,e=1,batch=128 shared: {'batch': 'n_seqs=5000 seq_len=257 hw_cap=256 -> 128'}) on identical prepared inputs: E bit-identical=True, best-val equal (32.092238 == 32.092238)",
         "n_customers": 5000,
-        "seconds": 49.2,
+        "seconds": 44.0,
         "working": true
       },
       "unseen_value_path": {
         "evidence": "frozen schema (7 event types, vocab sizes [1, 10, 4, 3, 7, 3, 1, 4, 4, 396, 1, 1, 1, 4, 4]) encoded a batch containing unseen event types/categories/1e12 numerics: rows=1523894, entities=5002, all arrays finite=True, novel rows -> OOV slot 0 = True, vocab unchanged after serving = True (never re-derived)",
         "n_rows": 1523894,
-        "seconds": 10.0,
+        "seconds": 8.4,
         "working": true
       }
     },
@@ -65,8 +65,8 @@
     "_stamp": {
       "behavior_hash": "75f02a95a3b84a0a",
       "command": "measure_dynamics_law.py --ckpt-dir looking_glass/artifacts/cfm_v2k_vf2_cert --db looking_glass/artifacts/demo_v2/customer_event_stream.parquet --train-log looking_glass/artifacts/cfm_train_baseline.log --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/judge_stages.json",
-      "generated_at": "2026-11-27T19:42:47+00:00",
-      "git_commit": "37d98ea96d593e1821ff339887cf069936c35771",
+      "generated_at": "2026-11-27T20:55:32+00:00",
+      "git_commit": "6265a7caf139f491015d3e86f70387cd96c51509",
       "producer": "measure_dynamics_law.py"
     },
     "checks": {
@@ -82,20 +82,20 @@
       },
       "mass_additivity": {
         "evidence": "mass additivity scan(d, b1+b2) == scan(d,b1)+scan(d,b2) on real drives (disjoint event supports, float64): worst relative error 5.991e-16 (gate 1e-10)",
-        "seconds": 0.6,
+        "seconds": 0.5,
         "working": true,
         "worst_rel_err": 5.990513475785331e-16
       },
       "scan_associativity": {
         "evidence": "merge law F(g\u2218f)=F(g)\u2218F(f) on 6 real sequences x 5 split points (float64, model's own decay/drive, continuous_time=True): worst relative error 9.659e-16 (gate 1e-10)",
-        "seconds": 3.5,
+        "seconds": 5.0,
         "working": true,
         "worst_rel_err": 9.659095628005428e-16
       },
       "ssm_merge_exact": {
         "evidence": "one-shot vs split-at-midpoint continuation WITH all recurrent states carried (scan h + intent-filter f + wrapper g) over 6 real sequences: state rel err 9.711e-08, readout 2.857e-07 (gate 5e-05); DISCLOSED: h-only continuation (today's cfm_state.absorb) drifts 1.722e-02 \u2014 the filter state is not carried by serving, a bought approximation awaiting its O6 receipt",
         "h_only_drift": 0.01721871147957451,
-        "seconds": 2.3,
+        "seconds": 2.4,
         "working": true,
         "worst_state_rel": 9.711010051866504e-08
       },
@@ -106,7 +106,7 @@
       },
       "tau_from_spectrum": {
         "evidence": "taus are gap quantiles of the stream (no literal): base taus=[0.185, 0.72, 3.347]s days -> cadence x100 taus=[18.52, 72.009, 334.659] (median ratio 100.0x, gate >=10x, non-constant=True)",
-        "seconds": 6.9,
+        "seconds": 6.8,
         "working": true
       }
     },
@@ -117,8 +117,8 @@
     "_stamp": {
       "behavior_hash": "75f02a95a3b84a0a",
       "command": "measure_views_law.py --products looking_glass/artifacts/cfm_v2k_vf2_cert --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/judge_stages.json",
-      "generated_at": "2026-11-27T19:49:44+00:00",
-      "git_commit": "37d98ea96d593e1821ff339887cf069936c35771",
+      "generated_at": "2026-11-27T21:03:30+00:00",
+      "git_commit": "6265a7caf139f491015d3e86f70387cd96c51509",
       "producer": "measure_views_law.py"
     },
     "checks": {
@@ -342,238 +342,238 @@
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 0.0019273070187306046,
-        "ci_lo_vs_random": 1545629.5579464862,
+        "ci_lo_vs_destroyed": 0.0019273070187306016,
+        "ci_lo_vs_random": 1545629.557946474,
         "gap": null,
-        "r2_linear": 0.8805432827922703,
+        "r2_linear": 0.8805432827922697,
         "r2_mlp": -108.61392545903325,
         "target": "x0",
         "view": "measure"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 0.2760670703941419,
-        "ci_lo_vs_random": 539766549.8999176,
+        "ci_lo_vs_destroyed": 0.2760670703941415,
+        "ci_lo_vs_random": 539766549.8999166,
         "gap": null,
-        "r2_linear": 0.7842739091713868,
+        "r2_linear": 0.7842739091713862,
         "r2_mlp": -0.19850646748905132,
         "target": "h0",
         "view": "measure"
       },
       {
         "beats_controls": false,
-        "ci_lo_vs_destroyed": -0.001558689650829655,
-        "ci_lo_vs_random": 411851024.8181311,
+        "ci_lo_vs_destroyed": -0.001558689650829666,
+        "ci_lo_vs_random": 411851024.81813097,
         "gap": null,
-        "r2_linear": -0.08130987561110481,
+        "r2_linear": -0.08130987561110525,
         "r2_mlp": -4.975219112371586,
         "target": "price_sensitivity",
         "view": "measure"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 0.0017358962922194908,
-        "ci_lo_vs_random": 18048377.456374086,
+        "ci_lo_vs_destroyed": 0.0017358962922194854,
+        "ci_lo_vs_random": 18048377.456374068,
         "gap": null,
-        "r2_linear": 0.4695517806992985,
+        "r2_linear": 0.4695517806992978,
         "r2_mlp": -69.41166079944352,
         "target": "return_proneness",
         "view": "measure"
       },
       {
         "beats_controls": false,
-        "ci_lo_vs_destroyed": -521.5934487265725,
-        "ci_lo_vs_random": 154234300516249.84,
+        "ci_lo_vs_destroyed": -521.5934487265527,
+        "ci_lo_vs_random": 154234300516250.0,
         "gap": null,
-        "r2_linear": -0.04460879695584974,
+        "r2_linear": -0.044608796955849295,
         "r2_mlp": -0.19703028166761327,
         "target": "churn_day",
         "view": "measure"
       },
       {
         "beats_controls": false,
-        "ci_lo_vs_destroyed": 0.06033088478718843,
-        "ci_lo_vs_random": 106700349402.41078,
+        "ci_lo_vs_destroyed": 0.0603308847871983,
+        "ci_lo_vs_random": 106700349402.41064,
         "gap": null,
-        "r2_linear": -0.010394544428418806,
+        "r2_linear": -0.01039454442841925,
         "r2_mlp": -0.1860268451304703,
         "target": "regime_switches",
         "view": "measure"
       },
       {
         "beats_controls": false,
-        "ci_lo_vs_destroyed": -185.0517003296108,
-        "ci_lo_vs_random": 48406131144739.81,
+        "ci_lo_vs_destroyed": -185.05170032960825,
+        "ci_lo_vs_random": 48406131144739.8,
         "gap": null,
-        "r2_linear": -0.07266578396274737,
+        "r2_linear": -0.0726657839627467,
         "r2_mlp": -0.08323358122008173,
         "target": "final_regime_days",
         "view": "measure"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 1.7986723583184643,
-        "ci_lo_vs_random": 3.067620776850989,
+        "ci_lo_vs_destroyed": 1.7986723618744078,
+        "ci_lo_vs_random": 3.06762078136167,
         "gap": null,
-        "r2_linear": 0.8607767297940458,
+        "r2_linear": 0.8607767297995468,
         "r2_mlp": -2.4291878192849126,
         "target": "x0",
         "view": "shape"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 438.7101899400425,
-        "ci_lo_vs_random": 848.0235231315492,
+        "ci_lo_vs_destroyed": 438.71019126455286,
+        "ci_lo_vs_random": 848.0235247779441,
         "gap": null,
-        "r2_linear": 0.8822186894097226,
+        "r2_linear": 0.8822186894075137,
         "r2_mlp": 0.7668015964946333,
         "target": "h0",
         "view": "shape"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 0.00031847239435102903,
-        "ci_lo_vs_random": 0.0021242101393713535,
+        "ci_lo_vs_destroyed": 0.00031847239435103423,
+        "ci_lo_vs_random": 0.002124210139371357,
         "gap": null,
-        "r2_linear": 0.004207046569491002,
+        "r2_linear": 0.004207046569490669,
         "r2_mlp": -0.39713628234253306,
         "target": "price_sensitivity",
         "view": "shape"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 18.113171220686255,
-        "ci_lo_vs_random": 32.867269107643665,
+        "ci_lo_vs_destroyed": 18.113171260369732,
+        "ci_lo_vs_random": 32.8672691466107,
         "gap": null,
-        "r2_linear": 0.32953152854597156,
+        "r2_linear": 0.3295315285650732,
         "r2_mlp": -2.27304642366551,
         "target": "return_proneness",
         "view": "shape"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 21835134.35820873,
-        "ci_lo_vs_random": 45965490.91565025,
+        "ci_lo_vs_destroyed": 21835134.361913897,
+        "ci_lo_vs_random": 45965490.919756755,
         "gap": null,
-        "r2_linear": 0.2990525809689919,
+        "r2_linear": 0.2990525809735861,
         "r2_mlp": 0.057701669743433937,
         "target": "churn_day",
         "view": "shape"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 47.28453553294919,
-        "ci_lo_vs_random": 169.47196377736086,
+        "ci_lo_vs_destroyed": 47.284535532946975,
+        "ci_lo_vs_random": 169.47196377733786,
         "gap": null,
-        "r2_linear": 0.10290995775737455,
+        "r2_linear": 0.1029099577573791,
         "r2_mlp": 0.03796718110251851,
         "target": "regime_switches",
         "view": "shape"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 14.927774819277905,
-        "ci_lo_vs_random": 192.2708258635635,
+        "ci_lo_vs_destroyed": 14.927774819277376,
+        "ci_lo_vs_random": 192.2708258635648,
         "gap": null,
-        "r2_linear": 0.003942010569101373,
+        "r2_linear": 0.003942010569101262,
         "r2_mlp": -0.019888491623768267,
         "target": "final_regime_days",
         "view": "shape"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 0.05438450012162453,
-        "ci_lo_vs_random": 56.84538437901201,
+        "ci_lo_vs_destroyed": 0.05438450012161286,
+        "ci_lo_vs_random": 56.845384378985734,
         "gap": null,
-        "r2_linear": 0.8598457200539344,
+        "r2_linear": 0.859845720054122,
         "r2_mlp": -4.286434228009916,
         "target": "x0",
         "view": "learned_state"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 6.225045598520705,
-        "ci_lo_vs_random": 15349.226182409924,
+        "ci_lo_vs_destroyed": 6.225045598524198,
+        "ci_lo_vs_random": 15349.22618237018,
         "gap": null,
-        "r2_linear": 0.8834938061646839,
+        "r2_linear": 0.883493806164736,
         "r2_mlp": 0.8152663908481801,
         "target": "h0",
         "view": "learned_state"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 0.0007470485189796799,
-        "ci_lo_vs_random": 1.6036840315651668,
+        "ci_lo_vs_destroyed": 0.0007470485189796759,
+        "ci_lo_vs_random": 1.6036840315651455,
         "gap": null,
-        "r2_linear": 0.007116714653404244,
+        "r2_linear": 0.007116714653404466,
         "r2_mlp": -0.7360629819192419,
         "target": "price_sensitivity",
         "view": "learned_state"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 0.07974190810139216,
-        "ci_lo_vs_random": 356.5957555281385,
+        "ci_lo_vs_destroyed": 0.07974190810139606,
+        "ci_lo_vs_random": 356.595755528352,
         "gap": null,
-        "r2_linear": 0.33766179681656416,
+        "r2_linear": 0.33766179681659036,
         "r2_mlp": -2.5432834551435533,
         "target": "return_proneness",
         "view": "learned_state"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 348027.49660735775,
-        "ci_lo_vs_random": 432166016.43130267,
+        "ci_lo_vs_destroyed": 348027.4966073402,
+        "ci_lo_vs_random": 432166016.4315438,
         "gap": null,
-        "r2_linear": 0.2717442853898093,
+        "r2_linear": 0.27174428538985385,
         "r2_mlp": 0.20608402817733718,
         "target": "churn_day",
         "view": "learned_state"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 8.72539794965505,
-        "ci_lo_vs_random": 13301.610021460321,
+        "ci_lo_vs_destroyed": 8.725397949654718,
+        "ci_lo_vs_random": 13301.610021458791,
         "gap": null,
-        "r2_linear": 0.10552501745936249,
+        "r2_linear": 0.10552501745936205,
         "r2_mlp": 0.05687686531800851,
         "target": "regime_switches",
         "view": "learned_state"
       },
       {
         "beats_controls": false,
-        "ci_lo_vs_destroyed": -14.503889301244524,
-        "ci_lo_vs_random": 99607.36549152406,
+        "ci_lo_vs_destroyed": -14.503889301246538,
+        "ci_lo_vs_random": 99607.36549152255,
         "gap": null,
-        "r2_linear": 0.007180280801264649,
+        "r2_linear": 0.007180280801264871,
         "r2_mlp": -0.020158542838866644,
         "target": "final_regime_days",
         "view": "learned_state"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 20.92015789210281,
-        "ci_lo_vs_random": 2419.087787862727,
+        "ci_lo_vs_destroyed": 20.920157889906665,
+        "ci_lo_vs_random": 2419.0877866312294,
         "gap": null,
-        "r2_linear": 0.8535941189627901,
+        "r2_linear": 0.853594119008967,
         "r2_mlp": -0.9872571124933056,
         "target": "x0",
         "view": "forecast"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 4189.882316540571,
-        "ci_lo_vs_random": 483508.77075337345,
+        "ci_lo_vs_destroyed": 4189.8823112220125,
+        "ci_lo_vs_random": 483508.76985401777,
         "gap": null,
-        "r2_linear": 0.867387831722948,
+        "r2_linear": 0.8673878317083463,
         "r2_mlp": 0.6589530054202336,
         "target": "h0",
         "view": "forecast"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 0.0005262557198372334,
-        "ci_lo_vs_random": 0.3059758500466634,
+        "ci_lo_vs_destroyed": 0.0005262557198372189,
+        "ci_lo_vs_random": 0.30597585004667144,
         "gap": null,
         "r2_linear": 0.00532764297792665,
         "r2_mlp": -0.39827577719956575,
@@ -582,40 +582,40 @@
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 102.23489730350602,
-        "ci_lo_vs_random": 10202.576435145618,
+        "ci_lo_vs_destroyed": 102.23489732802523,
+        "ci_lo_vs_random": 10202.576444178525,
         "gap": null,
-        "r2_linear": 0.28309026036572693,
+        "r2_linear": 0.2830902603297444,
         "r2_mlp": -1.5786123432799717,
         "target": "return_proneness",
         "view": "forecast"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 291430858.1763124,
-        "ci_lo_vs_random": 31625668862.487637,
+        "ci_lo_vs_destroyed": 291430858.1492907,
+        "ci_lo_vs_random": 31625668866.517963,
         "gap": null,
-        "r2_linear": 0.26057924480804506,
+        "r2_linear": 0.2605792448637172,
         "r2_mlp": 0.0677513710718417,
         "target": "churn_day",
         "view": "forecast"
       },
       {
         "beats_controls": true,
-        "ci_lo_vs_destroyed": 263.0582958379488,
-        "ci_lo_vs_random": 40183.318249133,
+        "ci_lo_vs_destroyed": 263.05829583832656,
+        "ci_lo_vs_random": 40183.318249175194,
         "gap": null,
-        "r2_linear": 0.09464710792170139,
+        "r2_linear": 0.09464710792169062,
         "r2_mlp": 0.022660120929572813,
         "target": "regime_switches",
         "view": "forecast"
       },
       {
         "beats_controls": false,
-        "ci_lo_vs_destroyed": -55.2035539563603,
-        "ci_lo_vs_random": 44933.81145628505,
+        "ci_lo_vs_destroyed": -55.20355395635876,
+        "ci_lo_vs_random": 44933.81145628397,
         "gap": null,
-        "r2_linear": 0.0019588979803242257,
+        "r2_linear": 0.0019588979803243367,
         "r2_mlp": -0.02208875418374756,
         "target": "final_regime_days",
         "view": "forecast"
@@ -842,24 +842,24 @@
     "_stamp": {
       "behavior_hash": "75f02a95a3b84a0a",
       "command": "measure_battery_law.py --products looking_glass/artifacts/cfm_v2k_vf2_cert/cfm_products.duckdb --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/judge_stages.json",
-      "generated_at": "2026-11-27T19:49:53+00:00",
-      "git_commit": "37d98ea96d593e1821ff339887cf069936c35771",
+      "generated_at": "2026-11-27T21:03:39+00:00",
+      "git_commit": "6265a7caf139f491015d3e86f70387cd96c51509",
       "producer": "measure_battery_law.py"
     },
     "checks": {
       "action_conditioned_outcome": {
         "evidence": "known-effect uplift from the one-factor-daily randomized offer arm (P(buy|offer=opt) - P(buy|off>=2), >= 10 arm-days/side): 1149 holdout B customers identified from 1485, head fitted on 2691 A customers; brain OOS R2=0.240 vs population-constant naive R2=-0.001; Spearman(brain,truth)=0.509; paired MSE-gain 95%CI [0.00539,0.00802] (gate lo>0)",
-        "seconds": 1.5,
+        "seconds": 1.2,
         "working": true
       },
       "distance_regression": {
         "evidence": "lab-truth latent distance (x0/h0/d0/price_sens/return_prone/touch_pref, z-scored) vs distance over 20000 customer pairs from 1485 holdout B customers: donor Spearman 0.349 vs naive bag-of-event-types 0.227; paired-over-pairs gain 95%CI [0.121,0.122] (gate lo>0); diagnostic raw-state(pre-boundary) Spearman 0.018",
-        "seconds": 0.4,
+        "seconds": 0.3,
         "working": true
       },
       "ledger_reconstruction": {
         "evidence": "ledger recomputed from the raw stream by DuckDB (not a table copy); LINEAR head on the learned-shape donor (embedding = model.proj(h), no served measure blocks \u2014 the claim is learned-only), fitted on 3515 split-A customers and scored on the 1485 holdout B; naive comparator = same head on the full event-type bag + recency (target-defining type excluded \u2014 no label leakage into the comparator); spend: brain R2=1.000 naive R2=0.613 MSE-gain 95%CI[0.337,0.387] | margin: brain R2=1.000 naive R2=0.613 MSE-gain 95%CI[0.335,0.385] | n_purch: brain R2=0.999 naive R2=0.910 MSE-gain 95%CI[0.034,0.042] | n_ret: brain R2=0.998 naive R2=0.281 MSE-gain 95%CI[0.380,0.429]",
-        "seconds": 6.2,
+        "seconds": 6.5,
         "working": true
       },
       "prune_pass": {
@@ -880,8 +880,8 @@
     "_stamp": {
       "behavior_hash": "75f02a95a3b84a0a",
       "command": "measure_certification_law.py --products looking_glass/artifacts/cfm_v2k_vf2_cert --demo looking_glass/artifacts/demo_v2",
-      "generated_at": "2026-11-27T20:16:03+00:00",
-      "git_commit": "37d98ea96d593e1821ff339887cf069936c35771",
+      "generated_at": "2026-11-27T21:30:45+00:00",
+      "git_commit": "6265a7caf139f491015d3e86f70387cd96c51509",
       "producer": "measure_certification_law.py"
     },
     "artifacts": {
@@ -915,9 +915,9 @@
         "cap_gb": 12.0,
         "cap_mechanism": "slice wonderland.slice MemoryMax + job MemoryMax 12.0 GB",
         "command": "measure_input_law.py --data looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/judge_stages.json",
-        "exit": -15,
-        "last_line": "  batch budget :: training_determinism: 128 ({'batch': 'n_seqs=5000 seq_len=257 hw_cap=256 -> 128'})",
-        "seconds": 61.2
+        "exit": 0,
+        "last_line": "S1 working=True  S2 working=True",
+        "seconds": 130.1
       },
       "S3": {
         "cap_gb": 12.0,
@@ -925,7 +925,7 @@
         "command": "measure_dynamics_law.py --ckpt-dir looking_glass/artifacts/cfm_v2k_vf2_cert --db looking_glass/artifacts/demo_v2/customer_event_stream.parquet --train-log looking_glass/artifacts/cfm_train_baseline.log --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/judge_stages.json",
         "exit": 0,
         "last_line": "S3 working=True",
-        "seconds": 19.2
+        "seconds": 20.8
       },
       "S4": {
         "cap_gb": 12.0,
@@ -933,7 +933,7 @@
         "command": "measure_views_law.py --products looking_glass/artifacts/cfm_v2k_vf2_cert --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/judge_stages.json",
         "exit": 0,
         "last_line": "S4 -> /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/judge_stages.json",
-        "seconds": 415.6
+        "seconds": 477.4
       },
       "S5": {
         "cap_gb": 12.0,
@@ -948,8 +948,8 @@
         "cap_mechanism": "slice wonderland.slice MemoryMax + job MemoryMax 12.0 GB",
         "command": "measure_bc_bank.py --products looking_glass/artifacts/cfm_v2k_vf2_cert --demo looking_glass/artifacts/demo_v2 --legs supervised,unsupervised,rl,simulator --out-dir /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments",
         "exit": 0,
-        "last_line": "WROTE judge_leg_*.json (224s)",
-        "seconds": 225.6
+        "last_line": "WROTE judge_leg_*.json (218s)",
+        "seconds": 219.3
       },
       "prov": {
         "cap_gb": 12.0,
@@ -957,7 +957,7 @@
         "command": "measure_path_a_provenance.py --demo looking_glass/artifacts/demo_v2 --products-dir looking_glass/artifacts/cfm_v2k_vf2_cert --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/path_a_provenance.json",
         "exit": 0,
         "last_line": "path_a_provenance working=True",
-        "seconds": 2.3
+        "seconds": 2.4
       }
     },
     "chain_b": {
@@ -970,7 +970,7 @@
           "fresh": true,
           "last_line": "WROTE /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_b_props.json",
           "receipt": "encoder_b_props.json",
-          "seconds": 36.4
+          "seconds": 38.0
         },
         "block_serving": {
           "cap_gb": 12.0,
@@ -980,7 +980,7 @@
           "fresh": true,
           "last_line": "  complete=True",
           "receipt": "encoder_block_serving.json",
-          "seconds": 15.5
+          "seconds": 24.2
         },
         "construction": {
           "cap_gb": 12.0,
@@ -990,7 +990,7 @@
           "fresh": true,
           "last_line": "WROTE /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_lawfulness.json",
           "receipt": "encoder_lawfulness.json",
-          "seconds": 124.3
+          "seconds": 122.6
         },
         "decision": {
           "cap_gb": 12.0,
@@ -1000,7 +1000,7 @@
           "fresh": true,
           "last_line": "WROTE /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_decision_law.json",
           "receipt": "encoder_decision_law.json",
-          "seconds": 172.1
+          "seconds": 181.8
         },
         "donor": {
           "cap_gb": 12.0,
@@ -1010,7 +1010,7 @@
           "fresh": true,
           "last_line": "WROTE /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_donor.json",
           "receipt": "encoder_donor.json",
-          "seconds": 15.1
+          "seconds": 15.7
         },
         "encoder_win": {
           "cap_gb": 12.0,
@@ -1020,7 +1020,7 @@
           "fresh": true,
           "last_line": "  head=logistic calibration=none beats_unigram=True  paired CI [-0.284695225115499, -0.2050020726493912]  nll_enc=1.179751  nll_base=1.423192  n_B_rows=1500",
           "receipt": "encoder_win.json",
-          "seconds": 5.7
+          "seconds": 6.9
         },
         "minimality": {
           "cap_gb": 12.0,
@@ -1030,7 +1030,7 @@
           "fresh": true,
           "last_line": "WROTE /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_minimality.json",
           "receipt": "encoder_minimality.json",
-          "seconds": 17.9
+          "seconds": 17.8
         },
         "robustness": {
           "cap_gb": 12.0,
@@ -1040,7 +1040,7 @@
           "fresh": true,
           "last_line": "WROTE /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_robustness_law.json",
           "receipt": "encoder_robustness_law.json",
-          "seconds": 2.2
+          "seconds": 2.1
         },
         "runtime": {
           "cap_gb": 12.0,
@@ -1050,7 +1050,7 @@
           "fresh": true,
           "last_line": "WROTE /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/runtime.json",
           "receipt": "runtime.json",
-          "seconds": 687.7
+          "seconds": 695.5
         },
         "served_object": {
           "cap_gb": 12.0,
@@ -1060,7 +1060,7 @@
           "fresh": true,
           "last_line": "  complete=True",
           "receipt": "encoder_served_object.json",
-          "seconds": 195.2
+          "seconds": 209.2
         },
         "stage": {
           "cap_gb": 12.0,
@@ -1070,7 +1070,7 @@
           "fresh": true,
           "last_line": "  complete=True",
           "receipt": "encoder_stage_decomposition.json",
-          "seconds": 5.9
+          "seconds": 7.0
         },
         "sufficiency": {
           "cap_gb": 12.0,
@@ -1080,7 +1080,7 @@
           "fresh": true,
           "last_line": "  U served_object=0.97782  learned_only=1.072946  worst_probe={'served_object': 'next-type', 'learned_only': 'next-type'}  complete=True",
           "receipt": "encoder_sufficiency_law.json",
-          "seconds": 25.3
+          "seconds": 45.6
         },
         "transfer": {
           "cap_gb": 12.0,
@@ -1090,7 +1090,7 @@
           "fresh": true,
           "last_line": "WROTE /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_transfer_law.json",
           "receipt": "encoder_transfer_law.json",
-          "seconds": 38.7
+          "seconds": 37.1
         }
       },
       "skip_slow_b": false,
@@ -1109,8 +1109,8 @@
         "working": true
       },
       "commit_recorded_clean": {
-        "evidence": "commit 37d98ea96d59 on main, behavior 75f02a95a3b84a0a; tree carries 2 non-generated change(s): DECISIONS.md, looking_glass/cfm_training.py",
-        "working": false
+        "evidence": "commit 6265a7caf139 on main, behavior 75f02a95a3b84a0a; tree clean apart from the generated artifacts this command rewrites",
+        "working": true
       },
       "comparator_provenance_certified": {
         "evidence": "38 comparator column(s), each stamped pre-`as_of` by the builder and confirmed against a rebuild from the lab's own relational inputs (as_of 2025-01-01); sub-checks ['columns_match', 'comparator_clean', 'provenance_complete', 'values_match']",
@@ -1121,15 +1121,15 @@
         "working": true
       },
       "full_chain_in_one_invocation": {
-        "evidence": "6 producer(s) run by this one command (S1+S2 61.2s, S3 19.2s, S4 415.6s, S5 9.4s, legs 225.6s, prov 2.3s); fresh receipts: stages ['S3', 'S4', 'S5'], legs ['rl', 'simulator', 'supervised', 'unsupervised']; MISSING FRESH EVIDENCE: ['S1', 'S2']",
-        "working": false
+        "evidence": "6 producer(s) run by this one command (S1+S2 130.1s, S3 20.8s, S4 477.4s, S5 9.4s, legs 219.3s, prov 2.4s); fresh receipts: stages ['S1', 'S2', 'S3', 'S4', 'S5'], legs ['rl', 'simulator', 'supervised', 'unsupervised']",
+        "working": true
       },
       "render_is_deterministic": {
-        "evidence": "rendered the card twice from the same receipts: identical apart from the timestamp line (42460 chars, 347 lines)",
+        "evidence": "rendered the card twice from the same receipts: identical apart from the timestamp line (42465 chars, 345 lines)",
         "working": true
       }
     },
-    "evidence": "[full_chain_in_one_invocation] FAILED: 6 producer(s) run by this one command (S1+S2 61.2s, S3 19.2s, S4 415.6s, S5 9.4s, legs 225.6s, prov 2.3s); fresh receipts: stages ['S3', 'S4', 'S5'], legs ['rl', 'simulator', 'supervised', 'unsupervised']; MISSING FRESH EVIDENCE: ['S1', 'S2'] | [render_is_deterministic] OK: rendered the card twice from the same receipts: identical apart from the timestamp line (42460 chars, 347 lines) | [commit_recorded_clean] FAILED: commit 37d98ea96d59 on main, behavior 75f02a95a3b84a0a; tree carries 2 non-generated change(s): DECISIONS.md, looking_glass/cfm_training.py | [artifact_hashes_recorded] OK: 6 input artifact(s) hashed (119.0 MB) \u2014 the bytes the receipts were measured against | [every_row_reports_n] OK: 28 live leg-row(s) in the regenerated receipts, all report N | [comparator_provenance_certified] OK: 38 comparator column(s), each stamped pre-`as_of` by the builder and confirmed against a rebuild from the lab's own relational inputs (as_of 2025-01-01); sub-checks ['columns_match', 'comparator_clean', 'provenance_complete', 'values_match']",
+    "evidence": "[full_chain_in_one_invocation] OK: 6 producer(s) run by this one command (S1+S2 130.1s, S3 20.8s, S4 477.4s, S5 9.4s, legs 219.3s, prov 2.4s); fresh receipts: stages ['S1', 'S2', 'S3', 'S4', 'S5'], legs ['rl', 'simulator', 'supervised', 'unsupervised'] | [render_is_deterministic] OK: rendered the card twice from the same receipts: identical apart from the timestamp line (42465 chars, 345 lines) | [commit_recorded_clean] OK: commit 6265a7caf139 on main, behavior 75f02a95a3b84a0a; tree clean apart from the generated artifacts this command rewrites | [artifact_hashes_recorded] OK: 6 input artifact(s) hashed (119.0 MB) \u2014 the bytes the receipts were measured against | [every_row_reports_n] OK: 28 live leg-row(s) in the regenerated receipts, all report N | [comparator_provenance_certified] OK: 38 comparator column(s), each stamped pre-`as_of` by the builder and confirmed against a rebuild from the lab's own relational inputs (as_of 2025-01-01); sub-checks ['columns_match', 'comparator_clean', 'provenance_complete', 'values_match']",
     "inputs": {
       "demo": "looking_glass/artifacts/demo_v2",
       "legs": "supervised,unsupervised,rl,simulator",
@@ -1141,13 +1141,13 @@
       "mechanism": "slice wonderland.slice MemoryMax + job MemoryMax 12.0 GB"
     },
     "n_rows": 28,
-    "working": false
+    "working": true
   },
   "_meta": {
     "behavior_hash": "75f02a95a3b84a0a",
     "command": "measure_certification_law.py --products looking_glass/artifacts/cfm_v2k_vf2_cert --demo looking_glass/artifacts/demo_v2",
-    "generated_at": "2026-11-27T20:16:03+00:00",
-    "git_commit": "37d98ea96d593e1821ff339887cf069936c35771",
+    "generated_at": "2026-11-27T21:30:45+00:00",
+    "git_commit": "6265a7caf139f491015d3e86f70387cd96c51509",
     "producer": "measure_certification_law.py"
   }
 }

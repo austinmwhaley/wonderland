@@ -2,14 +2,14 @@
   "_meta": {
     "behavior_hash": "75f02a95a3b84a0a",
     "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_runtime.py --products looking_glass/artifacts/cfm_v2k_vf2_cert --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/runtime.json",
-    "generated_at": "2026-11-27T20:11:16+00:00",
-    "git_commit": "37d98ea96d593e1821ff339887cf069936c35771",
+    "generated_at": "2026-11-27T21:25:14+00:00",
+    "git_commit": "6265a7caf139f491015d3e86f70387cd96c51509",
     "producer": "measure_runtime.py"
   },
   "artifact_load_s": 0.02,
   "artifact_save_s": 0.02,
   "close_seconds": 0.07,
-  "cold_seconds": 66.99,
+  "cold_seconds": 67.13,
   "complete": true,
   "data": "/tmp/opencode/t0_loop/ref_v3b_6k",
   "device": "cpu",
@@ -34,15 +34,15 @@
   "n": 5000,
   "n_entities": 600,
   "n_expected": 5000,
-  "peak_rss_mb": 3336.7,
+  "peak_rss_mb": 3328.3,
   "products": {
     "path": "looking_glass/artifacts/cfm_v2k_vf2_cert",
     "registry_sha256": "32a0a3de882e65ac",
     "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
   },
-  "rows_per_s": 7.5,
-  "rss_mb_at_load": 558.8,
-  "seconds": 685.8,
+  "rows_per_s": 7.4,
+  "rss_mb_at_load": 558.7,
+  "seconds": 693.6,
   "slice_cap_gb": 32.0,
   "state_dims": {
     "forecast": 835,
@@ -55,5 +55,5 @@
   "state_forward_warm_s": 0.316,
   "state_rows_per_s": 1896.6,
   "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899",
-  "warm_seconds": 603.29
+  "warm_seconds": 609.97
 }
