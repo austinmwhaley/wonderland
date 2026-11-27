@@ -13975,3 +13975,42 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     real_stream d272 served 1.497984 / margin −0.051516 (CI [−0.0683, −0.0344]); encoder-only
     1.498793 / margin −0.050707 (CI [−0.0663, −0.0353]); per-class records for add_to_cart/customer_signup/
     order_placed/order_returned/page_view/product_view/search.
+
+- **DEC-725 (loop run 8 — real stream: the looped GPT trunk with more loops, the Dory elastic lever).**
+  - **WHY-NOT:** the real-stream record (DEC-721/723) is the looped GPT trunk, n_loops=2: served
+    nll_enc=1.497984 (margin −0.051516, CI [−0.0683, −0.0344]); encoder-only 1.498793 (margin −0.050707).
+    The Dory elastic range is 1..4 loops (DEC-650/651). n_loops=2 is a point on that range; n_loops=3
+    or 4 is unmeasured on the real stream. The order_placed class still LOSES (1.514→1.965) — a
+    longer loop might carry the sequential structure deeper.
+  - **EVIDENCE:** DEC-721/722 (looped GPT, n_loops=2): served 1.497984/−0.051516, encoder-only
+    1.498793/−0.050707. DEC-668 (demo_v2, looped GPT): worse than SSM — but the real stream is a
+    different regime (8 event types, CPU-enqueue-bound, 5k-customer sample).
+  - **GAP:** the real-stream record is n_loops=2; the elastic range beyond is unmeasured.
+  - **LAYER:** capability (the trunk's loop count is a Dory elastic lever — architecture, not tuning).
+  - **THIS RUN:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 4,
+    trunk=looped_gpt, n_loops=3, ledger_recency/serve_unfaded/use_counter/counter_type_values on.
+    Measure the gate (served + encoder-only) — target: beat the d272 record (1.497984 / −0.051516).
+  - **THE OUTCOME:** the real-stream margin — target: beat −0.051516 (the DEC-721 record).
+  - **NODE/ROUTE/MOVE:** real-stream strengthening axis (the real stream is not in the card yet — the
+    record is the d272 surface); ROUTE: the loop's outcome axis; MOVE: n_loops 2 → 3.
+
+- **DEC-725 (loop run 8 — real stream: the looped GPT trunk with more loops, n_loops=3, BETTER on the aggregate).**
+  - **WHAT HAPPENED:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 4,
+    trunk=looped_gpt, n_loops=3, ledger_recency/serve_unfaded/use_counter/counter_type_values on.
+    2,282 steps (patience 4/4 → stopped), 0.5025 s/step (1,146.65 s), enqueue median 0.4311 s.
+    Best val 3.8945 (at step 326).
+  - **GATE (DEC-635, head=logistic, no temperature):** served nll_enc=1.496068 vs nll_base=1.5495,
+    margin **−0.053432**, paired CI [−0.0700, −0.0370], n_B_rows=1498. Encoder-only (raw learned
+    state, dims 0:256): nll_enc=1.495113, margin **−0.054387**, paired CI [−0.0720, −0.0377].
+    Per-class (served): add_to_cart 2.083 (tie), customer_signup 3.293 (vs 3.317), order_placed 1.960
+    (vs 1.965 — still LOSES vs base 1.514), order_returned 4.640 (vs 4.661), page_view 0.811 (tie),
+    product_view 1.721 (vs 1.724), search 2.259 (vs 2.262).
+  - **HONEST READING:** n_loops=3 is BETTER than n_loops=2 on the aggregate (1.496068 vs 1.497984;
+    margin −0.053432 vs −0.051516) and on the encoder-only arm (1.495113 vs 1.498793; margin −0.054387
+    vs −0.050707). 10 records promoted; add_to_cart (2.082982 vs 2.082707) held. The order_placed
+    class still LOSES (1.514→1.960). The real-stream d272 record moves: served 1.497984 → 1.496068,
+    encoder-only 1.498793 → 1.495113.
+  - **MOVEMENT:** n_loops=3 on the real stream = **BETTER on the aggregate** (recorded once, not re-tried).
+    The order_placed class remains the honest weak point (structural — the 1-gram is strong on the
+    head class). Next honest axis: n_loops=4 (the top of the Dory elastic range) — the same lever,
+    the record is moving.
