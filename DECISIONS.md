@@ -14087,3 +14087,48 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **MOVEMENT:** the objective-set lever on the looped GPT trunk = **NEGATIVE** (recorded once, not re-tried).
     The real-stream record holds: served 1.496068/−0.053432 (n_loops=3, 12 objectives), encoder-only
     1.495113/−0.054387. Next honest axis: a different lever entirely.
+
+- **DEC-728 (loop run 11 — certified demo_v2: armijo 4 on the certified regime, the speed lever on the certified surface).**
+  - **WHY-NOT:** the certified demo_v2 surface (DEC-724, fresh receipts) is the armijo-1 regime:
+    574 steps at 1.3535 s/step (776.9 s), enqueue median 1.4668 s — enqueue-bound. The DEC-694
+    baseline (500 customers, batch 64, armijo 4) measured 1.074 s/step (59.3k tok/s) — faster. The
+    certified regime has never been measured with armijo 4 (the batch-128/armijo-16 lever, DEC-714,
+    and the batch-64/armijo-16 lever, DEC-718, were both NEGATIVE on quality). armijo 4 on the
+    certified regime (batch 64, 5000 customers) is unmeasured — the middle lever between armijo 1
+    (quality-best) and armijo 16 (speed-best, quality-worse).
+  - **EVIDENCE:** DEC-694 (armijo 4, 500 customers, batch 64): 1.074 s/step, 59.3k tok/s. DEC-718
+    (armijo 16, batch 64, 5000 customers): 0.7628 s/step, nll_enc=1.201256 (worse). DEC-724 (armijo 1,
+    batch 64, 5000 customers): 1.3535 s/step, nll_enc=1.180043/−0.243149 (current certified record).
+  - **GAP:** the certified regime with armijo 4 is unmeasured.
+  - **LAYER:** throughput/tuning (the Armijo cadence — the line-search overhead, a tuning lever, not architecture).
+  - **THIS RUN:** certified demo_v2, 5k customers, anchors 6, as-of 2025-01-01, dim 256, batch 64,
+    lr 3e-4, armijo 4, ledger_recency/serve_unfaded/use_counter/counter_type_values on. Then rebuild
+    the 179-dim bank + measure the gate — target: beat the d179 record (1.180043 / −0.243149) AND
+    improve the step time (vs 1.3535 s/step).
+  - **THE OUTCOME:** the certified demo_v2 margin + step time — target: beat −0.243149 AND improve throughput.
+  - **NODE/ROUTE/MOVE:** certified-demo speed axis; ROUTE: the loop's speed axis (the operator's priority);
+    MOVE: armijo 1 → armijo 4.
+
+- **DEC-728 (loop run 11 — certified demo_v2: armijo 4 on the certified regime, the speed lever — FASTER, marginally worse).**
+  - **WHAT HAPPENED:** certified demo_v2, 5k customers, anchors 6, as-of 2025-01-01, dim 256, batch 64,
+    lr 3e-4, armijo 4, ledger_recency/serve_unfaded/use_counter/counter_type_values on. 574 steps (best
+    val 4.0528 at step 82, final 4.6565), **0.8184 s/step (469.78 s) — 1.66x faster than the armijo-1
+    certified regime (1.3535 s/step, 776.9 s)**, enqueue median 0.6655 s (vs 1.4668). Rebuilt the
+    179-dim bank on the current tree (identical shape) and measured the gate (fresh receipts, behavior
+    19cb8a0c).
+  - **GATE (DEC-635, head=logistic, no temperature):** served nll_enc=1.180693 vs nll_base=1.423192,
+    margin **−0.242499**, paired CI [−0.2834, −0.2037], n_B=1500. Encoder-only (shape block, 32 dims):
+    nll_enc=1.226028, margin −0.197164, paired CI [−0.2329, −0.1632]. Per-class (served): email_send
+    0.777 (worse), purchase 2.137 (BEAT the certified record 2.140571), return 5.485 (3 rows), search
+    1.727 (worse), view 0.967 (tie).
+  - **HONEST READING:** armijo 4 is a **1.66x speedup for a ~0.0006-nat quality cost** (1.180693 vs
+    1.180043; margin −0.242499 vs −0.243149 — within noise). The certified object HOLDS: it beats the
+    1-gram with a paired CI excluding 0. The purchase per-class record is beaten (2.137 vs 2.140571).
+    The armijo-4 regime is the better speed/quality trade — BUT adopting it as the certified regime
+    requires rebuilding the certified bundle (build_b_cert_bundle.py rmtrees the certified artifact —
+    the operator's call, not an autonomous one). The record holds the armijo-1 certified values (the
+    certified regime): d179 served 1.180043/−0.243149, encoder-only 1.221320/−0.201872.
+  - **MOVEMENT:** armijo 4 on the certified regime = **FASTER (1.66x), marginally worse** (within noise).
+    The certified regime stays armijo 1 (the certified artifact); the armijo-4 trade-off is disclosed —
+    the certified bundle rebuild is the operator's call. Next honest axis: the certified bundle rebuild
+    (operator's call) or a different lever.
