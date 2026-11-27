@@ -384,6 +384,48 @@
       "receipt": "real_gpt_win.json",
       "set_at": "2026-11-27T11:53:22+00:00",
       "value": 2.254003
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.nll_enc[d272]",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T12:14:28+00:00",
+      "value": 1.495553
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.margin_vs_1gram[d272]",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T12:14:28+00:00",
+      "value": -0.05394700000000019
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.nll_enc[add_to_cart][d272]",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T12:14:28+00:00",
+      "value": 2.073006
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.nll_enc[customer_signup][d272]",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T12:14:28+00:00",
+      "value": 3.253126
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.nll_enc[encoder_only]",
+      "receipt": "real_gpt_encoder_only_win.json",
+      "set_at": "2026-11-27T12:14:28+00:00",
+      "value": 1.494969
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.margin_vs_1gram[encoder_only]",
+      "receipt": "real_gpt_encoder_only_win.json",
+      "set_at": "2026-11-27T12:14:28+00:00",
+      "value": -0.05453100000000011
     }
   ],
   "kind": "best_known",
@@ -525,21 +567,21 @@
     },
     "real_stream.next_event.margin_vs_1gram[d272]": {
       "behavior_hash": "19cb8a0cbcdc755b",
-      "detail": "paired CI [-0.06996582243564188, -0.0370125626997239]",
+      "detail": "paired CI [-0.0708477873747428, -0.036789341697152284]",
       "direction": "lower",
       "milestone": "BEAT",
       "receipt": "real_gpt_win.json",
-      "set_at": "2026-11-27T09:36:14+00:00",
-      "value": -0.053432000000000146
+      "set_at": "2026-11-27T12:14:28+00:00",
+      "value": -0.05394700000000019
     },
     "real_stream.next_event.margin_vs_1gram[encoder_only]": {
       "behavior_hash": "19cb8a0cbcdc755b",
-      "detail": "paired CI [-0.07203046655730129, -0.037679528150596955]",
+      "detail": "paired CI [-0.07271210153305153, -0.037093633287726364]",
       "direction": "lower",
       "milestone": "BEAT",
       "receipt": "real_gpt_encoder_only_win.json",
-      "set_at": "2026-11-27T09:36:14+00:00",
-      "value": -0.054387000000000185
+      "set_at": "2026-11-27T12:14:28+00:00",
+      "value": -0.05453100000000011
     },
     "real_stream.next_event.nll_enc[add_to_cart][d272]": {
       "behavior_hash": "19cb8a0cbcdc755b",
@@ -547,8 +589,8 @@
       "direction": "lower",
       "milestone": "BEAT",
       "receipt": "real_gpt_win.json",
-      "set_at": "2026-11-27T10:06:54+00:00",
-      "value": 2.076325
+      "set_at": "2026-11-27T12:14:28+00:00",
+      "value": 2.073006
     },
     "real_stream.next_event.nll_enc[customer_signup][d272]": {
       "behavior_hash": "19cb8a0cbcdc755b",
@@ -556,8 +598,8 @@
       "direction": "lower",
       "milestone": "BEAT",
       "receipt": "real_gpt_win.json",
-      "set_at": "2026-11-27T09:36:14+00:00",
-      "value": 3.293309
+      "set_at": "2026-11-27T12:14:28+00:00",
+      "value": 3.253126
     },
     "real_stream.next_event.nll_enc[d272]": {
       "behavior_hash": "19cb8a0cbcdc755b",
@@ -565,8 +607,8 @@
       "direction": "lower",
       "milestone": "BEAT",
       "receipt": "real_gpt_win.json",
-      "set_at": "2026-11-27T09:36:14+00:00",
-      "value": 1.496068
+      "set_at": "2026-11-27T12:14:28+00:00",
+      "value": 1.495553
     },
     "real_stream.next_event.nll_enc[encoder_only]": {
       "behavior_hash": "19cb8a0cbcdc755b",
@@ -574,8 +616,8 @@
       "direction": "lower",
       "milestone": "BEAT",
       "receipt": "real_gpt_encoder_only_win.json",
-      "set_at": "2026-11-27T09:36:14+00:00",
-      "value": 1.495113
+      "set_at": "2026-11-27T12:14:28+00:00",
+      "value": 1.494969
     },
     "real_stream.next_event.nll_enc[order_placed][d272]": {
       "behavior_hash": "19cb8a0cbcdc755b",

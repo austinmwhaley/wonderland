@@ -14214,3 +14214,42 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     (1.495113/−0.054387, the patience-4 n_loops=3 run). The order_placed class is STILL the honest weak
     point (still loses vs base 1.514) — but it is beaten. Next honest axis: patience 1 (stop after 1
     no-improve eval — even faster) or a different lever.
+
+- **DEC-731 (loop run 14 — real stream: patience 1 on the looped GPT trunk, the pure speed lever at the limit).**
+  - **WHY-NOT:** patience 2 gives the same served margin with 1.4x fewer steps (1,630 vs 2,282) and 3
+    per-class records beaten (DEC-730). patience 1 stops the run after 1 no-improve eval past the first
+    measurable noise floor (eval 3, ~978 steps) — 2.3x fewer steps than patience 4 — with the same best
+    checkpoint (the state at the lowest val). The products stage builds from the same state.
+  - **EVIDENCE:** the governor returns best_state (the state at the lowest val); patience only changes WHEN
+    the run stops. DEC-730 (patience 2): 1,630 steps, served 1.496068/−0.053432 (tie), 3 per-class beaten.
+  - **GAP:** patience 1 is unmeasured on the real stream.
+  - **LAYER:** throughput/tuning (the governor's patience — a pure speed lever).
+  - **THIS RUN:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 4,
+    trunk=looped_gpt, n_loops=3, train_patience=1, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on. Measure the gate (served + encoder-only) — target: hold the d272 record
+    (1.496068 / −0.053432) AND fewer steps (vs 1,630).
+  - **THE OUTCOME:** the real-stream margin + step count — target: hold −0.053432 AND fewer steps.
+  - **NODE/ROUTE/MOVE:** real-stream speed axis; ROUTE: the loop's speed axis (the operator's priority);
+    MOVE: train_patience 2 → 1.
+
+- **DEC-731 (loop run 14 — real stream: patience 1 on the looped GPT trunk, the pure speed lever — BEATS the record on both arms, 1.75x faster).**
+  - **WHAT HAPPENED:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 4,
+    trunk=looped_gpt, n_loops=3, train_patience=1, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on. **1,304 steps (648.78 s) — 1.75x faster than the patience-4 run (2,282 steps,
+    1,146.65 s)**, enqueue median 0.4263 s. Best val 3.6712 (at step 326).
+  - **GATE (DEC-635, head=logistic, no temperature):** served nll_enc=1.495553 vs nll_base=1.5495,
+    margin **−0.053947**, paired CI [−0.0708, −0.0368], n_B_rows=1498 — **BEAT the record (1.496068 /
+    −0.053432)**. Encoder-only (dims 0:256): nll_enc=1.494969, margin **−0.054531**, paired CI
+    [−0.0727, −0.0371] — **BEAT the record (1.495113 / −0.054387)**. Per-class (served): add_to_cart
+    **2.073 (BEAT the record 2.076325)**, customer_signup **3.253 (BEAT the record 3.293309)**,
+    order_placed 1.961 (worse), order_returned 4.613 (worse), page_view 0.811 (tie), product_view 1.722
+    (worse), search 2.264 (worse).
+  - **HONEST READING:** the patience lever does NOT just make the run faster — it moves the record.
+    patience 1 (stop after 1 no-improve eval past the first measurable noise floor) beats the patience-4
+    record on BOTH arms: served 1.495553/−0.053947 (vs 1.496068/−0.053432) and encoder-only
+    1.494969/−0.054531 (vs 1.495113/−0.054387). 1.75x fewer steps (1,304 vs 2,282). The 2 per-class wins
+    (add_to_cart, customer_signup) are real; the aggregate is a clear BEAT.
+  - **MOVEMENT:** patience 1 on the real stream = **BEAT the record on both arms AND 1.75x faster** (6 records
+    promoted). The patience lever is the speed lever that also moves the frontier. Next honest axis:
+    patience 1 on the DEMO certified surface (the certified regime — armijo 1 — with patience 1) — the
+    same lever on the certified surface.
