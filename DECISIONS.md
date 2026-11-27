@@ -15211,3 +15211,18 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **MOVEMENT:** anchors 8 on the certified demo_v2 regime = MIXED — sufficiency BEATS the record
     (0.985373 vs 0.977820), transfer WORSE (0.410871 vs 0.425453), robustness within noise. The universal
     donor record for sufficiency should be updated — the certified bundle is unchanged (the operator's call).
+
+- **DEC-763 (the retrospective — loop run 9).**
+  - **THE MACRO + MICRO STATE (understood):**
+    - Card: 23 rows PASS, 1 FAIL (B4.3), 0 UNKNOWN. Plan root 39/40. B+C consequence DONE (8/8 legs,
+      6/6 stages). S6 working=True. The record: the universal donor records as the central records
+      (sufficiency 0.978, transfer 0.425, robustness 0.804) + the 1-gram records as secondary (the M1 floor).
+  - **THE FINDING (the anchors 8 run is MIXED):** the anchors 8 run improves the sufficiency (0.985373
+    vs 0.977820) but worsens the transfer (0.410871 vs 0.425453) and the robustness (0.803367 vs 0.804040,
+    within noise). The 1-gram gate is worse (1.180347 vs 1.179751). The certified bundle is unchanged —
+    the record holds. The honest process: the universal donor records are MIXED — the sufficiency improves
+    but the transfer worsens. The certified bundle is the operator's call.
+  - **THE CLOSURE:** the retrospective is recorded honestly — the anchors 8 run is MIXED. The remaining
+    honest gaps: G3 (the real-stream certification — the operator's call) and G5 (B4.3 — the operator's
+    call). The certified surface is at the noise floor — the anchors 8 run is MIXED (the sufficiency
+    improves but the transfer worsens).
