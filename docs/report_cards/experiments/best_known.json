@@ -482,6 +482,27 @@
       "receipt": "encoder_win.json",
       "set_at": "2026-11-27T13:42:30+00:00",
       "value": 0.966381
+    },
+    {
+      "behavior_hash": "75f02a95a3b84a0a",
+      "metric": "demo_v2.universal_donor.sufficiency",
+      "receipt": "encoder_sufficiency_law.json",
+      "set_at": "2026-11-27T22:19:35+00:00",
+      "value": 0.97782
+    },
+    {
+      "behavior_hash": "75f02a95a3b84a0a",
+      "metric": "demo_v2.universal_donor.transfer",
+      "receipt": "encoder_transfer_law.json",
+      "set_at": "2026-11-27T22:19:35+00:00",
+      "value": 0.425453
+    },
+    {
+      "behavior_hash": "75f02a95a3b84a0a",
+      "metric": "demo_v2.universal_donor.robustness",
+      "receipt": "encoder_robustness_law.json",
+      "set_at": "2026-11-27T22:19:35+00:00",
+      "value": 0.80404
     }
   ],
   "kind": "best_known",
@@ -635,6 +656,36 @@
       "receipt": "encoder_win.json",
       "set_at": "2026-11-27T13:42:30+00:00",
       "value": 0.966381
+    },
+    "demo_v2.universal_donor.robustness": {
+      "behavior_hash": "75f02a95a3b84a0a",
+      "certified": false,
+      "detail": "next-time coverage 0.8040 (nominal 0.8)",
+      "direction": "higher",
+      "milestone": "NEW",
+      "receipt": "encoder_robustness_law.json",
+      "set_at": "2026-11-27T22:19:35+00:00",
+      "value": 0.80404
+    },
+    "demo_v2.universal_donor.sufficiency": {
+      "behavior_hash": "75f02a95a3b84a0a",
+      "certified": false,
+      "detail": "served_object U (worst-case oracle gap, fixed capacity)",
+      "direction": "higher",
+      "milestone": "NEW",
+      "receipt": "encoder_sufficiency_law.json",
+      "set_at": "2026-11-27T22:19:35+00:00",
+      "value": 0.97782
+    },
+    "demo_v2.universal_donor.transfer": {
+      "behavior_hash": "75f02a95a3b84a0a",
+      "certified": false,
+      "detail": "mean_E 0.425453 \u00b7 win_share 0.9333",
+      "direction": "higher",
+      "milestone": "NEW",
+      "receipt": "encoder_transfer_law.json",
+      "set_at": "2026-11-27T22:19:35+00:00",
+      "value": 0.425453
     },
     "real_stream.next_event.margin_vs_1gram[d272]": {
       "behavior_hash": "19cb8a0cbcdc755b",

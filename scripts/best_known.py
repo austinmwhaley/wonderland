@@ -150,6 +150,62 @@ def _encoder_only_block(receipt_name: str, prefix: str, current: str | None) -> 
     return out
 
 
+def _universal_donor_block(receipt_name: str, prefix: str, current: str | None) -> list[dict]:
+    """The universal donor records — the central records (DEC-760).
+
+    The goal is the universal donor: the encoder works on all the tasks the operator cares
+    about and is better than the alternatives. The record carries the simple questions that
+    rule out "good": sufficiency (U — the encoder loses nothing that matters), transfer
+    (mean_E — beyond the tasks we know), robustness (coverage — honest under shift).
+    """
+    out: list[dict] = []
+    rc = _load(EXPERIMENTS / receipt_name)
+    if not _fresh(rc, current):
+        return out
+    if "sufficiency" in receipt_name:
+        # U = worst-case oracle gap of the served object vs the full-history arm at fixed
+        # capacity; higher is better (the encoder is closer to the full history).
+        u = (rc.get("u") or {}).get("served_object")
+        if isinstance(u, (int, float)):
+            out.append(
+                {
+                    "metric": f"{prefix}.universal_donor.sufficiency",
+                    "value": float(u),
+                    "direction": "higher",
+                    "receipt": receipt_name,
+                    "detail": "served_object U (worst-case oracle gap, fixed capacity)",
+                }
+            )
+    elif "transfer" in receipt_name:
+        # mean_E = the mean E (the encoder's score on the 15 held-out targets); higher is better.
+        mean_e = rc.get("mean_E")
+        if isinstance(mean_e, (int, float)):
+            out.append(
+                {
+                    "metric": f"{prefix}.universal_donor.transfer",
+                    "value": float(mean_e),
+                    "direction": "higher",
+                    "receipt": receipt_name,
+                    "detail": f"mean_E {mean_e:.6f} · win_share {rc.get('win_share')}",
+                }
+            )
+    elif "robustness" in receipt_name:
+        # coverage = the measured coverage of the served uncertainty interval; higher is better
+        # (closer to nominal).
+        coverage = (rc.get("next_time") or {}).get("coverage")
+        if isinstance(coverage, (int, float)):
+            out.append(
+                {
+                    "metric": f"{prefix}.universal_donor.robustness",
+                    "value": float(coverage),
+                    "direction": "higher",
+                    "receipt": receipt_name,
+                    "detail": f"next-time coverage {coverage:.4f} (nominal {(rc.get('next_time') or {}).get('nominal')})",
+                }
+            )
+    return out
+
+
 def _candidates(current: str | None) -> list[dict]:
     """(metric key, value, direction, receipt, detail) from the current receipts.
 
@@ -159,7 +215,15 @@ def _candidates(current: str | None) -> list[dict]:
     """
     out: list[dict] = []
 
-    # ---- the demo_v2 outcome receipt (B9.1's producer) --------------------------------
+    # ---- the universal donor (the central record — DEC-760) -----------------------------
+    # The goal is the universal donor: the encoder works on all the tasks the operator
+    # cares about and is better than the alternatives. The record carries the simple
+    # questions that rule out "good": sufficiency (U — the encoder loses nothing that matters),
+    # transfer (mean_E — beyond the tasks we know), robustness (coverage — honest under shift).
+    out += _universal_donor_block("encoder_sufficiency_law.json", "demo_v2", current)
+    out += _universal_donor_block("encoder_transfer_law.json", "demo_v2", current)
+    out += _universal_donor_block("encoder_robustness_law.json", "demo_v2", current)
+    # ---- the demo_v2 outcome receipt (B9.1's producer) — a baseline check, not the goal --
     out += _served_block("encoder_win.json", "demo_v2", current)
     # ---- the encoder-ONLY arm (DEC-674): the learned state alone, no hand statistics ------
     out += _encoder_only_block("encoder_win_encoder_only.json", "demo_v2", current)

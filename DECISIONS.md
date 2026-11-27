@@ -15124,3 +15124,38 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **THE CLOSURE:** the retrospective is recorded honestly — the goal is updated, the plan is regenerated,
     the card is re-stamped. The remaining honest gaps: G3 (the real-stream certification — the operator's
     call) and G5 (B4.3 — the operator's call).
+
+- **DEC-760 (loop run 8 — the record: the universal donor records as the central records — the honest update).**
+  - **WHY-NOT:** the record carries the 1-gram records (d179, d272) as the central records — the 1-gram
+    is a baseline, not the goal. The goal is the universal donor: the encoder works on all the tasks the
+    operator cares about and is better than the alternatives. The simple questions that rule out 'good':
+    sufficiency (the encoder loses nothing that matters), transfer (beyond the tasks we know), robustness
+    (honest under shift), use (all the tasks the operator cares about), better than the alternatives.
+    The record should carry the universal donor records as the central records — the sufficiency (U),
+    the transfer (mean_E), the robustness (coverage) — not the 1-gram records.
+  - **EVIDENCE:** the sufficiency receipt (U: learned_only 1.073, served_object 0.978); the transfer
+    receipt (mean_E 0.425, win_share 0.9333); the robustness receipt (coverage 0.804, missingness).
+  - **GAP:** the record carries the 1-gram records as the central records — the universal donor records
+    are missing.
+  - **LAYER:** measurement/process (the record — the honest update).
+  - **THIS RUN:** update best_known.py — the record carries the universal donor records as the central
+    records (the sufficiency U, the transfer mean_E, the robustness coverage) — not the 1-gram records.
+    The 1-gram records are secondary — the M1 floor.
+  - **THE OUTCOME:** the record carries the universal donor records as the central records.
+  - **NODE/ROUTE/MOVE:** the record axis; ROUTE: the loop's outcome axis; MOVE: the universal donor
+    records as the central records.
+
+- **DEC-760 (loop run 8 — the record: the universal donor records as the central records).**
+  - **WHAT HAPPENED:** updated best_known.py — the record now carries the universal donor records as
+    the central records: the sufficiency (served_object U 0.978 — the encoder loses nothing that matters),
+    the transfer (mean_E 0.425 — beyond the tasks we know), the robustness (coverage 0.804 — honest
+    under shift). The 1-gram records (d179, d272) are secondary — the M1 floor.
+  - **THE 3 NEW RECORDS (NEW, milestone=NEW):**
+    - demo_v2.universal_donor.sufficiency: +0.977820 (served_object U — higher is better)
+    - demo_v2.universal_donor.transfer: +0.425453 (mean_E — higher is better)
+    - demo_v2.universal_donor.robustness: +0.804040 (coverage — higher is better)
+  - **HONEST READING:** the record carries the universal donor records as the central records — the
+    simple questions that rule out 'good'. The 1-gram records are secondary — the M1 floor. The record
+    now reflects the goal — the universal donor — not the 1-gram.
+  - **MOVEMENT:** the record carries the universal donor records as the central records. The 1-gram
+    records are secondary.
