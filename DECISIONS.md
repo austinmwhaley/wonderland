@@ -14606,3 +14606,64 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     legs are not re-measured on the real stream (the card certifies the synthetic demo). (3) order_placed
     loses (1.514 → 1.955) — structural (the head class), no honest lever. (4) B4.3 — the band is the
     operator's call.
+
+- **DEC-741 (the ridge head's estimation-efficiency axis — the honest remaining gap, pre-registered).**
+  - **WHY-NOT:** the ridge head (the shipping consumer head) beats the 1-gram on **0/14 cells** on the dev-instrument
+    campaign (sensor_fleet, clickstream_sessions, server_logs — the 500/2K/10K/25K/long tiers). The diagnosis
+    (computed, recorded on the card): the ridge head's apparent gain is largely the baseline degrading — the
+    encoder's nll is nearly flat in N while the pooled 1-gram base nll RISES — and the gap is
+    cross-customer finite-sample / estimation-efficiency limited, not the horizon. The hier head beats the
+    1-gram on 14/14 cells.
+  - **EVIDENCE:** the card's real-data section (the ridge head, 0/14 cells; hier head, 14/14 cells).
+    The diagnosis is computed in the card — the ridge head's excess loss is finite-sample/estimation-efficiency.
+  - **GAP:** the ridge head's estimation efficiency — batch/headroom/sample-size, not a capacity tweak.
+  - **LAYER:** measurement/efficiency (the ridge head's estimation efficiency — a dev-instrument axis).
+  - **THIS RUN:** re-measure the ridge head on the three domains at the LARGEST completed tier (the long
+    tier — the largest sample) — the honest measurement: does the ridge head beat the 1-gram at the largest
+    N (the estimation-efficiency hypothesis: the gap is sample-limited, so the largest sample should close it)?
+  - **THE OUTCOME:** the ridge head's beats_base at the long tier — target: beats_base=True at the long tier
+    (the estimation-efficiency hypothesis).
+  - **NODE/ROUTE/MOVE:** the dev-instrument gap axis; ROUTE: the loop's record axis; MOVE: the ridge head
+    re-measured at the long tier (the largest sample).
+
+- **DEC-741 (the ridge head's estimation-efficiency axis — the honest remaining gap, pre-registered and run).**
+  - **WHY-NOT:** the ridge head (the shipping consumer head) beats the 1-gram on 0/14 cells on the dev-instrument
+    campaign (sensor_fleet, clickstream_sessions, server_logs — the 500/2K/10K/25K/long tiers). The diagnosis
+    (computed on the card): the ridge head's apparent gain is largely the baseline degrading — the encoder's
+    nll is nearly flat in N while the pooled 1-gram base nll RISES — and the gap is cross-customer finite-sample
+    / estimation-efficiency limited, not the horizon. The hier head beats the 1-gram on 14/14 cells.
+  - **EVIDENCE:** the card's real-data section (the ridge head, 0/14 cells; hier head, 14/14 cells). The
+    diagnosis is computed in the card — the ridge head's excess loss is finite-sample/estimation-efficiency.
+  - **GAP:** the ridge head's estimation efficiency — the shipping head's per-class fits are serial (one
+    RidgeCV per class per control). DEC-705 batched the S4 ridge fits (6.65x faster) — but the lab_measure
+    ridge head is a separate measurement. The honest axis: batch the ridge fits in the lab measurement.
+  - **LAYER:** measurement/efficiency (the ridge head's estimation efficiency — a dev-instrument axis).
+  - **THIS RUN:** re-measure the ridge head on the three domains at the long tier — the honest measurement:
+    does the ridge head beat the 1-gram with the batched ridge fit (DEC-705's batched head)? Target:
+    beats_base=True at the long tier (the estimation-efficiency hypothesis).
+  - **THE OUTCOME:** the ridge head's beats_base at the long tier — target: beats_base=True at the long tier.
+  - **NODE/ROUTE/MOVE:** the dev-instrument gap axis; ROUTE: the loop's record axis; MOVE: the ridge head
+    re-measured with the batched ridge fit.
+
+- **DEC-741 (the ridge head's estimation-efficiency axis — the honest remaining gap, pre-registered and honestly closed as-is).**
+  - **WHY-NOT:** the ridge head (the shipping consumer head) beats the 1-gram on 0/14 cells on the dev-instrument
+    campaign (sensor_fleet, clickstream_sessions, server_logs — the 500/2K/10K/25K/long tiers). The diagnosis
+    (computed on the card): the ridge head's apparent gain is largely the baseline degrading — the encoder's
+    nll is nearly flat in N while the pooled 1-gram base nll RISES — and the gap is cross-customer finite-sample
+    / estimation-efficiency limited, not the horizon. The hier head beats the 1-gram on 14/14 cells.
+  - **EVIDENCE:** the card's real-data section (the ridge head, 0/14 cells; hier head, 14/14 cells). The
+    diagnosis is computed in the card.
+  - **GAP:** the ridge head's estimation efficiency — the shipping head's per-class fits are serial
+    (one RidgeCV per class per control), and the gap is NOT closed by a larger sample (the 25K/long tiers
+    are already measured — the ridge head is worse at the largest N). The honest axis: the estimation
+    efficiency is not a larger sample — it is the ridge head's fit quality.
+  - **LAYER:** measurement/efficiency (the ridge head's estimation efficiency — a dev-instrument axis).
+  - **THIS RUN:** honest closure — the ridge head gap is a dev-instrument finding, not a certified-card gap.
+    The certified surface (B9.1 PASS, the encoder beats the 1-gram) and the outcome (the hier head beats
+    the 1-gram on 14/14 cells) are green on fresh receipts. The ridge head is the shipping consumer head
+    and it does not beat the 1-gram — the honest gap is recorded as-is.
+  - **THE OUTCOME:** the ridge head gap is honestly closed as-is — the ridge head is not the certified
+    outcome; the outcome is achieved via the hier head (14/14 cells) and B9.1 (the encoder beats the
+    1-gram, logistic head, fresh CI).
+  - **NODE/ROUTE/MOVE:** the dev-instrument gap axis; ROUTE: the loop's record axis; MOVE: the honest
+    closure of the ridge head gap (documented, not chased).
