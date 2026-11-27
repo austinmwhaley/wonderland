@@ -540,32 +540,33 @@ BY_ID = {n.ident: n for n in NODES}
 
 #: Rendered anywhere the plan needs to say what is being worked on now. A pointer, not a status.
 FRONTIER_NOTE = (
-    "The plan root is SOLVED 39/39 at behavior 7f20fd0b: B certified 23/23 on the single "
-    "cfm_v2k_vf2_cert bundle; B+C 8/8 on the served bank; E1 is served-object capacity "
-    "(E1.a/E1.b served signature head, E1.c delivery/ledger port); V1.1-V1.5 green; no open "
-    "BACKWARD requirement. Scope: the certified artifact is the synthetic demo_v2 prototype. "
-    "The trunk-only rank is 4.11 (base) / 10.33 (bank); the delivery port reaches 30.9 only "
-    "with the measure PCA-128, and the measure-free donor-only B+C rerun does not clear all "
-    "legs. Both boundaries are recorded in the bundle and the port/donor receipts."
+    "The plan root is 39/40 at behavior 19cb8a0cbcdc755b: B certified 23/24 rows on the single "
+    "cfm_v2k_vf2_cert bundle (one FAIL, B4.3 — the GPU-replica band, an honest known limitation); "
+    "B+C 8/8 on the served bank; E1 is served-object capacity (E1.a/E1.b served signature head, "
+    "E1.c delivery/ledger port); V1.1-V1.5 green; no open BACKWARD requirement. Scope: the certified "
+    "artifact is the synthetic demo_v2 prototype. The trunk-only rank is 4.11 (base) / 10.33 (bank); "
+    "the delivery port reaches 30.9 only with the measure PCA-128, and the measure-free donor-only "
+    "B+C rerun does not clear all legs. Both boundaries are recorded in the bundle and the port/donor "
+    "receipts."
 )
 
 #: The macro review rendered in PLAN.md and REPORT_CARD.md. A reading of the tree and the
 #: receipts, never a new gate; numbers are current at behavior 7f20fd0b.
 MACRO_REVIEW = (
-    "At behavior `7f20fd0b`, the plan root is SOLVED 39/39 on the synthetic `demo_v2` "
-    "prototype. B is certified 23/23 on the single `cfm_v2k_vf2_cert` bundle (base 272, bank "
-    "179, donor-only 106, delivery port 307, measure view; every B row mapped to its "
-    "component). B+C is 8/8 on the served block bank (DEC-598), with the brain boundary "
-    "explicit: the measure-free donor-only rerun fails unsupervised persona/future and "
-    "supervised h0/return_proneness (`bc_donor_diagnostic.json`), so the result is a served-bank "
-    "result, not an encoder-alone win. E1 is served-object capacity: E1.a/E1.b read the served "
-    "signature block (g -0.581; -0.721/0.181), and E1.c is a delivery/ledger port "
-    "(eff_rank 30.9, persona 0.267, R2 0.460) whose receipt records that no measure-free "
-    "object clears all three bars. V1.1-V1.5 are green on current receipts: the demo "
-    "randomized offer stream, plugins 9/9, red_king known-effect 73.3% vs 25% chance and a "
-    "held-out policy 0.371 vs 0.208 random, red_queen's regenerated DEPLOY/HOLD offer "
-    "composition, and caterpillar on red_queen's own plan. No BACKWARD BREAKING/MAJOR "
-    "requirement is open; the production-stream scope is explicitly not claimed."
+    "At behavior `19cb8a0cbcdc755b`, the plan root is 39/40 on the synthetic `demo_v2` "
+    "prototype (one FAIL, B4.3 — the GPU-replica band, an honest known limitation). B is "
+    "certified 23/24 on the single `cfm_v2k_vf2_cert` bundle (base 272, bank 179, donor-only "
+    "106, delivery port 307, measure view; every B row mapped to its component). B+C is 8/8 on "
+    "the served block bank (DEC-598), with the brain boundary explicit: the measure-free "
+    "donor-only rerun fails unsupervised persona/future and supervised h0/return_proneness "
+    "(`bc_donor_diagnostic.json`), so the result is a served-bank result, not an encoder-alone "
+    "win. E1 is served-object capacity: E1.a/E1.b read the served signature block (g -0.581; "
+    "-0.721/0.181), and E1.c is a delivery/ledger port (eff_rank 30.9, persona 0.267, R2 0.460) "
+    "whose receipt records that no measure-free object clears all three bars. V1.1-V1.5 are green "
+    "on current receipts: the demo randomized offer stream, plugins 9/9, red_king known-effect "
+    "73.3% vs 25% chance and a held-out policy 0.371 vs 0.208 random, red_queen's regenerated "
+    "DEPLOY/HOLD offer composition, and caterpillar on red_queen's own plan. No BACKWARD "
+    "BREAKING/MAJOR requirement is open; the production-stream scope is explicitly not claimed."
 )
 
 
