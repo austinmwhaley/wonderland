@@ -14294,3 +14294,39 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **MOVEMENT:** patience 1 on the certified demo_v2 regime = **FASTER (1.75x), marginally worse (within noise),
     beats the purchase per-class record**. The certified regime stays patience 4 (the certified artifact).
     The patience-1 trade-off is disclosed — the certified bundle rebuild is the operator's call.
+
+- **DEC-733 (loop run 16 — real stream: patience 1 + armijo 8, the combined speed lever).**
+  - **WHY-NOT:** the real-stream record is patience 1 + armijo 4 (n_loops=3, looped GPT): served
+    1.495553/−0.053947, encoder-only 1.494969/−0.054531, 1,304 steps. The armijo 8 lever (DEC-729)
+    gave ~1.09x speedup for a ~0.0005-nat cost; the patience 1 lever (DEC-731) gave 1.75x speedup AND
+    beat the record. The combined lever (patience 1 + armijo 8) is unmeasured — the speed lever the
+    record has not seen.
+  - **EVIDENCE:** DEC-731 (patience 1 + armijo 4): 1,304 steps, served 1.495553/−0.053947. DEC-729
+    (armijo 8 + patience 4): 0.4597 s/step (1.09x faster), margin −0.052961 (marginally worse).
+  - **GAP:** the combined patience 1 + armijo 8 is unmeasured on the real stream.
+  - **LAYER:** throughput/tuning (the Armijo cadence + the governor patience — tuning levers).
+  - **THIS RUN:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 8,
+    train_patience=1, trunk=looped_gpt, n_loops=3, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on. Measure the gate (served + encoder-only) — target: beat the d272 record
+    (1.495553 / −0.053947) AND fewer steps (vs 1,304).
+  - **THE OUTCOME:** the real-stream margin + step count — target: beat −0.053947 AND fewer steps.
+  - **NODE/ROUTE/MOVE:** real-stream speed axis; ROUTE: the loop's speed axis (the operator's priority);
+    MOVE: armijo 4 → armijo 8 (on the patience-1 regime).
+
+- **DEC-733 (loop run 16 — real stream: patience 1 + armijo 8, the combined speed lever, NEGATIVE on quality).**
+  - **WHAT HAPPENED:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 8,
+    train_patience=1, trunk=looped_gpt, n_loops=3, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on. 1,304 steps (599.1 s) — 1.08x faster than the patience-1/armijo-4 run
+    (648.78 s), enqueue median 0.4119 s. Best val 4.0792 (at step 652).
+  - **GATE (DEC-635, head=logistic, no temperature):** served nll_enc=1.496845 vs nll_base=1.5495,
+    margin **−0.052655**, paired CI [−0.0691, −0.0358], n_B_rows=1498. Encoder-only (dims 0:256):
+    nll_enc=1.495890, margin −0.053610, paired CI [−0.0714, −0.0368]. Per-class (served): add_to_cart
+    2.078 (worse), customer_signup 3.445 (worse), order_placed 1.961 (worse), order_returned 4.661 (worse),
+    page_view 0.812 (tie), product_view 1.716 (worse), search 2.261 (worse).
+  - **HONEST READING:** the combined lever is NEGATIVE on the quality — served 1.496845 vs the record
+    1.495553 (margin −0.052655 vs −0.053947); encoder-only 1.495890 vs 1.494969; every per-class record
+    worse or tied. The 1.08x speedup is real but the quality cost is real. The line-search frequency lever
+    saturates: patience 1 + armijo 4 is the best combination (the record).
+  - **MOVEMENT:** patience 1 + armijo 8 on the real stream = **NEGATIVE on the aggregate** (recorded once,
+    not re-tried). The real-stream record holds (patience 1 + armijo 4, n_loops=3): served 1.495553/
+    −0.053947, encoder-only 1.494969/−0.054531, 1,304 steps.
