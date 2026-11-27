@@ -15062,3 +15062,22 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     the per-sequence loop.
   - **MOVEMENT:** the CPU-side collate vectorization = NEGATIVE on the step time (1.505 s/step vs 1.3374),
     bit-identical values, quality holds. The certified regime stays patience 2 + armijo 1 + lr 3e-4.
+
+- **DEC-756 (the retrospective — loop run 6).**
+  - **THE MACRO + MICRO STATE (understood):**
+    - Card: 23 rows PASS, 1 FAIL (B4.3), 0 UNKNOWN. Plan root 39/40. B+C consequence DONE (8/8 legs,
+      6/6 stages). S6 working=True. The record: the d179 certified records (patience 2 + armijo 1 + lr 3e-4
+      — the certified bundle) + the d272 real-stream records (patience 1 + armijo 4, n_loops=3) + the
+      [encoder_only] records. Receipts: the certified bundle's + the patience-1 real-stream receipt — the
+      card reads those.
+  - **THE FINDING (the re-stamp's S1+S2 producer is killed at the default worker count):** the S1+S2
+    producer (measure_input_law.py) was killed (exit -15) at the default worker count — the joblib pool
+    exceeds the cgroup MemoryMax (12 GB). The honest fix: LG_JOBS=2 (the shared compute policy — each
+    worker needs ~6 GB of headroom; the default pool is too large). The re-stamp now passes with LG_JOBS=2:
+    S6 working=True, 23 rows PASS, 1 FAIL (B4.3), 0 UNKNOWN. The process should note this explicitly:
+    the re-stamp needs LG_JOBS=2 (the shared compute policy) — the default worker count kills the S1+S2
+    producer.
+  - **THE CLOSURE:** the retrospective is recorded honestly — the process is extended (one finding).
+    The remaining honest gaps: G3 (the real-stream certification — the operator's call) and G5 (B4.3 —
+    the operator's call). The real-stream receipts are stale (behavior hash mismatch — the code change)
+    but the values are bit-identical (the code change is bit-identical) — the honest explanation.
