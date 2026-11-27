@@ -14910,3 +14910,61 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **THE CLOSURE:** the retrospective is recorded honestly — the process is extended (three findings,
     two fixes). The remaining honest gaps: G3 (the real-stream certification — the operator's call) and
     G5 (B4.3 — the operator's call).
+
+- **DEC-751 (loop run 4 — the certified surface: lr 5e-4, the learning-rate lever — untested).**
+  - **WHY-NOT:** the certified demo_v2 record is patience 2 + armijo 1, lr 3e-4: served 1.179751/−0.243441
+    (410 steps, 1.3374 s/step). The learning rate is untested on the certified surface — every quality
+    lever is saturated (patience 1/2/3/4, armijo 1/2/4, seq 800/996, batch 64) but lr is not. lr 5e-4 is
+    the more aggressive point — if it beats the record, the sweet spot is elsewhere; if it is worse, 3e-4
+    is the sweet spot.
+  - **EVIDENCE:** DEC-736 (patience 2 + armijo 1, lr 3e-4): 1.179751/−0.243441. Every other quality lever
+    is at its sweet spot (patience 2, armijo 1, seq 996, batch 64, dim 256).
+  - **GAP:** lr is untested on the certified surface.
+  - **LAYER:** capability/tuning (the learning rate — a tuning lever).
+  - **THIS RUN:** certified demo_v2, 5k customers, anchors 6, as-of 2025-01-01, dim 256, batch 64,
+    seq 996, lr 0.0005, train_patience=2, armijo 1, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on. Rebuild the 179-dim bank + measure the gate — target: beat the d179 record
+    (1.179751 / −0.243441).
+  - **THE OUTCOME:** the certified demo_v2 margin — target: beat −0.243441 (the DEC-736 record).
+  - **NODE/ROUTE/MOVE:** certified-demo strengthening axis; ROUTE: the loop's outcome axis; MOVE: lr 3e-4 → 5e-4.
+
+- **DEC-751 (loop run 4 — the certified surface: lr 5e-4 — a knife-edge served win, encoder-only worse, NOT promoted).**
+  - **WHAT HAPPENED:** certified demo_v2, 5k customers, anchors 6, as-of 2025-01-01, dim 256, batch 64,
+    seq 996, lr 0.0005, train_patience=2, armijo 1, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on. 410 steps (550.6 s), 1.3429 s/step, enqueue median 1.4492 s. Best val 4.0042 (at step 82).
+    Rebuilt the 179-dim bank + measured the gate.
+  - **GATE (DEC-635, head=logistic, no temperature):** served nll_enc=1.179405 vs nll_base=1.423192,
+    margin **−0.243787**, paired CI [−0.2844, −0.2049], n_B=1500. Encoder-only (shape block, 32 dims):
+    nll_enc=1.227689, margin −0.195503, paired CI [−0.2308, −0.1621]. Per-class (served): email_send
+    0.779 (worse), purchase **2.139 (BEAT the record 2.140091)**, return 5.542 (3 rows), search
+    **1.720 (BEAT the record 1.723164)**, view **0.964 (BEAT the record 0.966381)**.
+  - **HONEST READING:** the served aggregate BEATS the record by 0.000346 — a knife-edge within the
+    nondeterminism noise band (the GPU forward is nondeterministic across processes, DEC-709). The
+    encoder-only arm is WORSE (1.227689 vs 1.225887; margin −0.195503 vs −0.197305). The per-class values
+    are mostly better (purchase 2.139, search 1.720, view 0.964) except email_send (0.779 vs 0.774235).
+    The certified bundle is unchanged (patience 2 + armijo 1 + lr 3e-4) — the record holds the certified
+    bundle's values. The rebuild is the operator's call (the knife-edge win is within noise).
+  - **MOVEMENT:** lr 5e-4 on the certified demo_v2 regime = a knife-edge served win (recorded, NOT
+    promoted — the certified bundle is the operator's call), encoder-only worse. The certified regime
+    stays patience 2 + armijo 1 + lr 3e-4 (the record): served 1.179751/−0.243441, encoder-only
+    1.225887/−0.197305.
+
+- **DEC-752 (the retrospective — loop run 4).**
+  - **THE MACRO + MICRO STATE (understood):**
+    - Card: 23 rows PASS, 1 FAIL (B4.3), 0 UNKNOWN. Plan root 39/40. B+C consequence DONE (8/8 legs,
+      6/6 stages). The record: the d179 certified records (patience 2 + armijo 1 + lr 3e-4 — the certified
+      bundle) + the d272 real-stream records (patience 1 + armijo 4, n_loops=3) + the [encoder_only]
+      records. Receipts: the certified bundle's + the patience-1 real-stream receipt — the card reads those.
+  - **THE ONE FINDING (the certified-surface win tension):** the lr 5e-4 run beat the d179 record on the
+    served aggregate (1.179405 vs 1.179751; margin −0.243787 vs −0.243441) — a knife-edge within the
+    nondeterminism noise band. The certified bundle is unchanged (patience 2 + armijo 1 + lr 3e-4) — the
+    record holds the certified bundle's values. The honest process finding: **a certified-surface run's
+    win is NOT automatically a certified-bundle improvement.** The record's d179 entries are the certified
+    bundle's values — a run that beats the record on the certified surface but is not the certified bundle
+    does NOT promote the record. The rebuild is the operator's call (the knife-edge win is within noise).
+    The process should note this explicitly: the d179 record can only reflect the certified bundle's
+    receipts — any certified-surface run that beats the record must be rebuilt + re-stamped before the
+    record moves (the operator's call).
+  - **THE CLOSURE:** the retrospective is recorded honestly — the process is extended (one finding). The
+    remaining honest gaps: G3 (the real-stream certification — the operator's call) and G5 (B4.3 — the
+    operator's call).
