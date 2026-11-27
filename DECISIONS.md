@@ -14014,3 +14014,39 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     The order_placed class remains the honest weak point (structural — the 1-gram is strong on the
     head class). Next honest axis: n_loops=4 (the top of the Dory elastic range) — the same lever,
     the record is moving.
+
+- **DEC-726 (loop run 9 — real stream: the looped GPT trunk with the top of the Dory elastic range, n_loops=4).**
+  - **WHY-NOT:** n_loops=3 beat n_loops=2 (served 1.496068/−0.053432 vs 1.497984/−0.051516; encoder-only
+    1.495113/−0.054387 vs 1.498793/−0.050707). The Dory elastic range is 1..4 (DEC-650/651); n_loops=4 is
+    the top and is unmeasured. The record is moving — keep the lever.
+  - **EVIDENCE:** DEC-721/725 (looped GPT, n_loops=2→3): served margin −0.051516 → −0.053432; encoder-only
+    −0.050707 → −0.054387.
+  - **GAP:** n_loops=4 is unmeasured on the real stream.
+  - **LAYER:** capability (the trunk's loop count — architecture, not tuning).
+  - **THIS RUN:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 4,
+    trunk=looped_gpt, n_loops=4, ledger_recency/serve_unfaded/use_counter/counter_type_values on.
+    Measure the gate (served + encoder-only) — target: beat the d272 record (1.496068 / −0.053432).
+  - **THE OUTCOME:** the real-stream margin — target: beat −0.053432 (the DEC-725 record).
+  - **NODE/ROUTE/MOVE:** real-stream strengthening axis; ROUTE: the loop's outcome axis; MOVE: n_loops 3 → 4.
+
+- **DEC-726 (loop run 9 — real stream: the looped GPT trunk, n_loops=4, NEGATIVE on the aggregate).**
+  - **WHAT HAPPENED:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 4,
+    trunk=looped_gpt, n_loops=4, ledger_recency/serve_unfaded/use_counter/counter_type_values on.
+    2,282 steps (patience 4/4 → stopped), 0.5034 s/step (1,148.8 s), enqueue median 0.4312 s.
+    Best val 3.7610 (at step 652).
+  - **GATE (DEC-635, head=logistic, no temperature):** served nll_enc=1.496179 vs nll_base=1.5495,
+    margin **−0.053321**, paired CI [−0.0692, −0.0363], n_B_rows=1498. Encoder-only (dims 0:256):
+    nll_enc=1.495532, margin **−0.053968**, paired CI [−0.0720, −0.0363].
+    Per-class (served): add_to_cart 2.076 (BEAT the record 2.083), customer_signup 3.421 (worse),
+    order_placed 1.962 (worse), order_returned 4.548 (BEAT the record 4.640), page_view 0.812 (tie),
+    product_view 1.715 (BEAT the record 1.721), search 2.263 (worse).
+  - **HONEST READING:** n_loops=4 is NEGATIVE on the aggregate — 1.496179 vs the n_loops=3 record
+    1.496068; margin −0.053321 vs −0.053432; encoder-only 1.495532 vs 1.495113 (margin −0.053968 vs
+    −0.054387). The Dory elastic lever saturates at n_loops=3 — the top of the range does not beat it.
+    The 3 per-class records (add_to_cart, order_returned, product_view) are promoted (the best-known
+    values for those classes) — recorded honestly, not as a headline.
+  - **MOVEMENT:** n_loops=4 on the real stream = **NEGATIVE on the aggregate** (recorded once, not re-tried).
+    The Dory elastic lever saturates at n_loops=3. The real-stream record holds: served 1.496068/
+    −0.053432 (n_loops=3), encoder-only 1.495113/−0.054387 (n_loops=3). Next honest axis: a DIFFERENT
+    lever (the objective set × the trunk, or the demo_v2 certified surface) — not another point on the
+    n_loops range.
