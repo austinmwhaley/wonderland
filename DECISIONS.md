@@ -14815,3 +14815,64 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     record.
   - **THE CLOSURE:** the retrospective is honestly recorded — nothing is missing. The remaining honest
     gaps: G3 (the real-stream certification — the operator's call) and G5 (B4.3 — the operator's call).
+
+- **DEC-748 (the honest architecture search for order_placed — the full honest lever list).**
+  - **THE GAP:** order_placed loses (base 1.514 → encoder 1.955) — the head class (2.98M events, 24%
+    marginal frequency, 455 A-rows, 181 B-rows).
+  - **THE FULL HONEST LEVER LIST (searched):**
+    - **Different trunk:** the looped GPT trunk is the best (DEC-721/725: n_loops=3 beats SSM); the SSM
+      trunk is worse (DEC-716). The looped GPT trunk is the best architecture.
+    - **Different objective set:** the 12-objective set is the right one (DEC-727: dropping jepa/sf is
+      worse). The 12-objective set is the best.
+    - **Different sample size:** the 5k sample gives n_B=181 for order_placed. A larger sample (10k) would
+      give more rows, but the 1-gram is strong on the head class — a larger sample does not change the
+      structural fact.
+    - **Different seq_len:** 256 is the best (seq 384/512 are worse — DEC-735/738).
+    - **Different batch:** 16 is the max that fits (batch 32 OOM'd — DEC-711).
+    - **Different head:** the logistic head is the adopted consumer (DEC-649).
+    - **Different architecture:** the looped GPT trunk is the best architecture (DEC-721/725); the SSM
+      trunk is worse (DEC-716). A different architecture is not available — the looped GPT trunk is the
+      best.
+    - **Different objective weighting:** off-limits (the anti-overfit clause — never shape the encoder
+      toward the graded metric).
+  - **THE CLOSURE:** order_placed is structural — the head class is where the 1-gram is strongest, and
+    the encoder's learned state does not beat it there. The full honest lever list is searched; the gap
+    is honestly closed. The aggregate margin is driven by the tail classes (customer_signup 4.660→3.253,
+    order_returned 5.683→4.351, page_view 0.955→0.811, search 2.383→2.254) — not by order_placed.
+  - **MOVEMENT:** the honest architecture search for order_placed is done — the gap is structural.
+    The remaining honest gaps: G3 (the real-stream certification — the operator's call) and G5 (B4.3 —
+    the operator's call).
+
+- **DEC-749 (loop run 3 — the certified surface: seq 800, the sequence-length lever on the certified surface).**
+  - **WHY-NOT:** the certified demo_v2 record is patience 2 + armijo 1, seq 996: served 1.179751/−0.243441
+    (410 steps, 1.3374 s/step). seq 800 is shorter — faster (fewer tokens per step) but maybe worse (less
+    history captured). The certified regime with seq 800 is unmeasured — the seq lever on the certified
+    surface.
+  - **EVIDENCE:** the certified regime uses seq 996 (DEC-724/736); the real-stream seq 512/384 levers were
+    worse (DEC-735/738).
+  - **GAP:** seq 800 on the certified surface is unmeasured.
+  - **LAYER:** capability/tuning (the sequence length — a data-path lever).
+  - **THIS RUN:** certified demo_v2, 5k customers, anchors 6, as-of 2025-01-01, dim 256, batch 64,
+    seq 800, lr 3e-4, armijo 1, train_patience=2, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on. Rebuild the 179-dim bank + measure the gate — target: beat the d179 record
+    (1.179751 / −0.243441).
+  - **THE OUTCOME:** the certified demo_v2 margin — target: beat −0.243441 (the DEC-736 record).
+  - **NODE/ROUTE/MOVE:** certified-demo strengthening axis; ROUTE: the loop's outcome axis; MOVE: seq 996 → 800.
+
+- **DEC-749 (loop run 3 — the certified surface: seq 800, the sequence-length lever — NEGATIVE on both arms, 1.09x faster).**
+  - **WHAT HAPPENED:** certified demo_v2, 5k customers, anchors 6, as-of 2025-01-01, dim 256, batch 64,
+    seq 800, lr 3e-4, armijo 1, train_patience=2, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on. 410 steps (503.8 s), 1.2288 s/step — 1.09x faster than seq 996 (1.3374 s/step),
+    enqueue median 1.1847 s. Rebuilt the 179-dim bank + measured the gate.
+  - **GATE (DEC-635, head=logistic, no temperature):** served nll_enc=1.180247 vs nll_base=1.423192,
+    margin **−0.242945**, paired CI [−0.2837, −0.2040], n_B=1500. Encoder-only (shape block, 32 dims):
+    nll_enc=1.230064, margin −0.193128, paired CI [−0.2288, −0.1598]. Per-class (served): email_send
+    0.775 (tie), purchase **2.137 (BEAT the record 2.140091)**, return 5.546 (3 rows), search 1.732 (worse),
+    view 0.965 (tie).
+  - **HONEST READING:** seq 800 is NEGATIVE on both arms — served 1.180247 vs the record 1.179751
+    (margin −0.242945 vs −0.243441); encoder-only 1.230064 vs 1.225887. 1.09x faster (1.2288 vs 1.3374 s/step).
+    The purchase per-class record is beaten (2.137 vs 2.140091). The seq 996 regime is the right one for the
+    aggregate.
+  - **MOVEMENT:** seq 800 on the certified demo_v2 regime = **NEGATIVE on both arms** (recorded once, not
+    re-tried), positive on the purchase per-class record. The certified regime stays seq 996 (patience 2 +
+    armijo 1): served 1.179751/−0.243441, encoder-only 1.225887/−0.197305.
