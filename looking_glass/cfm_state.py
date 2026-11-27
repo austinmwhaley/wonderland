@@ -1129,6 +1129,17 @@ def _publish_ledger_outlet(cfg, model, vocab, df, keys, split, store) -> dict | 
 
 
 def build_products(cfg, model, vocab, df, keys, split):
+    # DEC-709: the stored state must be computed by IDENTICAL arithmetic to the
+    # decision-law replica (which pins deterministic algorithms + CUBLAS_WORKSPACE_CONFIG).
+    # Without this, the replica (deterministic) and the stored state (nondeterministic)
+    # disagree by the GPU kernel-selection noise — the B4.3 cutoff band fails for a reason
+    # that has nothing to do with the encoder.
+    import os as _os
+
+    _os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+    import torch as _torch
+
+    _torch.use_deterministic_algorithms(True)
     from looking_glass.stat_bank import median_gap_stream
 
     cfg._stat_bank_med = median_gap_stream(df)

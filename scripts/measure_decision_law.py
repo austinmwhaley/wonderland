@@ -133,18 +133,25 @@ def _spawn_replica(kind: str, products: str, out_npz: Path, env_extra: dict | No
         "--replica-out",
         str(out_npz),
     ]
-    # DEC-686: the replica must be BIT-reproducible across launches. With the default
-    # multi-threaded reductions, two identical subprocesses produced H arrays that differed in
-    # the last bits (measured: `P1/P2 bit-identical=False` while S and E matched exactly), which
-    # fails B4.3's ULP band for a reason that has nothing to do with the encoder. One thread
-    # makes the reduction order fixed; the products rebuild uses the same setting so the stored
-    # state and the replica are computed by identical arithmetic.
+    # DEC-686/709: the replica must be BIT-reproducible across launches. Two things were
+    # missing: (1) the CPU reductions needed a fixed order — the single-thread pins below;
+    # (2) the GPU forward was nondeterministic across launches — measured root cause: the
+    # `expandable_segments` allocator (set by cfm_model at import) makes the GPU memory
+    # layout vary with process timing, so the cuBLAS kernel selection varies and the state
+    # differs in the last bits. Forcing the DEFAULT allocator (empty PYTORCH_CUDA_ALLOC_CONF
+    # — the cfm_model import skips its own pin when the var is already present) +
+    # `torch.use_deterministic_algorithms(True)` + `CUBLAS_WORKSPACE_CONFIG=:4096:8` (set
+    # before the CUDA context initializes) makes two identical replicas bit-identical
+    # (measured: max |H1-H2| = 0.0). The products rebuild must use the SAME setting so the
+    # stored state and the replica are computed by identical arithmetic — see build_products.
     env = dict(
         os.environ,
         OMP_NUM_THREADS="1",
         OPENBLAS_NUM_THREADS="1",
         MKL_NUM_THREADS="1",
         NUMEXPR_NUM_THREADS="1",
+        CUBLAS_WORKSPACE_CONFIG=":4096:8",
+        PYTORCH_CUDA_ALLOC_CONF="",
         **(env_extra or {}),
     )
     subprocess.run(cmd, check=True, env=env, cwd=ROOT)
@@ -153,6 +160,12 @@ def _spawn_replica(kind: str, products: str, out_npz: Path, env_extra: dict | No
 
 def _replica_worker(kind: str, products: str, out_npz: Path) -> None:
     import torch
+
+    # DEC-709: the GPU forward must be bit-reproducible across processes — deterministic
+    # algorithms + a fixed cuBLAS workspace (set in the subprocess env before the CUDA
+    # context initializes). Without this, two identical canonical replicas differ in the
+    # last bits and the B4.3 band fails for a reason that has nothing to do with the encoder.
+    torch.use_deterministic_algorithms(True)
 
     from looking_glass.cfm_config import LN2, TIME_UNIT_SECONDS
     from looking_glass.cfm_state import donor_states

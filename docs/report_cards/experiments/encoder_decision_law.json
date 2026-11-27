@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "behavior_hash": "92f0f8eebfbfb398",
-    "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_decision_law.py --products looking_glass/artifacts/cfm_v2k_vf2 --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_decision_law.json",
-    "generated_at": "2026-11-26T19:27:24+00:00",
-    "git_commit": "6467db7ac03012e87201af5c2fa7389c963cad8c",
+    "behavior_hash": "19cb8a0cbcdc755b",
+    "command": "scripts/measure_decision_law.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --demo looking_glass/artifacts/demo_v2 --out docs/report_cards/experiments/encoder_decision_law.json",
+    "generated_at": "2026-11-27T00:56:59+00:00",
+    "git_commit": "6faa4ce5800e5ba0e75c72fa781df19b59b9d54d",
     "producer": "measure_decision_law.py"
   },
   "complete": true,
@@ -20,7 +20,7 @@
     "n": 1485,
     "n_levels": 4,
     "oracle_ceiling": 0.6404,
-    "seconds": 3.0,
+    "seconds": 2.9,
     "share_E": 0.29764309764309765,
     "share_destroyed": 0.2383838383838384,
     "share_random": 0.2585858585858586,
@@ -57,12 +57,12 @@
       "none_bucket_idx": 0,
       "note": "target_key is a lab marker (which arm randomized this event); the pre-registered risk is that the trunk learned it \u2014 recorded, not gated",
       "ok": true,
-      "seconds": 31.1,
+      "seconds": 26.9,
       "share_E_prime": 0.301010101010101,
       "share_E_stored": 0.29764309764309765
     },
     "check3_level_teeth": {
-      "abs_delta_inf": 313.2831299154934,
+      "abs_delta_inf": 313.2834909180665,
       "complete": true,
       "ok": true,
       "permutation": [
@@ -103,7 +103,7 @@
     "n_test": 74746,
     "n_train": 177017,
     "protocol": "v2 (DEC-595): randomized daily offer periods; reward = purchase on the offer day (arm_cells); per-level ridge T-learner fit on split-A periods, scored on split-B periods; uniform IPS p0=1/K; table arm under the same head/periods",
-    "seconds": 6.5
+    "seconds": 6.7
   },
   "decision_ope_v1_margin": {
     "E_ips": 152.93,
@@ -134,22 +134,22 @@
     "n_train": 1039,
     "protocol": "v1 port (DEC-585): last-logged email_send offer; as-of state; uniform IPS p0=1/K; standardized-ridge head (replaces legacy XGB \u2014 B-only simple-head doctrine); legacy channel arm RETIRED (demo_v2 randomizes offer only)",
     "random": 181.31,
-    "seconds": 0.3
+    "seconds": 0.4
   },
   "device": "cuda:0",
   "n_A": 3515,
   "n_B": 1485,
   "n_customers": 5000,
   "ope_products": {
-    "path": "looking_glass/artifacts/cfm_v2k_vf2",
-    "registry_sha256": "676e52359995983a",
+    "path": "looking_glass/artifacts/cfm_v2k_vf2_bank",
+    "registry_sha256": "919a932f1b657064",
     "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
   },
   "products": {
-    "path": "looking_glass/artifacts/cfm_v2k_vf2",
-    "registry_sha256": "676e52359995983a",
+    "path": "looking_glass/artifacts/cfm_v2k_vf2_bank",
+    "registry_sha256": "919a932f1b657064",
     "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
   },
-  "seconds": 146.4,
+  "seconds": 155.1,
   "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
 }
