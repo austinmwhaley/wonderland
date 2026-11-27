@@ -15159,3 +15159,17 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     now reflects the goal — the universal donor — not the 1-gram.
   - **MOVEMENT:** the record carries the universal donor records as the central records. The 1-gram
     records are secondary.
+
+- **DEC-761 (the retrospective — loop run 8).**
+  - **THE MACRO + MICRO STATE (understood):**
+    - Card: 23 rows PASS, 1 FAIL (B4.3), 0 UNKNOWN. Plan root 39/40. B+C consequence DONE (8/8 legs,
+      6/6 stages). S6 working=True. The record: the universal donor records as the central records
+      (sufficiency 0.978, transfer 0.425, robustness 0.804) + the 1-gram records as secondary (the M1
+      floor). Receipts: the certified bundle's + the patience-1 real-stream receipt — the card reads those.
+  - **THE FINDING (the record carries the universal donor records):** the record carries the universal
+    donor records as the central records — the sufficiency (U 0.978), the transfer (mean_E 0.425), the
+    robustness (coverage 0.804) — not the 1-gram records. The 1-gram records are secondary — the M1 floor.
+    The honest process: the record reflects the goal — the universal donor — not the 1-gram.
+  - **THE CLOSURE:** the retrospective is recorded honestly — the record carries the universal donor
+    records as the central records. The remaining honest gaps: G3 (the real-stream certification — the
+    operator's call) and G5 (B4.3 — the operator's call).
