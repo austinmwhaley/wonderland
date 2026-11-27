@@ -488,6 +488,7 @@
   "records": {
     "demo_v2.next_event.margin_vs_1gram": {
       "behavior_hash": "e1646612b29976c2",
+      "certified": false,
       "detail": "paired CI [-0.3236818358039911, -0.24169625049451904]",
       "direction": "lower",
       "milestone": "BEAT",
@@ -497,6 +498,7 @@
     },
     "demo_v2.next_event.margin_vs_1gram[d179]": {
       "behavior_hash": "19cb8a0cbcdc755b",
+      "certified": true,
       "detail": "paired CI [-0.284695225115499, -0.2050020726493912]",
       "direction": "lower",
       "milestone": "BEAT",
@@ -506,6 +508,7 @@
     },
     "demo_v2.next_event.margin_vs_1gram[encoder_only]": {
       "behavior_hash": "c9862643a2cebbe0",
+      "certified": false,
       "detail": "paired CI [-0.23834759478583056, -0.16834955497049242]",
       "direction": "lower",
       "milestone": "NEW",
@@ -515,6 +518,7 @@
     },
     "demo_v2.next_event.nll_enc": {
       "behavior_hash": "e1646612b29976c2",
+      "certified": false,
       "detail": "nll_base 1.423192 \u00b7 n_B 1500",
       "direction": "lower",
       "milestone": "BEAT",
@@ -524,6 +528,7 @@
     },
     "demo_v2.next_event.nll_enc[d179]": {
       "behavior_hash": "19cb8a0cbcdc755b",
+      "certified": true,
       "detail": "nll_base 1.423192 \u00b7 n_B 1500",
       "direction": "lower",
       "milestone": "BEAT",
@@ -533,6 +538,7 @@
     },
     "demo_v2.next_event.nll_enc[email_send]": {
       "behavior_hash": "e1646612b29976c2",
+      "certified": false,
       "detail": "per-class nll_enc on split B",
       "direction": "lower",
       "milestone": "BEAT",
@@ -542,6 +548,7 @@
     },
     "demo_v2.next_event.nll_enc[email_send][d179]": {
       "behavior_hash": "19cb8a0cbcdc755b",
+      "certified": true,
       "detail": "per-class nll_enc on split B",
       "direction": "lower",
       "milestone": "BEAT",
@@ -551,6 +558,7 @@
     },
     "demo_v2.next_event.nll_enc[encoder_only]": {
       "behavior_hash": "c9862643a2cebbe0",
+      "certified": false,
       "detail": "learned shape block only \u00b7 n_B 1500",
       "direction": "lower",
       "milestone": "NEW",
@@ -560,6 +568,7 @@
     },
     "demo_v2.next_event.nll_enc[purchase]": {
       "behavior_hash": "e1646612b29976c2",
+      "certified": false,
       "detail": "per-class nll_enc on split B",
       "direction": "lower",
       "milestone": "BEAT",
@@ -569,6 +578,7 @@
     },
     "demo_v2.next_event.nll_enc[purchase][d179]": {
       "behavior_hash": "19cb8a0cbcdc755b",
+      "certified": true,
       "detail": "per-class nll_enc on split B",
       "direction": "lower",
       "milestone": "BEAT",
@@ -578,6 +588,7 @@
     },
     "demo_v2.next_event.nll_enc[return]": {
       "behavior_hash": "0fccd9a89829f47d",
+      "certified": false,
       "detail": "per-class nll_enc on split B",
       "direction": "lower",
       "milestone": "NEW",
@@ -587,6 +598,7 @@
     },
     "demo_v2.next_event.nll_enc[search]": {
       "behavior_hash": "e1646612b29976c2",
+      "certified": false,
       "detail": "per-class nll_enc on split B",
       "direction": "lower",
       "milestone": "BEAT",
@@ -596,6 +608,7 @@
     },
     "demo_v2.next_event.nll_enc[search][d179]": {
       "behavior_hash": "19cb8a0cbcdc755b",
+      "certified": true,
       "detail": "per-class nll_enc on split B",
       "direction": "lower",
       "milestone": "NEW",
@@ -605,6 +618,7 @@
     },
     "demo_v2.next_event.nll_enc[view]": {
       "behavior_hash": "e1646612b29976c2",
+      "certified": false,
       "detail": "per-class nll_enc on split B",
       "direction": "lower",
       "milestone": "BEAT",
@@ -614,6 +628,7 @@
     },
     "demo_v2.next_event.nll_enc[view][d179]": {
       "behavior_hash": "19cb8a0cbcdc755b",
+      "certified": true,
       "detail": "per-class nll_enc on split B",
       "direction": "lower",
       "milestone": "BEAT",
@@ -623,6 +638,7 @@
     },
     "real_stream.next_event.margin_vs_1gram[d272]": {
       "behavior_hash": "19cb8a0cbcdc755b",
+      "certified": false,
       "detail": "paired CI [-0.0708477873747428, -0.036789341697152284]",
       "direction": "lower",
       "milestone": "BEAT",
@@ -632,6 +648,7 @@
     },
     "real_stream.next_event.margin_vs_1gram[encoder_only]": {
       "behavior_hash": "19cb8a0cbcdc755b",
+      "certified": false,
       "detail": "paired CI [-0.07271210153305153, -0.037093633287726364]",
       "direction": "lower",
       "milestone": "BEAT",
@@ -641,6 +658,7 @@
     },
     "real_stream.next_event.nll_enc[add_to_cart][d272]": {
       "behavior_hash": "19cb8a0cbcdc755b",
+      "certified": false,
       "detail": "per-class nll_enc on split B",
       "direction": "lower",
       "milestone": "BEAT",
@@ -650,6 +668,7 @@
     },
     "real_stream.next_event.nll_enc[customer_signup][d272]": {
       "behavior_hash": "19cb8a0cbcdc755b",
+      "certified": false,
       "detail": "per-class nll_enc on split B",
       "direction": "lower",
       "milestone": "BEAT",
@@ -659,6 +678,7 @@
     },
     "real_stream.next_event.nll_enc[d272]": {
       "behavior_hash": "19cb8a0cbcdc755b",
+      "certified": false,
       "detail": "nll_base 1.549500 \u00b7 n_B 1498",
       "direction": "lower",
       "milestone": "BEAT",
@@ -668,6 +688,7 @@
     },
     "real_stream.next_event.nll_enc[encoder_only]": {
       "behavior_hash": "19cb8a0cbcdc755b",
+      "certified": false,
       "detail": "learned state only \u00b7 n_B 1498",
       "direction": "lower",
       "milestone": "BEAT",
@@ -677,6 +698,7 @@
     },
     "real_stream.next_event.nll_enc[order_placed][d272]": {
       "behavior_hash": "19cb8a0cbcdc755b",
+      "certified": false,
       "detail": "per-class nll_enc on split B",
       "direction": "lower",
       "milestone": "BEAT",
@@ -686,6 +708,7 @@
     },
     "real_stream.next_event.nll_enc[order_returned][d272]": {
       "behavior_hash": "19cb8a0cbcdc755b",
+      "certified": false,
       "detail": "per-class nll_enc on split B",
       "direction": "lower",
       "milestone": "BEAT",
@@ -695,6 +718,7 @@
     },
     "real_stream.next_event.nll_enc[page_view][d272]": {
       "behavior_hash": "19cb8a0cbcdc755b",
+      "certified": false,
       "detail": "per-class nll_enc on split B",
       "direction": "lower",
       "milestone": "BEAT",
@@ -704,6 +728,7 @@
     },
     "real_stream.next_event.nll_enc[product_view][d272]": {
       "behavior_hash": "19cb8a0cbcdc755b",
+      "certified": false,
       "detail": "per-class nll_enc on split B",
       "direction": "lower",
       "milestone": "BEAT",
@@ -713,6 +738,7 @@
     },
     "real_stream.next_event.nll_enc[search][d272]": {
       "behavior_hash": "19cb8a0cbcdc755b",
+      "certified": false,
       "detail": "per-class nll_enc on split B",
       "direction": "lower",
       "milestone": "BEAT",

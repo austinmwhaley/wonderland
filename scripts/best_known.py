@@ -218,6 +218,10 @@ def main(argv: list[str] | None = None) -> int:
     if a.update and improved:
         now = datetime.now(timezone.utc).isoformat(timespec="seconds")
         for c, status in improved:
+            # DEC-745: the certified marker — the d179 records are the certified ones
+            # (the certified bundle); the untagged records are the 200-dim variant,
+            # which is not certifiable (DEC-685: a different artifact).
+            certified = "[d179]" in c["metric"]
             records[c["metric"]] = {
                 "value": c["value"],
                 "direction": c["direction"],
@@ -226,6 +230,7 @@ def main(argv: list[str] | None = None) -> int:
                 "behavior_hash": current,
                 "set_at": now,
                 "milestone": status,
+                "certified": certified,
             }
             history.append(
                 {

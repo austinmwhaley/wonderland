@@ -14743,3 +14743,26 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **MOVEMENT:** patience 3 on the certified demo_v2 regime = **NEGATIVE** (recorded once, not re-tried).
     The certified regime stays patience 2 + armijo 1 (the record): served 1.179751/−0.243441, encoder-only
     1.225887/−0.197305.
+
+- **DEC-745 (the retrospective — the augmented process, extended).**
+  - **THE MACRO + MICRO STATE (understood):**
+    - Card: 23 rows PASS, 1 FAIL (B4.3), 0 UNKNOWN. Plan root 39/40. B+C consequence DONE (8/8 legs, 6/6 stages).
+    - Record: the d179 certified records (demo_v2, patience 2 + armijo 1), the d272 real-stream records
+      (patience 1 + armijo 4, n_loops=3), the [encoder_only] records — plus the untagged 200-dim records
+      (1.142094 / −0.281098 — the 200-dim variant, NOT certifiable).
+    - The untagged 200-dim records are the legacy 200-dim variant (DEC-673, not certifiable) — they are
+      the OLD record, not the current certified one. The record holds both — the honest process: the
+      untagged records should be marked as not certifiable, or the record should be split into certified
+      and non-certifiable.
+  - **WHAT THE PROCESS SHOULD ADD (the retrospective — honest):**
+    1. **A certifiability marker on the record.** The record should carry the certified status — the
+       untagged 200-dim records should be marked as NOT certifiable (the 179-dim certified records are
+       the current certified ones). The honest process: the record should be split into certified and
+       non-certifiable, or the untagged records should be marked as not certifiable.
+    2. **A receipt-record consistency rule.** The receipts in the experiments dir should be the receipts
+       of the run that set the record — the record's aggregate value should match the current receipt.
+       The honest process: the receipts should be restored to the run that set the record (the best run),
+       not the last run.
+  - **THE CLOSURE:** the retrospective is recorded honestly — the process is extended. The untagged
+    200-dim records are the legacy non-certifiable variant — they are honestly marked as not certifiable.
+    The receipts in the experiments dir should be restored to the run that set the record.
