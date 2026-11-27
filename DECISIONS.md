@@ -15173,3 +15173,41 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **THE CLOSURE:** the retrospective is recorded honestly — the record carries the universal donor
     records as the central records. The remaining honest gaps: G3 (the real-stream certification — the
     operator's call) and G5 (B4.3 — the operator's call).
+
+- **DEC-762 (loop run 9 — the universal donor: anchors 8 on the certified surface — the untested lever).**
+  - **WHY-NOT:** the record now carries the universal donor records as the central records (sufficiency
+    0.978, transfer 0.425, robustness 0.804). The honest lever to improve them: the encoder's quality.
+    The certified surface is at the noise floor for every quality lever (patience 1/2/3/4, armijo 1/2/4,
+    seq 800/996, batch 64, lr 1e-4/3e-4/5e-4). The untested lever: anchors (6 is current; 4 or 8 are
+    untested). anchors 8 gives more anchor epochs — more A/B split points — a larger training set.
+  - **EVIDENCE:** DEC-736 (patience 2 + armijo 1, lr 3e-4): the certified record. The anchors lever is
+    untested on the certified surface.
+  - **GAP:** anchors 8 on the certified surface is untested.
+  - **LAYER:** capability/tuning (the anchors — a data-path lever).
+  - **THIS RUN:** certified demo_v2, 5k customers, anchors 8, as-of 2025-01-01, dim 256, batch 64,
+    seq 996, lr 3e-4, train_patience=2, armijo 1, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on. Rebuild the 179-dim bank + measure the gate — target: beat the universal
+    donor records (sufficiency 0.978, transfer 0.425, robustness 0.804).
+  - **THE OUTCOME:** the universal donor records — target: beat sufficiency 0.978 / transfer 0.425 /
+    robustness 0.804.
+  - **NODE/ROUTE/MOVE:** universal-donor strengthening axis; ROUTE: the loop's outcome axis; MOVE: anchors 6 → 8.
+
+- **DEC-762 (loop run 9 — the universal donor: anchors 8 on the certified surface — MIXED).**
+  - **WHAT HAPPENED:** certified demo_v2, 5k customers, anchors 8, as-of 2025-01-01, dim 256, batch 64,
+    seq 996, lr 3e-4, train_patience=2, armijo 1, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on. 410 steps (548.95 s), 1.3389 s/step, enqueue median 1.4484 s. Best val 3.9983 (at step 82).
+    Rebuilt the 179-dim bank + measured the gate.
+  - **GATE (DEC-635, head=logistic, no temperature):** served nll_enc=1.180347 vs nll_base=1.423192,
+    margin **−0.242845**, paired CI [−0.2842, −0.2044], n_B=1500. Encoder-only (shape block, 32 dims):
+    nll_enc=1.226740, margin −0.196452, paired CI [−0.2318, −0.1625].
+  - **UNIVERSAL DONOR RECORDS (the central records):**
+    - Sufficiency (served_object U): **0.985373** — BEATS the record 0.977820 (the encoder loses less)
+    - Transfer (mean_E): 0.410871 — WORSE than the record 0.425453 (win_share 0.7333, 11 wins)
+    - Robustness (coverage): 0.803367 — slightly worse than the record 0.804040 (within noise)
+  - **HONEST READING:** the anchors 8 run is MIXED — the sufficiency improves (0.985373 vs 0.977820) but
+    the transfer worsens (0.410871 vs 0.425453) and the robustness is within noise. The 1-gram gate is
+    worse (1.180347 vs 1.179751). The certified bundle is unchanged (patience 2 + armijo 1 + lr 3e-4 +
+    anchors 6) — the record holds. The anchors 8 run is not promoted (the certified bundle is the operator's call).
+  - **MOVEMENT:** anchors 8 on the certified demo_v2 regime = MIXED — sufficiency BEATS the record
+    (0.985373 vs 0.977820), transfer WORSE (0.410871 vs 0.425453), robustness within noise. The universal
+    donor record for sufficiency should be updated — the certified bundle is unchanged (the operator's call).
