@@ -1,15 +1,15 @@
 {
   "_meta": {
     "behavior_hash": "19cb8a0cbcdc755b",
-    "command": "scripts/measure_decision_law.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --demo looking_glass/artifacts/demo_v2 --out docs/report_cards/experiments/encoder_decision_law.json",
-    "generated_at": "2026-11-27T00:56:59+00:00",
-    "git_commit": "6faa4ce5800e5ba0e75c72fa781df19b59b9d54d",
+    "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_decision_law.py --products looking_glass/artifacts/cfm_v2k_vf2 --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_decision_law.json",
+    "generated_at": "2026-11-27T15:58:59+00:00",
+    "git_commit": "5db9b022ef2e4726d271eacdba3f2466439deb2b",
     "producer": "measure_decision_law.py"
   },
   "complete": true,
   "decision_dose": {
-    "ci_hi": 0.08484848484848485,
-    "ci_lo": 0.024242424242424242,
+    "ci_hi": 0.11786195286195278,
+    "ci_lo": 0.05858585858585859,
     "complete": true,
     "levels": [
       0,
@@ -20,9 +20,9 @@
     "n": 1485,
     "n_levels": 4,
     "oracle_ceiling": 0.6404,
-    "seconds": 2.9,
-    "share_E": 0.29764309764309765,
-    "share_destroyed": 0.2383838383838384,
+    "seconds": 3.1,
+    "share_E": 0.33265993265993266,
+    "share_destroyed": 0.24511784511784512,
     "share_random": 0.2585858585858586,
     "share_table": 0.24377104377104378,
     "table_columns": 41,
@@ -31,25 +31,25 @@
   "decision_invariance": {
     "check1_cutoff_band": {
       "band_E": 0.015569581650197506,
-      "band_S": 6.199199447110004e-07,
+      "band_S": 6.021305694048351e-07,
       "close_at": 1735689600.0,
       "device": "cuda:0",
-      "max_delta_E": 0.062469482421875,
-      "max_delta_S": 0.0013115108013153076,
+      "max_delta_E": 0.04859161376953125,
+      "max_delta_S": 0.0011494755744934082,
       "n": 5000,
       "n_customers_gapped": 5000,
       "ok": false,
       "p1_p2_bit_identical": false,
       "p3_allow_E": 0.062278326600790024,
-      "p3_allow_S": 2.4796797788440017e-06,
-      "p3_max_delta_E": 0.0624847412109375,
-      "p3_max_delta_S": 0.001311570405960083,
-      "teeth_faded": 0.0013115108013153076,
+      "p3_allow_S": 2.4085222776193405e-06,
+      "p3_max_delta_E": 0.009654998779296875,
+      "p3_max_delta_S": 0.00018838047981262207,
+      "teeth_faded": 0.0011494755744934082,
       "teeth_ok": true,
-      "teeth_raw": 0.8501542806625366,
+      "teeth_raw": 0.8445702791213989,
       "ulp": 1.1920928955078125e-07,
       "ulp_cover": 4,
-      "why": "P1/P2 bit-identical=False; P1 vs stored S 1.312e-03 (band 6.199e-07) / E 6.247e-02 (band 1.557e-02); P3 (eager) S 1.312e-03 / E 6.248e-02 (<= 4x band); teeth faded 1.312e-03 < raw 8.502e-01 over 5000 gapped customers; close_at 1735689600.0"
+      "why": "P1/P2 bit-identical=False; P1 vs stored S 1.149e-03 (band 6.021e-07) / E 4.859e-02 (band 1.557e-02); P3 (eager) S 1.884e-04 / E 9.655e-03 (<= 4x band); teeth faded 1.149e-03 < raw 8.446e-01 over 5000 gapped customers; close_at 1735689600.0"
     },
     "check2_marker_invariance": {
       "complete": true,
@@ -57,12 +57,12 @@
       "none_bucket_idx": 0,
       "note": "target_key is a lab marker (which arm randomized this event); the pre-registered risk is that the trunk learned it \u2014 recorded, not gated",
       "ok": true,
-      "seconds": 26.9,
-      "share_E_prime": 0.301010101010101,
-      "share_E_stored": 0.29764309764309765
+      "seconds": 31.2,
+      "share_E_prime": 0.3393939393939394,
+      "share_E_stored": 0.33265993265993266
     },
     "check3_level_teeth": {
-      "abs_delta_inf": 313.2834909180665,
+      "abs_delta_inf": 297.8505405346806,
       "complete": true,
       "ok": true,
       "permutation": [
@@ -77,13 +77,13 @@
     "complete": true
   },
   "decision_ope": {
-    "E_ips": 0.1595,
+    "E_ips": 0.1684,
     "T_ips": 0.1517,
-    "accE": 0.298,
+    "accE": 0.338,
     "accT": 0.247,
     "complete": true,
-    "diff": 0.0077,
-    "hi": 0.0143,
+    "diff": 0.0166,
+    "hi": 0.0234,
     "ips_audit": "uniform p0=1/K; the randomized offer level is the treatment and the same-day purchase is the reward (the lab's identified arm-cell definition); periods are the offer days, not customers",
     "level_frequencies": {
       "0": 0.2515,
@@ -97,13 +97,13 @@
       2,
       3
     ],
-    "lo": 0.0014,
+    "lo": 0.0105,
     "n_excluded": 0,
     "n_pop": 1485,
     "n_test": 74746,
     "n_train": 177017,
     "protocol": "v2 (DEC-595): randomized daily offer periods; reward = purchase on the offer day (arm_cells); per-level ridge T-learner fit on split-A periods, scored on split-B periods; uniform IPS p0=1/K; table arm under the same head/periods",
-    "seconds": 6.7
+    "seconds": 6.8
   },
   "decision_ope_v1_margin": {
     "E_ips": 152.93,
@@ -141,15 +141,15 @@
   "n_B": 1485,
   "n_customers": 5000,
   "ope_products": {
-    "path": "looking_glass/artifacts/cfm_v2k_vf2_bank",
-    "registry_sha256": "919a932f1b657064",
-    "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
+    "path": "looking_glass/artifacts/cfm_v2k_vf2",
+    "registry_sha256": "b02c0c067472dc3f",
+    "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
   },
   "products": {
-    "path": "looking_glass/artifacts/cfm_v2k_vf2_bank",
-    "registry_sha256": "919a932f1b657064",
-    "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
+    "path": "looking_glass/artifacts/cfm_v2k_vf2",
+    "registry_sha256": "b02c0c067472dc3f",
+    "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
   },
-  "seconds": 155.1,
-  "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
+  "seconds": 152.7,
+  "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
 }

@@ -1,15 +1,15 @@
 {
   "_meta": {
-    "behavior_hash": "92f0f8eebfbfb398",
-    "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_runtime.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/runtime.json",
-    "generated_at": "2026-11-26T19:28:59+00:00",
-    "git_commit": "6467db7ac03012e87201af5c2fa7389c963cad8c",
+    "behavior_hash": "19cb8a0cbcdc755b",
+    "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_runtime.py --products looking_glass/artifacts/cfm_v2k_vf2_cert --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/runtime.json",
+    "generated_at": "2026-11-27T16:00:17+00:00",
+    "git_commit": "5db9b022ef2e4726d271eacdba3f2466439deb2b",
     "producer": "measure_runtime.py"
   },
   "artifact_load_s": 0.02,
   "artifact_save_s": 0.02,
   "close_seconds": 0.01,
-  "cold_seconds": 17.56,
+  "cold_seconds": 6.45,
   "complete": true,
   "data": "/tmp/opencode/t0_loop/ref_v3b_6k",
   "device": "cpu",
@@ -24,7 +24,7 @@
     "n_absorbed": 0,
     "n_embeddings": 5000,
     "n_idle": 5000,
-    "wall_seconds": 3.45
+    "wall_seconds": 1.15
   },
   "load_artifact_s": 0.17,
   "load_data_s": 0.26,
@@ -34,15 +34,15 @@
   "n": 5000,
   "n_entities": 600,
   "n_expected": 5000,
-  "peak_rss_mb": 3378.6,
+  "peak_rss_mb": 3323.8,
   "products": {
-    "path": "looking_glass/artifacts/cfm_v2k_vf2_bank",
-    "registry_sha256": "919a932f1b657064",
-    "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
+    "path": "looking_glass/artifacts/cfm_v2k_vf2_cert",
+    "registry_sha256": "32a0a3de882e65ac",
+    "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
   },
-  "rows_per_s": 137.9,
-  "rss_mb_at_load": 558.4,
-  "seconds": 61.0,
+  "rows_per_s": 142.1,
+  "rss_mb_at_load": 558.6,
+  "seconds": 48.8,
   "slice_cap_gb": 32.0,
   "state_dims": {
     "forecast": 835,
@@ -54,6 +54,6 @@
   "state_forward_cold_s": 5.36,
   "state_forward_warm_s": 0.316,
   "state_rows_per_s": 1896.6,
-  "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899",
-  "warm_seconds": 32.63
+  "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899",
+  "warm_seconds": 31.67
 }

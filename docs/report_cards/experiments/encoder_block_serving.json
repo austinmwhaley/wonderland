@@ -1,77 +1,77 @@
 {
   "_meta": {
-    "behavior_hash": "92f0f8eebfbfb398",
+    "behavior_hash": "19cb8a0cbcdc755b",
     "command": "measure_block_serving.py --products looking_glass/artifacts/cfm_v2k_vf2_port --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_block_serving.json",
-    "generated_at": "2026-11-26T19:30:06+00:00",
-    "git_commit": "6467db7ac03012e87201af5c2fa7389c963cad8c",
+    "generated_at": "2026-11-27T16:01:26+00:00",
+    "git_commit": "5db9b022ef2e4726d271eacdba3f2466439deb2b",
     "producer": "measure_block_serving.py"
   },
   "arms": {
     "block_equal_variance": {
       "dim": 346,
-      "future_geometry": 0.18354,
+      "future_geometry": 0.181277,
       "future_geometry_n": 1485,
       "future_geometry_pairs": 1101870,
       "n": 1485,
-      "persona_geometry": 0.263585,
+      "persona_geometry": 0.271181,
       "persona_geometry_n": 1485,
       "persona_geometry_pairs": 1101870,
-      "segment_ari": -0.001181
+      "segment_ari": -0.000933
     },
     "counter_tile_128": {
       "dim": 128,
-      "future_geometry": 0.170045,
+      "future_geometry": 0.167797,
       "future_geometry_n": 1485,
       "future_geometry_pairs": 1101870,
       "n": 1485,
-      "persona_geometry": 0.193171,
+      "persona_geometry": 0.220316,
       "persona_geometry_n": 1485,
       "persona_geometry_pairs": 1101870,
-      "segment_ari": -0.000469
+      "segment_ari": -0.000406
     },
     "counter_tile_39": {
       "dim": 39,
-      "future_geometry": 0.175516,
+      "future_geometry": 0.174845,
       "future_geometry_n": 1485,
       "future_geometry_pairs": 1101870,
       "n": 1485,
-      "persona_geometry": 0.196481,
+      "persona_geometry": 0.227552,
       "persona_geometry_n": 1485,
       "persona_geometry_pairs": 1101870,
-      "segment_ari": -0.000134
+      "segment_ari": -0.000725
     },
     "equal_128": {
       "dim": 256,
-      "future_geometry": 0.157752,
+      "future_geometry": 0.154035,
       "future_geometry_n": 1485,
       "future_geometry_pairs": 1101870,
       "n": 1485,
-      "persona_geometry": 0.199484,
+      "persona_geometry": 0.212608,
       "persona_geometry_n": 1485,
       "persona_geometry_pairs": 1101870,
-      "segment_ari": -0.000751
+      "segment_ari": -0.001166
     },
     "equal_39": {
       "dim": 78,
-      "future_geometry": 0.179185,
+      "future_geometry": 0.175658,
       "future_geometry_n": 1485,
       "future_geometry_pairs": 1101870,
       "n": 1485,
-      "persona_geometry": 0.263884,
+      "persona_geometry": 0.270213,
       "persona_geometry_n": 1485,
       "persona_geometry_pairs": 1101870,
-      "segment_ari": -0.001164
+      "segment_ari": -0.001234
     },
     "exact_counter": {
       "dim": 39,
-      "future_geometry": 0.175516,
+      "future_geometry": 0.174845,
       "future_geometry_n": 1485,
       "future_geometry_pairs": 1101870,
       "n": 1485,
-      "persona_geometry": 0.196481,
+      "persona_geometry": 0.227552,
       "persona_geometry_n": 1485,
       "persona_geometry_pairs": 1101870,
-      "segment_ari": -0.000134
+      "segment_ari": -0.000725
     },
     "path_a": {
       "dim": 41,
@@ -86,36 +86,36 @@
     },
     "served": {
       "dim": 307,
-      "future_geometry": 0.176997,
+      "future_geometry": 0.176579,
       "future_geometry_n": 1485,
       "future_geometry_pairs": 1101870,
       "n": 1485,
-      "persona_geometry": 0.267182,
+      "persona_geometry": 0.272687,
       "persona_geometry_n": 1485,
       "persona_geometry_pairs": 1101870,
-      "segment_ari": -0.001306
+      "segment_ari": -0.001325
     },
     "shape_pca_128": {
       "dim": 128,
-      "future_geometry": 0.069864,
+      "future_geometry": 0.070772,
       "future_geometry_n": 1485,
       "future_geometry_pairs": 1101870,
       "n": 1485,
-      "persona_geometry": 0.114579,
+      "persona_geometry": 0.114845,
       "persona_geometry_n": 1485,
       "persona_geometry_pairs": 1101870,
-      "segment_ari": 0.005885
+      "segment_ari": -1.6e-05
     },
     "shape_pca_39": {
       "dim": 39,
-      "future_geometry": 0.130036,
+      "future_geometry": 0.129834,
       "future_geometry_n": 1485,
       "future_geometry_pairs": 1101870,
       "n": 1485,
-      "persona_geometry": 0.239759,
+      "persona_geometry": 0.236518,
       "persona_geometry_n": 1485,
       "persona_geometry_pairs": 1101870,
-      "segment_ari": 0.000435
+      "segment_ari": 0.436506
     }
   },
   "comparator": "PATH A wide table",
@@ -125,47 +125,47 @@
     "arms": {
       "counter_tile_128": {
         "dim": 128,
-        "future_geometry": 0.170045,
+        "future_geometry": 0.167797,
         "future_geometry_n": 1485,
         "future_geometry_pairs": 1101870,
         "n": 1485,
-        "persona_geometry": 0.193171,
+        "persona_geometry": 0.220316,
         "persona_geometry_n": 1485,
         "persona_geometry_pairs": 1101870,
-        "segment_ari": -0.000469
+        "segment_ari": -0.000406
       },
       "counter_tile_39": {
         "dim": 39,
-        "future_geometry": 0.175516,
+        "future_geometry": 0.174845,
         "future_geometry_n": 1485,
         "future_geometry_pairs": 1101870,
         "n": 1485,
-        "persona_geometry": 0.196481,
+        "persona_geometry": 0.227552,
         "persona_geometry_n": 1485,
         "persona_geometry_pairs": 1101870,
-        "segment_ari": -0.000134
+        "segment_ari": -0.000725
       },
       "equal_128": {
         "dim": 256,
-        "future_geometry": 0.157752,
+        "future_geometry": 0.154035,
         "future_geometry_n": 1485,
         "future_geometry_pairs": 1101870,
         "n": 1485,
-        "persona_geometry": 0.199484,
+        "persona_geometry": 0.212608,
         "persona_geometry_n": 1485,
         "persona_geometry_pairs": 1101870,
-        "segment_ari": -0.000751
+        "segment_ari": -0.001166
       },
       "equal_39": {
         "dim": 78,
-        "future_geometry": 0.179185,
+        "future_geometry": 0.175658,
         "future_geometry_n": 1485,
         "future_geometry_pairs": 1101870,
         "n": 1485,
-        "persona_geometry": 0.263884,
+        "persona_geometry": 0.270213,
         "persona_geometry_n": 1485,
         "persona_geometry_pairs": 1101870,
-        "segment_ari": -0.001164
+        "segment_ari": -0.001234
       },
       "path_a": {
         "dim": 41,
@@ -180,36 +180,36 @@
       },
       "served": {
         "dim": 307,
-        "future_geometry": 0.176997,
+        "future_geometry": 0.176579,
         "future_geometry_n": 1485,
         "future_geometry_pairs": 1101870,
         "n": 1485,
-        "persona_geometry": 0.267182,
+        "persona_geometry": 0.272687,
         "persona_geometry_n": 1485,
         "persona_geometry_pairs": 1101870,
-        "segment_ari": -0.001306
+        "segment_ari": -0.001325
       },
       "shape_pca_128": {
         "dim": 128,
-        "future_geometry": 0.069864,
+        "future_geometry": 0.070772,
         "future_geometry_n": 1485,
         "future_geometry_pairs": 1101870,
         "n": 1485,
-        "persona_geometry": 0.114579,
+        "persona_geometry": 0.114845,
         "persona_geometry_n": 1485,
         "persona_geometry_pairs": 1101870,
-        "segment_ari": 0.005885
+        "segment_ari": -1.6e-05
       },
       "shape_pca_39": {
         "dim": 39,
-        "future_geometry": 0.130036,
+        "future_geometry": 0.129834,
         "future_geometry_n": 1485,
         "future_geometry_pairs": 1101870,
         "n": 1485,
-        "persona_geometry": 0.239759,
+        "persona_geometry": 0.236518,
         "persona_geometry_n": 1485,
         "persona_geometry_pairs": 1101870,
-        "segment_ari": 0.000435
+        "segment_ari": 0.436506
       }
     },
     "complete": true,
@@ -220,15 +220,15 @@
   "linear_access": {
     "arms": {
       "equal_128": {
-        "mean_r2": 0.447683,
+        "mean_r2": 0.45741,
         "n_fields": 11
       },
       "equal_39": {
-        "mean_r2": 0.448471,
+        "mean_r2": 0.458753,
         "n_fields": 11
       },
       "exact_counter": {
-        "mean_r2": 0.40579,
+        "mean_r2": 0.413894,
         "n_fields": 11
       },
       "path_a": {
@@ -236,27 +236,27 @@
         "n_fields": 11
       },
       "served": {
-        "mean_r2": 0.459995,
+        "mean_r2": 0.453528,
         "n_fields": 11
       }
     },
     "complete": true,
     "protocol": "standardized RidgeCV fit on A, R2 scored on B, mean over the lab's persona+future numeric fields; served within 0.01 R2 of PATH A is non-inferiority",
-    "served_minus_path_a": 0.047409
+    "served_minus_path_a": 0.040942
   },
   "n_fit_A": 3515,
   "n_score_B": 1485,
   "products": {
     "path": "looking_glass/artifacts/cfm_v2k_vf2_port",
-    "registry_sha256": "070789564a52b578",
-    "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
+    "registry_sha256": "c4361414149bc714",
+    "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
   },
-  "seconds": 8.3,
+  "seconds": 8.4,
   "sensitivity_counter_weight": {
-    "0.5": 0.263585,
-    "1.0": 0.263585,
-    "2.0": 0.263585,
-    "4.0": 0.263585
+    "0.5": 0.271181,
+    "1.0": 0.271181,
+    "2.0": 0.271181,
+    "4.0": 0.271181
   },
   "serving_rule": "per-block z-score on A; each block scaled by 1/sqrt(dim) so its TOTAL variance is 1; concatenated; scored on B; no B fit, no metric tuning"
 }

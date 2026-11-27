@@ -1,22 +1,22 @@
 {
   "E_dim": 128,
   "_meta": {
-    "behavior_hash": "92f0f8eebfbfb398",
-    "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_b_props.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_b_props.json",
-    "generated_at": "2026-11-26T19:22:58+00:00",
-    "git_commit": "6467db7ac03012e87201af5c2fa7389c963cad8c",
+    "behavior_hash": "19cb8a0cbcdc755b",
+    "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_b_props.py --products looking_glass/artifacts/cfm_v2k_vf2_cert --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_b_props.json",
+    "generated_at": "2026-11-27T15:54:34+00:00",
+    "git_commit": "5db9b022ef2e4726d271eacdba3f2466439deb2b",
     "producer": "measure_b_props.py"
   },
   "access_ridge_E": -1.1936,
   "access_ridge_table": 0.3855,
   "artifact_hash": "d7d190e10924",
   "calibration": {
-    "acc": 0.35824915824915826,
+    "acc": 0.37104377104377106,
     "as_of_epoch": 1735689600.0,
     "complete": true,
     "device": "cuda:0",
-    "ece_next_event": 0.030218110321346754,
-    "ece_next_event_raw": 0.11194341187725967,
+    "ece_next_event": 0.018035483440566127,
+    "ece_next_event_raw": 0.11266980317706615,
     "n_calib_A": 3515,
     "n_next": 1485,
     "n_oov": 0,
@@ -28,33 +28,33 @@
       "n": 0
     },
     "protocol": "v2 (DEC-593): one temperature fit on split A; logits/T on split B",
-    "seconds": 79.5,
-    "temperature": 0.539401,
-    "why": "multiclass ECE (10 equal-width max-confidence bins) of the shipped head_next; one temperature T=0.5394 fit on split A (n_calib_A=3515) by NLL, applied as logits/T on split B; the primary ece_next_event is the calibrated value, ece_next_event_raw=0.111943 is recorded; population=1485 split-B customers, 1485 with a next full-stream event; in-window <= as_of+30d; OOD recorded (no OOD bar); OOV -> n_et bucket; DEC-593 protocol v2"
+    "seconds": 31.2,
+    "temperature": 0.516912,
+    "why": "multiclass ECE (10 equal-width max-confidence bins) of the shipped head_next; one temperature T=0.5169 fit on split A (n_calib_A=3515) by NLL, applied as logits/T on split B; the primary ece_next_event is the calibrated value, ece_next_event_raw=0.112670 is recorded; population=1485 split-B customers, 1485 with a next full-stream event; in-window <= as_of+30d; OOD recorded (no OOD bar); OOV -> n_et bucket; DEC-593 protocol v2"
   },
   "complete": true,
   "ece_next_event": 0.0482,
   "eff_rank_participation": 2.4,
   "identity": {
     "as_of": "2025-01-01",
-    "checkpoint_sha256": "33f9b8034c677a8e",
+    "checkpoint_sha256": "310c1b5c41c53e90",
     "complete": true,
-    "config_sha256": "4f368093a2fa737c",
+    "config_sha256": "aaafb7e498b714b2",
     "data_signature": "3543c711bc98",
     "n_customers": 5000,
     "present": true,
-    "registry_sha256": "919a932f1b657064",
+    "registry_sha256": "32a0a3de882e65ac",
     "seconds": 0.0,
-    "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899",
-    "why": "served tag 0.11.1r490760-b64d256e3lr4e-05o4c3b5899 resolves to exactly one registry next to the products; config sha over canonical JSON (resolved + overrides); checkpoint present (filename tag == registry tag)"
+    "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899",
+    "why": "served tag 0.11.0r490759-b64d256e3lr1e-04o4c3b5899 resolves to exactly one registry next to the products; config sha over canonical JSON (resolved + overrides); checkpoint present (filename tag == registry tag)"
   },
   "mass_additivity_error": 0.0,
   "products": {
-    "path": "looking_glass/artifacts/cfm_v2k_vf2_bank",
-    "registry_sha256": "919a932f1b657064",
-    "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
+    "path": "looking_glass/artifacts/cfm_v2k_vf2_cert",
+    "registry_sha256": "32a0a3de882e65ac",
+    "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
   },
   "runtime_seed0_val": 29.234517574310303,
-  "seconds": 81.3,
-  "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
+  "seconds": 33.0,
+  "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
 }

@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "behavior_hash": "92f0f8eebfbfb398",
-    "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_bc_bank.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --demo looking_glass/artifacts/demo_v2 --legs supervised,unsupervised,rl,simulator --out-dir /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments",
-    "generated_at": "2026-11-26T19:21:34+00:00",
-    "git_commit": "6467db7ac03012e87201af5c2fa7389c963cad8c",
+    "behavior_hash": "19cb8a0cbcdc755b",
+    "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_bc_bank.py --products looking_glass/artifacts/cfm_v2k_vf2_cert --demo looking_glass/artifacts/demo_v2 --legs supervised,unsupervised,rl,simulator --out-dir /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments",
+    "generated_at": "2026-11-27T15:53:58+00:00",
+    "git_commit": "5db9b022ef2e4726d271eacdba3f2466439deb2b",
     "producer": "measure_bc_bank.py"
   },
   "arms": {
@@ -21,26 +21,26 @@
     "brain": {
       "tasks": [
         {
-          "brain": 0.317904,
-          "ci_hi": 0.000503,
-          "ci_lo": 0.000117,
+          "brain": 0.316836,
+          "ci_hi": 0.000477,
+          "ci_lo": 9.9e-05,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.053985,
+          "destroyed": -0.051318,
           "metric": "R2 on the identified (customer x offer level) purchase rate (4 levels: [0, 1, 2, 3])",
           "n": 5000,
           "name": "dose_response_curve",
           "pathA": 0.303941,
-          "random": -0.060618
+          "random": -0.052501
         },
         {
-          "brain": 0.329966,
-          "ci_hi": 0.118519,
-          "ci_lo": 0.057912,
+          "brain": 0.344108,
+          "ci_hi": 0.133333,
+          "ci_lo": 0.070707,
           "comparator": "PATH A (GBM incumbent)",
           "controls_unreadable": [],
-          "destroyed": 0.276094,
+          "destroyed": 0.260606,
           "metric": "share of customers whose declared offer optimum is the argmax of the level-conditional recovered response surface (one DEC-407 ridge head per identified level, fit on A cells, querying the donor at each action; ties -> lowest level; protocol v2, DEC-559/560)",
           "n": 1485,
           "name": "argmax_optimum",
@@ -52,26 +52,26 @@
     "brain_ledger": {
       "tasks": [
         {
-          "brain": 0.317699,
-          "ci_hi": 0.000501,
-          "ci_lo": 0.000112,
+          "brain": 0.317007,
+          "ci_hi": 0.000482,
+          "ci_lo": 0.000103,
           "comparator": "PATH A (GBM incumbent)",
           "controls_substituted": null,
           "controls_unreadable": [],
-          "destroyed": -0.057007,
+          "destroyed": -0.056535,
           "metric": "R2 on the identified (customer x offer level) purchase rate (4 levels: [0, 1, 2, 3])",
           "n": 5000,
           "name": "dose_response_curve",
           "pathA": 0.303941,
-          "random": -0.038729
+          "random": -0.035213
         },
         {
-          "brain": 0.322559,
-          "ci_hi": 0.112458,
-          "ci_lo": 0.049832,
+          "brain": 0.333333,
+          "ci_hi": 0.121212,
+          "ci_lo": 0.059933,
           "comparator": "PATH A (GBM incumbent)",
           "controls_unreadable": [],
-          "destroyed": 0.245791,
+          "destroyed": 0.243771,
           "metric": "share of customers whose declared offer optimum is the argmax of the level-conditional recovered response surface (one DEC-407 ridge head per identified level, fit on A cells, querying the donor at each action; ties -> lowest level; protocol v2, DEC-559/560)",
           "n": 1485,
           "name": "argmax_optimum",
@@ -102,9 +102,9 @@
     "source": "looking_glass/artifacts/demo_v2/path_a/path_a_wide_table.parquet"
   },
   "products": {
-    "path": "looking_glass/artifacts/cfm_v2k_vf2_bank",
-    "registry_sha256": "919a932f1b657064",
-    "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
+    "path": "looking_glass/artifacts/cfm_v2k_vf2_cert",
+    "registry_sha256": "32a0a3de882e65ac",
+    "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
   },
   "protocol": "bank v2 (DEC-598): canonical leg on the served block bank",
   "splits": {

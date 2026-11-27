@@ -93,7 +93,7 @@ def _table_dim(products: Path, table: str) -> int:
 
     con = duckdb.connect(str(Path(products) / "cfm_products.duckdb"), read_only=True)
     try:
-        row = con.execute(f"select len({table.split('.')[-1]}) from {table} limit 1").fetchone()
+        row = con.execute(f"select len(embedding) from {table} limit 1").fetchone()
     finally:
         con.close()
     if not row:

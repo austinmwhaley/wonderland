@@ -1,22 +1,22 @@
 {
   "_meta": {
-    "behavior_hash": "92f0f8eebfbfb398",
+    "behavior_hash": "19cb8a0cbcdc755b",
     "command": "measure_served_object.py --products looking_glass/artifacts/cfm_v2k_vf2 --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_served_object.json",
-    "generated_at": "2026-11-26T19:29:50+00:00",
-    "git_commit": "6467db7ac03012e87201af5c2fa7389c963cad8c",
+    "generated_at": "2026-11-27T16:01:10+00:00",
+    "git_commit": "5db9b022ef2e4726d271eacdba3f2466439deb2b",
     "producer": "measure_served_object.py"
   },
   "arms": {
     "exact_counter": {
       "dim": 39,
-      "future_geometry": 0.175517,
+      "future_geometry": 0.174845,
       "future_geometry_n": 1485,
       "future_geometry_pairs": 1101870,
       "n": 1485,
-      "persona_geometry": 0.196482,
+      "persona_geometry": 0.227552,
       "persona_geometry_n": 1485,
       "persona_geometry_pairs": 1101870,
-      "segment_ari": -0.000134
+      "segment_ari": -0.000725
     },
     "ledger_full": {
       "dim": 595,
@@ -152,14 +152,14 @@
     },
     "shape_served": {
       "dim": 272,
-      "future_geometry": 0.110826,
+      "future_geometry": 0.10956,
       "future_geometry_n": 1485,
       "future_geometry_pairs": 1101870,
       "n": 1485,
-      "persona_geometry": 0.092774,
+      "persona_geometry": 0.120402,
       "persona_geometry_n": 1485,
       "persona_geometry_pairs": 1101870,
-      "segment_ari": -0.001128
+      "segment_ari": -0.000842
     }
   },
   "complete": true,
@@ -181,7 +181,7 @@
   "linear_access": {
     "arms": {
       "exact_counter": {
-        "mean_r2": 0.405791,
+        "mean_r2": 0.413894,
         "n_fields": 11
       },
       "ledger_full": {
@@ -233,7 +233,7 @@
         "n_fields": 11
       },
       "shape_served": {
-        "mean_r2": 0.486528,
+        "mean_r2": 0.493426,
         "n_fields": 11
       }
     },
@@ -244,15 +244,15 @@
   "n_score_B": 1485,
   "products": {
     "path": "looking_glass/artifacts/cfm_v2k_vf2",
-    "registry_sha256": "676e52359995983a",
-    "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
+    "registry_sha256": "b02c0c067472dc3f",
+    "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
   },
   "reference_arms": [
     "exact_counter",
     "shape_served",
     "path_a"
   ],
-  "seconds": 20.8,
+  "seconds": 21.9,
   "validation": {
     "future_fields": [
       "x0",

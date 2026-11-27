@@ -1,9 +1,9 @@
 {
   "_meta": {
     "behavior_hash": "19cb8a0cbcdc755b",
-    "command": "measure_encoder_win.py --products /tmp/opencode/certified_p2_bank --demo looking_glass/artifacts/demo_v2 --head logistic --out /tmp/opencode/certified_p2_win.json",
-    "generated_at": "2026-11-27T13:42:06+00:00",
-    "git_commit": "c751aaebfa5111982f6b2b69e1418a128d1ed542",
+    "command": "measure_encoder_win.py --products looking_glass/artifacts/cfm_v2k_vf2_cert --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_win.json --head logistic",
+    "generated_at": "2026-11-27T16:01:30+00:00",
+    "git_commit": "5db9b022ef2e4726d271eacdba3f2466439deb2b",
     "producer": "measure_encoder_win.py"
   },
   "complete": true,
@@ -76,10 +76,10 @@
     "served_embeddings": 5000
   },
   "products": {
-    "path": "/tmp/opencode/certified_p2_bank",
-    "registry_sha256": "3ff7ecebee4e4804",
+    "path": "looking_glass/artifacts/cfm_v2k_vf2_cert",
+    "registry_sha256": "32a0a3de882e65ac",
     "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
   },
   "protocol": "DEC-635: the multinomial logistic head (the adopted consumer, DEC-649) on the frozen bank embedding must beat the pooled 1-gram baseline on the customer event stream. The head is fit on split A (70% of customers) and scored on split B, with the head's own categorical likelihood (no post-hoc temperature); the paired bootstrap CI (2000 resamples) of (nll_enc - nll_base) must exclude 0. The outcome: the encoder is a foundation, not a green receipt.",
-  "seconds": 5.5
+  "seconds": 2.7
 }

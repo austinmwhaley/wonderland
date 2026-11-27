@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "behavior_hash": "92f0f8eebfbfb398",
+    "behavior_hash": "19cb8a0cbcdc755b",
     "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_robustness_law.py --products looking_glass/artifacts/cfm_v2k_vf2 --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_robustness_law.json",
-    "generated_at": "2026-11-26T19:27:57+00:00",
-    "git_commit": "6467db7ac03012e87201af5c2fa7389c963cad8c",
+    "generated_at": "2026-11-27T15:59:27+00:00",
+    "git_commit": "5db9b022ef2e4726d271eacdba3f2466439deb2b",
     "producer": "measure_robustness_law.py"
   },
   "as_of": "2025-01-01",
@@ -37,27 +37,33 @@
   "n_B": 1485,
   "next_time": {
     "calibration": "10/90% residual quantiles fit on split A, applied to split B",
-    "coverage": 0.8,
+    "coverage": 0.80404,
     "finite": true,
-    "mae": 1.149739,
+    "mae": 1.151418,
     "n": 1485,
     "n_A": 3515,
     "n_B": 1485,
     "nominal": 0.8,
     "part": "uncertainty:next_time",
-    "q_hi": 3.056146,
-    "q_lo": -0.839635,
+    "q_hi": 3.046458,
+    "q_lo": -0.864239,
     "units": "days"
   },
   "occurrence": {
-    "auc": 0.633854,
-    "brier": 0.279406,
+    "auc": 0.649196,
+    "brier": 0.253732,
     "calibration_bins": [
       {
         "bin": 1,
-        "n": 1485,
-        "obs": 0.502357,
-        "pred": 0.320019
+        "n": 570,
+        "obs": 0.349123,
+        "pred": 0.371455
+      },
+      {
+        "bin": 2,
+        "n": 915,
+        "obs": 0.597814,
+        "pred": 0.42108
       }
     ],
     "complete": true,
@@ -68,8 +74,8 @@
   },
   "products": {
     "path": "looking_glass/artifacts/cfm_v2k_vf2",
-    "registry_sha256": "676e52359995983a",
-    "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
+    "registry_sha256": "b02c0c067472dc3f",
+    "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
   },
   "response_head": {
     "complete": true,
@@ -77,11 +83,11 @@
     "coverage_nominal": 0.8,
     "n_calibrate": 74389,
     "n_fit": 176184,
-    "sigma_randomized": 1.799435,
-    "sigma_unrandomized": 1.799435,
+    "sigma_randomized": 1.786932,
+    "sigma_unrandomized": 1.786932,
     "source": "view_faceplate.response_calibration"
   },
-  "seconds": 1.0,
-  "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899",
+  "seconds": 0.9,
+  "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899",
   "why": "B7.2 reports the served uncertainty's measured coverage and its sensitivity to unlogged events: next-time 80% interval calibrated on A and scored on B; occurrence calibration on B; the response head's own calibration quoted; the level block recomputed under seeded 10%/25% event dropping. No missing event is treated as observed."
 }

@@ -14556,3 +14556,28 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **MOVEMENT:** armijo 2 on the certified demo_v2 regime = **NEGATIVE on the aggregate** (recorded once,
     not re-tried), positive on the view per-class record. The certified regime stays patience 2 + armijo 1
     (the certified artifact): served 1.179751/−0.243441, encoder-only 1.225887/−0.197305.
+
+- **DEC-740 (the honest gap log + the certified bundle rebuild — the operator's call, now authorized).**
+  - **THE GAPS (documented, not narrated — the card and PLAN show these as UNKNOWN/open):**
+    1. **The certified bundle is stale** — the repo's certified artifacts (cfm_v2k_vf2_cert, cfm_v2k_vf2,
+       cfm_v2k_vf2_c32rvd, cfm_v2k_vf2_bank, cfm_v2k_vf2_port) are built from the OLD tree (behavior
+       92f0f8eebfbfb398). The current tree is 19cb8a0cbcdc755b (after the DEC-709 cfm_state.py fix). The
+       card shows 20 B rows UNKNOWN — the four judge legs (supervised/unsupervised/RL/simulator), B3.6,
+       B6.3, P3, and the B+C consequence. The fresh certified measurement (patience 2 + armijo 1) is in
+       /tmp/opencode/certified_p2 — the repo's certified bundle does NOT reflect it.
+    2. **The ridge head does not beat the 1-gram** (0/14 cells) — the shipping consumer head. The hier
+       head beats it (14/14). The gap is estimation-efficiency limited (the encoder's nll is flat in N;
+       the pooled 1-gram base degrades) — recorded as-is.
+    3. **The real-stream result is measured but not certified** — the real-stream encoder-win is fresh
+       (1.495553/−0.053947), but the four judge legs are not re-measured on the real stream; they are
+       certified only on the synthetic demo.
+    4. **order_placed loses** (1.514 → 1.955) — the head class (24% marginal frequency); a structural
+       property, not a tuning bug — no honest lever (class-weighting is off-limits under the anti-overfit clause).
+  - **THE WORK (this run):** back up the certified artifacts (done — /tmp/opencode/backup_cert_artifacts),
+    rebuild the certified bundle from the fresh certified_p2 model (patience 2 + armijo 1 — the current
+    record), re-stamp the card (the 13 B producers), re-render the card, run best_known.py --update.
+  - **WHY THIS IS THE RIGHT MOVE:** the card is the steering artifact; a card that shows UNKNOWN for 20
+    B rows is a dishonest picture of a healthy project — the fresh measurement is honest and the
+    rebuild makes it certifiable. The certified bundle is gitignored (not in git) — the backup preserves it.
+  - **NODE/ROUTE/MOVE:** the certification/freshness axis; ROUTE: the loop's record axis; MOVE: the
+    certified artifacts rebuild (the fresh certified_p2 model → cfm_v2k_vf2 → c32rvd → bank → cert).

@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "behavior_hash": "92f0f8eebfbfb398",
+    "behavior_hash": "19cb8a0cbcdc755b",
     "command": "measure_stage_decomposition.py --products looking_glass/artifacts/cfm_v2k_vf2_port --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_stage_decomposition.json",
-    "generated_at": "2026-11-26T19:29:56+00:00",
-    "git_commit": "6467db7ac03012e87201af5c2fa7389c963cad8c",
+    "generated_at": "2026-11-27T16:01:16+00:00",
+    "git_commit": "5db9b022ef2e4726d271eacdba3f2466439deb2b",
     "producer": "measure_stage_decomposition.py"
   },
   "attribution": {
@@ -18,65 +18,65 @@
   "n_score_B": 1485,
   "products": {
     "path": "looking_glass/artifacts/cfm_v2k_vf2_port",
-    "registry_sha256": "070789564a52b578",
-    "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
+    "registry_sha256": "c4361414149bc714",
+    "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
   },
-  "seconds": 4.4,
+  "seconds": 4.3,
   "stages": {
     "M0_exact_counter": {
       "dim": 39,
-      "future_geometry": 0.175516,
+      "future_geometry": 0.174845,
       "future_geometry_n": 1485,
       "future_geometry_pairs": 1101870,
       "n": 1485,
-      "persona_geometry": 0.196481,
+      "persona_geometry": 0.227552,
       "persona_geometry_n": 1485,
       "persona_geometry_pairs": 1101870,
-      "segment_ari": -0.000134
+      "segment_ari": -0.000725
     },
     "M1_fold_only": {
       "dim": 256,
-      "future_geometry": 0.092088,
+      "future_geometry": 0.0899,
       "future_geometry_n": 1485,
       "future_geometry_pairs": 1101870,
       "n": 1485,
-      "persona_geometry": 0.059793,
+      "persona_geometry": 0.081907,
       "persona_geometry_n": 1485,
       "persona_geometry_pairs": 1101870,
-      "segment_ari": -0.00112
+      "segment_ari": -0.001095
     },
     "M2_state_plus_fold": {
       "dim": 256,
-      "future_geometry": 0.089831,
+      "future_geometry": 0.088194,
       "future_geometry_n": 1485,
       "future_geometry_pairs": 1101870,
       "n": 1485,
-      "persona_geometry": 0.05903,
+      "persona_geometry": 0.083354,
       "persona_geometry_n": 1485,
       "persona_geometry_pairs": 1101870,
-      "segment_ari": -0.001027
+      "segment_ari": -0.001096
     },
     "M3_post_proj": {
       "dim": 256,
-      "future_geometry": 0.091112,
+      "future_geometry": 0.090681,
       "future_geometry_n": 1485,
       "future_geometry_pairs": 1101870,
       "n": 1485,
-      "persona_geometry": 0.060313,
+      "persona_geometry": 0.085079,
       "persona_geometry_n": 1485,
       "persona_geometry_pairs": 1101870,
-      "segment_ari": -0.001114
+      "segment_ari": -0.001216
     },
     "M4_served": {
       "dim": 307,
-      "future_geometry": 0.176997,
+      "future_geometry": 0.176579,
       "future_geometry_n": 1485,
       "future_geometry_pairs": 1101870,
       "n": 1485,
-      "persona_geometry": 0.267182,
+      "persona_geometry": 0.272687,
       "persona_geometry_n": 1485,
       "persona_geometry_pairs": 1101870,
-      "segment_ari": -0.001306
+      "segment_ari": -0.001325
     }
   },
   "validation": {
@@ -90,7 +90,7 @@
       "regime_switches",
       "final_regime_days"
     ],
-    "m3_m4_distance_alignment": 0.207811,
+    "m3_m4_distance_alignment": 0.242036,
     "persona_fields": [
       "bayes_fwd_count_90d",
       "bayes_fwd_value_90d",
