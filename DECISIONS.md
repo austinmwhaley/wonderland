@@ -14766,3 +14766,36 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **THE CLOSURE:** the retrospective is recorded honestly — the process is extended. The untagged
     200-dim records are the legacy non-certifiable variant — they are honestly marked as not certifiable.
     The receipts in the experiments dir should be restored to the run that set the record.
+
+- **DEC-746 (loop run 2 — the real stream: armijo 3 on the patience-1 regime, the middle line-search lever).**
+  - **WHY-NOT:** the real-stream record is patience 1 + armijo 4 (n_loops=3): served 1.495553/−0.053947,
+    encoder-only 1.494969/−0.054531. armijo 3 is the middle line-search lever between armijo 4 (the record)
+    and armijo 2 (worse — DEC-739). The real-stream regime with armijo 3 is unmeasured.
+  - **EVIDENCE:** DEC-731 (patience 1 + armijo 4): 1.495553/−0.053947 (1,304 steps). DEC-733 (patience 1 +
+    armijo 8): 1.496845/−0.052655 (negative). DEC-739 (certified armijo 2): worse.
+  - **GAP:** armijo 3 on the real stream is unmeasured.
+  - **LAYER:** throughput/tuning (the Armijo cadence — a tuning lever).
+  - **THIS RUN:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 3,
+    train_patience=1, trunk=looped_gpt, n_loops=3, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on. Measure the gate (served + encoder-only) — target: beat the d272 record
+    (1.495553 / −0.053947).
+  - **THE OUTCOME:** the real-stream margin — target: beat −0.053947 (the DEC-731 record).
+  - **NODE/ROUTE/MOVE:** real-stream strengthening axis; ROUTE: the loop's outcome axis; MOVE: armijo 4 → 3.
+
+- **DEC-746 (loop run 2 — the real stream: armijo 3 on the patience-1 regime, NEGATIVE on both arms).**
+  - **WHAT HAPPENED:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 3,
+    train_patience=1, trunk=looped_gpt, n_loops=3, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on. 1,304 steps (774.86 s), 0.5942 s/step — SLOWER than armijo 4 (0.4975 s/step),
+    enqueue median 0.5019 s. Best val 3.8793 (at step 326).
+  - **GATE (DEC-635, head=logistic, no temperature):** served nll_enc=1.498801 vs nll_base=1.5495,
+    margin **−0.050699**, paired CI [−0.0666, −0.0343], n_B_rows=1498. Encoder-only (dims 0:256):
+    nll_enc=1.498170, margin −0.051330, paired CI [−0.0679, −0.0342]. Per-class (served): add_to_cart
+    2.078 (worse), customer_signup 3.755 (worse), order_placed 1.962 (worse), order_returned 4.564 (worse),
+    page_view 0.813 (tie), product_view **1.710 (BEAT the record 1.714038)**, search 2.261 (worse).
+  - **HONEST READING:** armijo 3 is NEGATIVE on both arms — served 1.498801 vs the record 1.495553
+    (margin −0.050699 vs −0.053947); encoder-only 1.498170 vs 1.494969. Slower (0.5942 vs 0.4975 s/step).
+    The product_view per-class record is beaten (1.710 vs 1.714038). The line-search lever saturates at
+    armijo 4 — the middle point is worse than both ends.
+  - **MOVEMENT:** armijo 3 on the real stream = **NEGATIVE on both arms** (recorded once, not re-tried),
+    positive on the product_view per-class record. The real-stream record holds (patience 1 + armijo 4,
+    n_loops=3): served 1.495553/−0.053947, encoder-only 1.494969/−0.054531.
