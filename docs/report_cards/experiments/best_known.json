@@ -426,6 +426,27 @@
       "receipt": "real_gpt_encoder_only_win.json",
       "set_at": "2026-11-27T12:14:28+00:00",
       "value": -0.05453100000000011
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.nll_enc[order_returned][d272]",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T13:24:26+00:00",
+      "value": 4.35071
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.nll_enc[product_view][d272]",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T13:24:26+00:00",
+      "value": 1.714038
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.nll_enc[search][d272]",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T13:24:26+00:00",
+      "value": 2.250478
     }
   ],
   "kind": "best_known",
@@ -634,8 +655,8 @@
       "direction": "lower",
       "milestone": "BEAT",
       "receipt": "real_gpt_win.json",
-      "set_at": "2026-11-27T11:53:22+00:00",
-      "value": 4.492523
+      "set_at": "2026-11-27T13:24:26+00:00",
+      "value": 4.35071
     },
     "real_stream.next_event.nll_enc[page_view][d272]": {
       "behavior_hash": "19cb8a0cbcdc755b",
@@ -652,8 +673,8 @@
       "direction": "lower",
       "milestone": "BEAT",
       "receipt": "real_gpt_win.json",
-      "set_at": "2026-11-27T10:06:54+00:00",
-      "value": 1.715006
+      "set_at": "2026-11-27T13:24:26+00:00",
+      "value": 1.714038
     },
     "real_stream.next_event.nll_enc[search][d272]": {
       "behavior_hash": "19cb8a0cbcdc755b",
@@ -661,8 +682,8 @@
       "direction": "lower",
       "milestone": "BEAT",
       "receipt": "real_gpt_win.json",
-      "set_at": "2026-11-27T11:53:22+00:00",
-      "value": 2.254003
+      "set_at": "2026-11-27T13:24:26+00:00",
+      "value": 2.250478
     }
   }
 }

@@ -14370,3 +14370,41 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     (within noise), beats the purchase per-class record**. The certified regime stays patience 4 + armijo 1
     (the certified artifact). The combined lever is disclosed — the certified bundle rebuild is the
     operator's call.
+
+- **DEC-735 (loop run 18 — real stream: seq 512, the sequence-length lever on the real stream).**
+  - **WHY-NOT:** the real-stream record is patience 1 + armijo 4 + n_loops=3 (looped GPT), seq 256:
+    served 1.495553/−0.053947, encoder-only 1.494969/−0.054531, 1,304 steps. The customers' histories
+    are longer than 256 events (the stream is 12.4M events over 120k customers; the 5k sample has
+    15k customers). A longer seq_len captures more of the customer's history — the seq_len lever on the
+    real stream is unmeasured.
+  - **EVIDENCE:** the real-stream regime uses seq 256 (DEC-704/720/725/731); the certified regime uses
+    seq 996 (DEC-724) — the longer the seq, the more history captured.
+  - **GAP:** seq 512 on the real stream is unmeasured.
+  - **LAYER:** capability/tuning (the sequence length — a data-path lever).
+  - **THIS RUN:** real stream, 5k customers, batch 16, seq 512, dim 256, lr 3e-4, armijo 4,
+    train_patience=1, trunk=looped_gpt, n_loops=3, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on. Measure the gate (served + encoder-only) — target: beat the d272 record
+    (1.495553 / −0.053947).
+  - **THE OUTCOME:** the real-stream margin — target: beat −0.053947 (the DEC-731 record).
+  - **NODE/ROUTE/MOVE:** real-stream strengthening axis; ROUTE: the loop's outcome axis; MOVE: seq 256 → 512.
+
+- **DEC-735 (loop run 18 — real stream: seq 512, the sequence-length lever — NEGATIVE on the aggregate, 3 per-class records beaten).**
+  - **WHAT HAPPENED:** real stream, 5k customers, batch 16, seq 512, dim 256, lr 3e-4, armijo 4,
+    train_patience=1, trunk=looped_gpt, n_loops=3, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on. 1,304 steps (649.59 s), enqueue median 0.4286 s — the step time is IDENTICAL
+    to seq 256 (0.4982 vs 0.4975 s/step) — the enqueue-bound story means seq_len does not affect the step time.
+  - **GATE (DEC-635, head=logistic, no temperature):** served nll_enc=1.496712 vs nll_base=1.5495,
+    margin **−0.052788**, paired CI [−0.0699, −0.0354], n_B_rows=1498. Encoder-only (dims 0:256):
+    nll_enc=1.496901, margin −0.052599, paired CI [−0.0717, −0.0347]. Per-class (served): add_to_cart
+    2.082 (worse), customer_signup 3.631 (worse), order_placed 1.970 (worse), order_returned
+    **4.351 (BEAT the record 4.492523)**, page_view 0.811 (tie), product_view **1.714 (BEAT the record
+    1.715006)**, search **2.250 (BEAT the record 2.254003)**.
+  - **HONEST READING:** seq 512 is NEGATIVE on the aggregate — served 1.496712 vs the record 1.495553
+    (margin −0.052788 vs −0.053947); encoder-only 1.496901 vs 1.494969. The step time is identical (the
+    enqueue-bound story). The 3 per-class records (order_returned, product_view, search) are beaten —
+    the longer history captures more for those classes. The seq 256 regime is the right one for the
+    aggregate.
+  - **MOVEMENT:** seq 512 on the real stream = **NEGATIVE on the aggregate** (recorded once, not re-tried),
+    **positive on 3 per-class records** (order_returned, product_view, search — 3 records promoted).
+    The real-stream aggregate record holds (patience 1 + armijo 4, seq 256, n_loops=3): served
+    1.495553/−0.053947, encoder-only 1.494969/−0.054531.
