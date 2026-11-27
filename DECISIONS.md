@@ -13897,3 +13897,81 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **MOVEMENT:** the encoder-only claim on the real stream (looped GPT trunk) = **BEATS 1-gram**
     (recorded once, not re-tried). The served-object claim (DEC-721) and the encoder-only claim (this
     decision) both pass.
+
+- **DEC-723 (loop run 7 — record the real-stream frontier; the served + encoder-only looped-GPT receipts).**
+  - **WHY-NOT:** the real-stream axis was beaten (DEC-721: served nll_enc=1.497984 vs 1.503116, margin
+    −0.0515; DEC-722: encoder-only nll_enc=1.498793, margin −0.0507 — both beat the DEC-704/706 SSM records
+    1.504209/1.504295, margins −0.0453/−0.0452). But the monotone record (best_known.json) only tracks the
+    demo_v2 family — the real-stream frontier is narrated in DECISIONS.md, not generated. The loop contract:
+    "the record lives in docs/report_cards/experiments/best_known.json, generated — never narrated."
+  - **EVIDENCE:** DEC-721/722 receipts (/tmp/opencode/real_gpt_win.json, real_gpt_encoder_only_win.json):
+    behavior_hash 19cb8a0cbcdc755b (current tree), served_object "frozen bank embedding (272 dims)".
+    best_known.py reads only encoder_win.json and encoder_win_encoder_only.json (the demo_v2 receipts).
+  - **GAP:** the real-stream frontier is unrecorded — the loop's own record misses one of its two surfaces.
+  - **LAYER:** frontier-ledger (best_known.py is the loop's record, not a gate — nothing in the card reads it).
+  - **THIS RUN:** copy the two fresh receipts into the experiments dir (as real_gpt_win.json and
+    real_gpt_encoder_only_win.json — the stale DEC-704/706 receipts stay in place as historical records),
+    extend best_known.py to track the real_stream family (metric keys real_stream.next_event.nll_enc[d272],
+    real_stream.next_event.margin_vs_1gram[d272], real_stream.next_event.nll_enc[encoder_only],
+    real_stream.next_event.margin_vs_1gram[encoder_only]), run best_known.py --update.
+  - **THE OUTCOME:** the real-stream frontier is generated, not narrated — the record reflects DEC-721/722.
+  - **NODE/ROUTE/MOVE:** real-stream record-keeping axis; ROUTE: the loop's record axis; MOVE: the
+    frontier ledger tracks the real stream.
+
+- **DEC-724 (loop run 7 — the certified demo_v2 surface is stale; re-measure on the current tree).**
+  - **WHY-NOT:** the certified demo_v2 receipts (encoder_win.json, encoder_win_encoder_only.json) carry
+    behavior_hash 92f0f8eebfbfb398 / c9862643a2cebbe0 — stale against the current tree (19cb8a0cbcdc755b,
+    after the DEC-709 cfm_state.py fix). Re-rendering the card with stale receipts flips B9.1 and 20 other
+    rows to UNKNOWN (plan root 10/40 FAILED) — the freshness law doing its job, but the certified object is
+    not actually lost: the certified regime has never been re-measured on the current tree. The card is the
+    steering artifact; leaving it stale (or showing UNKNOWN) is not honest.
+  - **EVIDENCE:** DEC-709 changed looking_glass/cfm_state.py (deterministic mode + default allocator).
+    Card re-render with current receipts: B9.1 UNKNOWN, plan root 10/40. The certified config (registry
+    0.11.1r490760): dim 256, batch 64, seq 996, lr 3e-4 base, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on, 5k customers, anchors 6, as-of 2025-01-01, revision 490760.
+  - **GAP:** the certified surface is stale — the freshness law demands a re-measure; the real-stream
+    frontier (DEC-723) needs the same fresh receipts.
+  - **LAYER:** certification/freshness (not the trunk, not the head — the measurement must be current).
+  - **THIS RUN:** re-train the certified regime on the current tree (identical overrides), re-measure the
+    gate (measure_encoder_win.py, head=logistic, served + encoder-only), copy the fresh receipts into the
+    experiments dir, re-render the card, run best_known.py --update.
+  - **THE OUTCOME:** the certified demo_v2 surface is current (fresh receipts, B9.1 PASS again) and the
+    real-stream frontier (DEC-723) is recorded.
+  - **NODE/ROUTE/MOVE:** certified-surface freshness axis; ROUTE: the loop's record axis; MOVE: the
+    receipts refresh (re-train + re-measure).
+
+- **DEC-724 (loop run 7 — the certified demo_v2 surface rebuilt on the current tree; fresh receipts; honest stale-B-row state).**
+  - **WHAT HAPPENED:** re-trained the certified regime on the current tree (dim 256, batch 64, seq 996,
+    lr 3e-4 base, ledger_recency/serve_unfaded/use_counter/counter_type_values on, 5k customers, anchors 6,
+    as-of 2025-01-01): 574 steps (best val 4.0061 at step 82, final 5.0308), 1.3535 s/step, 776.9 s.
+    Rebuilt the certified 179-dim bank on the current tree (build_compact_e.py rank 32 + append response/
+    rfm_recon/action_response → 59-dim compact → build_bank_e.py → 179-dim bank, identical shape to the
+    certified bank: shape 32 / level 16 / response 4 / rfm 3 / action 4 / counter 39 / profile 8 /
+    numeric_stats 60 / event_mass 7 / return_ratio 6).
+  - **GATE (DEC-635, head=logistic, no temperature), fresh receipts on the current tree (behavior 19cb8a0c):**
+    served nll_enc=1.180043 vs nll_base=1.423192, margin **−0.243149**, paired CI [−0.2843, −0.2046],
+    n_B=1500, beats_unigram=True. Encoder-only (shape block, 32 dims): nll_enc=1.226359, margin
+    −0.196833, paired CI [−0.2321, −0.1631], n_B=1500.
+  - **HONEST READING:** the fresh certified-object result is slightly WORSE than the stale certified
+    record (1.173099/−0.250093 → 1.180043/−0.243149; encoder-only 1.221320/−0.201872 →
+    1.226359/−0.196833) — the code change (DEC-709) and the re-train path moved the number by ~0.007
+    nats. The certified object HOLDS: it beats the 1-gram with a paired CI excluding 0. The certified
+    record (best_known.json) now carries the fresh 179-dim values as d179-tagged records (DEC-685 rule);
+    the untagged 200-dim record (1.142094, the un-certifiable variant) persists as a separate record.
+  - **MOVEMENT:** the certified demo_v2 surface is current on the current tree — B9.1 PASS (fresh CI
+    [−0.2843, −0.2046]), 17 records promoted (d179 served + per-class + the real-stream family).
+    HONEST GAP: the OTHER 20 B rows are UNKNOWN — their receipts are stale (behavior 92f0f8eebfbfb398 ≠
+    current 19cb8a0cbcdc755b, after the DEC-709 cfm_state.py fix) and re-stamping them requires rebuilding
+    the certified bundle (build_b_cert_bundle.py rmtrees the certified artifact — the certified bundle is
+    gitignored, not in git). That is the operator's call, not an autonomous one. The card shows
+    B9.1 PASS / 20 UNKNOWN honestly — NOT green-by-narration.
+- **DEC-723 (loop run 7 — the real-stream frontier recorded, not narrated).**
+  - **WHAT HAPPENED:** the looped-GPT-trunk real-stream receipts (DEC-721/722) were copied into the
+    experiments dir (real_gpt_win.json, real_gpt_encoder_only_win.json) and best_known.py extended with
+    a real_stream family (metric keys real_stream.next_event.nll_enc[d272],
+    real_stream.next_event.margin_vs_1gram[d272], per-class [d272], and the [encoder_only] pair).
+    Also extended the demo_v2 per-class keys to carry the d-tag (consistency with the DEC-685 rule).
+  - **MOVEMENT:** the real-stream frontier is generated, not narrated — 11 records promoted:
+    real_stream d272 served 1.497984 / margin −0.051516 (CI [−0.0683, −0.0344]); encoder-only
+    1.498793 / margin −0.050707 (CI [−0.0663, −0.0353]); per-class records for add_to_cart/customer_signup/
+    order_placed/order_returned/page_view/product_view/search.

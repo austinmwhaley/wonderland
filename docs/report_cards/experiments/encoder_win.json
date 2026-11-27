@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "behavior_hash": "92f0f8eebfbfb398",
-    "command": "measure_encoder_win.py --products looking_glass/artifacts/cfm_v2k_vf2_bank --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_win.json --head logistic",
-    "generated_at": "2026-11-26T19:30:10+00:00",
-    "git_commit": "6467db7ac03012e87201af5c2fa7389c963cad8c",
+    "behavior_hash": "19cb8a0cbcdc755b",
+    "command": "measure_encoder_win.py --products /tmp/opencode/certified_current_bank --demo looking_glass/artifacts/demo_v2 --head logistic --out /tmp/opencode/certified_current_bank_win.json",
+    "generated_at": "2026-11-27T08:58:33+00:00",
+    "git_commit": "6eac38f44410d406f8bdc13d24a8861bcf1cbbcb",
     "producer": "measure_encoder_win.py"
   },
   "complete": true,
@@ -12,8 +12,8 @@
     "beats_unigram": true,
     "calibration": "none",
     "calibration_weights": null,
-    "ci_hi": -0.2115588551257826,
-    "ci_lo": -0.2908418362632496,
+    "ci_hi": -0.20464302157602401,
+    "ci_lo": -0.28426860977227736,
     "classes": [
       "email_send",
       "purchase",
@@ -29,10 +29,10 @@
     "n_B_rows": 1500,
     "n_customers": 5000,
     "nll_base": 1.423192,
-    "nll_enc": 1.173099,
+    "nll_enc": 1.180043,
     "paired_ci_enc_minus_base": [
-      -0.2908418362632496,
-      -0.2115588551257826
+      -0.28426860977227736,
+      -0.20464302157602401
     ],
     "per_class_n_A": {
       "email_send": 1238,
@@ -56,11 +56,11 @@
       "view": 0.791728
     },
     "per_class_nll_enc": {
-      "email_send": 0.762128,
-      "purchase": 2.158392,
-      "return": 4.814908,
-      "search": 1.726758,
-      "view": 0.956927
+      "email_send": 0.775218,
+      "purchase": 2.140571,
+      "return": 5.614445,
+      "search": 1.723164,
+      "view": 0.966795
     },
     "recent_k": 0,
     "served_object": "frozen bank embedding (179 dims)",
@@ -76,10 +76,10 @@
     "served_embeddings": 5000
   },
   "products": {
-    "path": "looking_glass/artifacts/cfm_v2k_vf2_bank",
-    "registry_sha256": "919a932f1b657064",
-    "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
+    "path": "/tmp/opencode/certified_current_bank",
+    "registry_sha256": "7e1f067c0f534945",
+    "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
   },
   "protocol": "DEC-635: the multinomial logistic head (the adopted consumer, DEC-649) on the frozen bank embedding must beat the pooled 1-gram baseline on the customer event stream. The head is fit on split A (70% of customers) and scored on split B, with the head's own categorical likelihood (no post-hoc temperature); the paired bootstrap CI (2000 resamples) of (nll_enc - nll_base) must exclude 0. The outcome: the encoder is a foundation, not a green receipt.",
-  "seconds": 2.6
+  "seconds": 5.3
 }

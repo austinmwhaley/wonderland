@@ -139,6 +139,125 @@
       "receipt": "encoder_win_encoder_only.json",
       "set_at": "2026-11-25T22:57:44+00:00",
       "value": -0.20187200000000005
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "demo_v2.next_event.nll_enc[d179]",
+      "receipt": "encoder_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 1.180043
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "demo_v2.next_event.margin_vs_1gram[d179]",
+      "receipt": "encoder_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": -0.24314900000000006
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "demo_v2.next_event.nll_enc[email_send][d179]",
+      "receipt": "encoder_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 0.775218
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "demo_v2.next_event.nll_enc[purchase][d179]",
+      "receipt": "encoder_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 2.140571
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "demo_v2.next_event.nll_enc[search][d179]",
+      "receipt": "encoder_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 1.723164
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "demo_v2.next_event.nll_enc[view][d179]",
+      "receipt": "encoder_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 0.966795
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.nll_enc[d272]",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 1.497984
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.margin_vs_1gram[d272]",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": -0.05151600000000012
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.nll_enc[add_to_cart][d272]",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 2.082707
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.nll_enc[customer_signup][d272]",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 3.316752
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.nll_enc[order_placed][d272]",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 1.965388
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.nll_enc[order_returned][d272]",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 4.661451
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.nll_enc[page_view][d272]",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 0.81103
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.nll_enc[product_view][d272]",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 1.723503
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.nll_enc[search][d272]",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 2.261938
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.nll_enc[encoder_only]",
+      "receipt": "real_gpt_encoder_only_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 1.498793
+    },
+    {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "metric": "real_stream.next_event.margin_vs_1gram[encoder_only]",
+      "receipt": "real_gpt_encoder_only_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": -0.05070700000000006
     }
   ],
   "kind": "best_known",
@@ -151,6 +270,15 @@
       "receipt": "encoder_win.json",
       "set_at": "2026-11-25T22:34:15+00:00",
       "value": -0.28109800000000007
+    },
+    "demo_v2.next_event.margin_vs_1gram[d179]": {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "detail": "paired CI [-0.28426860977227736, -0.20464302157602401]",
+      "direction": "lower",
+      "milestone": "NEW",
+      "receipt": "encoder_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": -0.24314900000000006
     },
     "demo_v2.next_event.margin_vs_1gram[encoder_only]": {
       "behavior_hash": "c9862643a2cebbe0",
@@ -170,6 +298,15 @@
       "set_at": "2026-11-25T22:34:15+00:00",
       "value": 1.142094
     },
+    "demo_v2.next_event.nll_enc[d179]": {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "detail": "nll_base 1.423192 \u00b7 n_B 1500",
+      "direction": "lower",
+      "milestone": "NEW",
+      "receipt": "encoder_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 1.180043
+    },
     "demo_v2.next_event.nll_enc[email_send]": {
       "behavior_hash": "e1646612b29976c2",
       "detail": "per-class nll_enc on split B",
@@ -178,6 +315,15 @@
       "receipt": "encoder_win.json",
       "set_at": "2026-11-25T22:34:15+00:00",
       "value": 0.7308
+    },
+    "demo_v2.next_event.nll_enc[email_send][d179]": {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "detail": "per-class nll_enc on split B",
+      "direction": "lower",
+      "milestone": "NEW",
+      "receipt": "encoder_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 0.775218
     },
     "demo_v2.next_event.nll_enc[encoder_only]": {
       "behavior_hash": "c9862643a2cebbe0",
@@ -197,6 +343,15 @@
       "set_at": "2026-11-25T22:34:15+00:00",
       "value": 2.133371
     },
+    "demo_v2.next_event.nll_enc[purchase][d179]": {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "detail": "per-class nll_enc on split B",
+      "direction": "lower",
+      "milestone": "NEW",
+      "receipt": "encoder_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 2.140571
+    },
     "demo_v2.next_event.nll_enc[return]": {
       "behavior_hash": "0fccd9a89829f47d",
       "detail": "per-class nll_enc on split B",
@@ -215,6 +370,15 @@
       "set_at": "2026-11-25T22:34:15+00:00",
       "value": 1.685718
     },
+    "demo_v2.next_event.nll_enc[search][d179]": {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "detail": "per-class nll_enc on split B",
+      "direction": "lower",
+      "milestone": "NEW",
+      "receipt": "encoder_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 1.723164
+    },
     "demo_v2.next_event.nll_enc[view]": {
       "behavior_hash": "e1646612b29976c2",
       "detail": "per-class nll_enc on split B",
@@ -223,6 +387,114 @@
       "receipt": "encoder_win.json",
       "set_at": "2026-11-25T22:34:15+00:00",
       "value": 0.928944
+    },
+    "demo_v2.next_event.nll_enc[view][d179]": {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "detail": "per-class nll_enc on split B",
+      "direction": "lower",
+      "milestone": "NEW",
+      "receipt": "encoder_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 0.966795
+    },
+    "real_stream.next_event.margin_vs_1gram[d272]": {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "detail": "paired CI [-0.06825149019988973, -0.034431209537287906]",
+      "direction": "lower",
+      "milestone": "NEW",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": -0.05151600000000012
+    },
+    "real_stream.next_event.margin_vs_1gram[encoder_only]": {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "detail": "paired CI [-0.06628988057069972, -0.03532684081127453]",
+      "direction": "lower",
+      "milestone": "NEW",
+      "receipt": "real_gpt_encoder_only_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": -0.05070700000000006
+    },
+    "real_stream.next_event.nll_enc[add_to_cart][d272]": {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "detail": "per-class nll_enc on split B",
+      "direction": "lower",
+      "milestone": "NEW",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 2.082707
+    },
+    "real_stream.next_event.nll_enc[customer_signup][d272]": {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "detail": "per-class nll_enc on split B",
+      "direction": "lower",
+      "milestone": "NEW",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 3.316752
+    },
+    "real_stream.next_event.nll_enc[d272]": {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "detail": "nll_base 1.549500 \u00b7 n_B 1498",
+      "direction": "lower",
+      "milestone": "NEW",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 1.497984
+    },
+    "real_stream.next_event.nll_enc[encoder_only]": {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "detail": "learned state only \u00b7 n_B 1498",
+      "direction": "lower",
+      "milestone": "NEW",
+      "receipt": "real_gpt_encoder_only_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 1.498793
+    },
+    "real_stream.next_event.nll_enc[order_placed][d272]": {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "detail": "per-class nll_enc on split B",
+      "direction": "lower",
+      "milestone": "NEW",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 1.965388
+    },
+    "real_stream.next_event.nll_enc[order_returned][d272]": {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "detail": "per-class nll_enc on split B",
+      "direction": "lower",
+      "milestone": "NEW",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 4.661451
+    },
+    "real_stream.next_event.nll_enc[page_view][d272]": {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "detail": "per-class nll_enc on split B",
+      "direction": "lower",
+      "milestone": "NEW",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 0.81103
+    },
+    "real_stream.next_event.nll_enc[product_view][d272]": {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "detail": "per-class nll_enc on split B",
+      "direction": "lower",
+      "milestone": "NEW",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 1.723503
+    },
+    "real_stream.next_event.nll_enc[search][d272]": {
+      "behavior_hash": "19cb8a0cbcdc755b",
+      "detail": "per-class nll_enc on split B",
+      "direction": "lower",
+      "milestone": "NEW",
+      "receipt": "real_gpt_win.json",
+      "set_at": "2026-11-27T09:02:46+00:00",
+      "value": 2.261938
     }
   }
 }

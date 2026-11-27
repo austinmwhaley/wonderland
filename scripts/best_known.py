@@ -60,6 +60,96 @@ def _fresh(rc: dict | None, current: str | None) -> bool:
     return (rc.get("_meta") or {}).get("behavior_hash") == current
 
 
+def _width_tag(b: dict) -> str:
+    """DEC-685: the metric KEY carries the served-object width, so a 179-dim object and a
+    200-dim one are different records, never one comparison."""
+    import re as _re
+
+    m = _re.search(r"\((\d+) dims\)", str(b.get("served_object") or ""))
+    return f"[d{int(m.group(1))}]" if m else ""
+
+
+def _served_block(receipt_name: str, prefix: str, current: str | None) -> list[dict]:
+    """The served object + margin + per-class (same frozen protocol as the record)."""
+    out: list[dict] = []
+    ew = _load(EXPERIMENTS / receipt_name)
+    if not _fresh(ew, current):
+        return out
+    b = ew.get("encoder_win") or {}
+    nll_enc, nll_base = b.get("nll_enc"), b.get("nll_base")
+    if not (isinstance(nll_enc, (int, float)) and isinstance(nll_base, (int, float))):
+        return out
+    k = _width_tag(b)
+    out.append(
+        {
+            "metric": f"{prefix}.next_event.nll_enc{k}",
+            "value": float(nll_enc),
+            "direction": "lower",
+            "receipt": receipt_name,
+            "detail": f"nll_base {nll_base:.6f} · n_B {b.get('n_B_rows')}",
+        }
+    )
+    out.append(
+        {
+            "metric": f"{prefix}.next_event.margin_vs_1gram{k}",
+            "value": float(nll_enc) - float(nll_base),
+            "direction": "lower",
+            "receipt": receipt_name,
+            "detail": f"paired CI [{b.get('ci_lo')}, {b.get('ci_hi')}]",
+        }
+    )
+    per_class = b.get("per_class_nll_enc") or {}
+    per_n = b.get("per_class_n_B") or {}
+    for cls, val in sorted(per_class.items()):
+        n_b = per_n.get(cls)
+        # A class with almost no rows in the scored split is not a record: a 3-row
+        # estimate is noise (DEC-649). Same floor the producer uses to allow a fit.
+        if n_b is not None and int(n_b) < MIN_CLASS_ROWS:
+            continue
+        if isinstance(val, (int, float)):
+            out.append(
+                {
+                    "metric": f"{prefix}.next_event.nll_enc[{cls}]{k}",
+                    "value": float(val),
+                    "direction": "lower",
+                    "receipt": receipt_name,
+                    "detail": "per-class nll_enc on split B",
+                }
+            )
+    return out
+
+
+def _encoder_only_block(receipt_name: str, prefix: str, current: str | None) -> list[dict]:
+    """The encoder-ONLY arm (DEC-674): the learned state alone, no hand statistics."""
+    out: list[dict] = []
+    eo = _load(EXPERIMENTS / receipt_name)
+    if not _fresh(eo, current):
+        return out
+    b = eo.get("encoder_win") or {}
+    nll_enc, nll_base = b.get("nll_enc"), b.get("nll_base")
+    if not (isinstance(nll_enc, (int, float)) and isinstance(nll_base, (int, float))):
+        return out
+    out.append(
+        {
+            "metric": f"{prefix}.next_event.nll_enc[encoder_only]",
+            "value": float(nll_enc),
+            "direction": "lower",
+            "receipt": receipt_name,
+            "detail": "learned state only · n_B %s" % b.get("n_B_rows"),
+        }
+    )
+    out.append(
+        {
+            "metric": f"{prefix}.next_event.margin_vs_1gram[encoder_only]",
+            "value": float(nll_enc) - float(nll_base),
+            "direction": "lower",
+            "receipt": receipt_name,
+            "detail": "paired CI [%s, %s]" % (b.get("ci_lo"), b.get("ci_hi")),
+        }
+    )
+    return out
+
+
 def _candidates(current: str | None) -> list[dict]:
     """(metric key, value, direction, receipt, detail) from the current receipts.
 
@@ -70,79 +160,15 @@ def _candidates(current: str | None) -> list[dict]:
     out: list[dict] = []
 
     # ---- the demo_v2 outcome receipt (B9.1's producer) --------------------------------
-    ew = _load(EXPERIMENTS / "encoder_win.json")
-    if _fresh(ew, current):
-        b = ew.get("encoder_win") or {}
-        nll_enc, nll_base = b.get("nll_enc"), b.get("nll_base")
-        if isinstance(nll_enc, (int, float)) and isinstance(nll_base, (int, float)):
-            # DEC-685: the metric KEY carries the served-object width. A 179-dim object and a
-            # 200-dim one are different artifacts; promoting one over the other as "the same
-            # record" would compare unlike things (the 200-dim object is better on the outcome
-            # but is not certifiable while a no-signal delivery target gates the card).
-            import re as _re
-
-            _m = _re.search(r"\((\d+) dims\)", str(b.get("served_object") or ""))
-            _k = f"[d{int(_m.group(1))}]" if _m else ""
-            out.append(
-                {
-                    "metric": f"demo_v2.next_event.nll_enc{_k}",
-                    "value": float(nll_enc),
-                    "direction": "lower",
-                    "receipt": "encoder_win.json",
-                    "detail": f"nll_base {nll_base:.6f} · n_B {b.get('n_B_rows')}",
-                }
-            )
-            out.append(
-                {
-                    "metric": f"demo_v2.next_event.margin_vs_1gram{_k}",
-                    "value": float(nll_enc) - float(nll_base),
-                    "direction": "lower",
-                    "receipt": "encoder_win.json",
-                    "detail": f"paired CI [{b.get('ci_lo')}, {b.get('ci_hi')}]",
-                }
-            )
-        per_class = b.get("per_class_nll_enc") or {}
-        per_n = b.get("per_class_n_B") or {}
-        for cls, val in sorted(per_class.items()):
-            n_b = per_n.get(cls)
-            # A class with almost no rows in the scored split is not a record: a 3-row
-            # estimate is noise (DEC-649). Same floor the producer uses to allow a fit.
-            if n_b is not None and int(n_b) < MIN_CLASS_ROWS:
-                continue
-            if isinstance(val, (int, float)):
-                out.append(
-                    {
-                        "metric": f"demo_v2.next_event.nll_enc[{cls}]",
-                        "value": float(val),
-                        "direction": "lower",
-                        "receipt": "encoder_win.json",
-                        "detail": "per-class nll_enc on split B",
-                    }
-                )
+    out += _served_block("encoder_win.json", "demo_v2", current)
     # ---- the encoder-ONLY arm (DEC-674): the learned state alone, no hand statistics ------
-    eo = _load(EXPERIMENTS / "encoder_win_encoder_only.json")
-    if _fresh(eo, current):
-        b = eo.get("encoder_win") or {}
-        nll_enc, nll_base = b.get("nll_enc"), b.get("nll_base")
-        if isinstance(nll_enc, (int, float)) and isinstance(nll_base, (int, float)):
-            out.append(
-                {
-                    "metric": "demo_v2.next_event.nll_enc[encoder_only]",
-                    "value": float(nll_enc),
-                    "direction": "lower",
-                    "receipt": "encoder_win_encoder_only.json",
-                    "detail": "learned shape block only · n_B %s" % b.get("n_B_rows"),
-                }
-            )
-            out.append(
-                {
-                    "metric": "demo_v2.next_event.margin_vs_1gram[encoder_only]",
-                    "value": float(nll_enc) - float(nll_base),
-                    "direction": "lower",
-                    "receipt": "encoder_win_encoder_only.json",
-                    "detail": "paired CI [%s, %s]" % (b.get("ci_lo"), b.get("ci_hi")),
-                }
-            )
+    out += _encoder_only_block("encoder_win_encoder_only.json", "demo_v2", current)
+    # ---- the real stream (the outcome on real data — DEC-723) ---------------------------
+    # The same producer protocol, same A/B split, on the real 12.4M-event store: the
+    # served bank and the encoder-only learned state are DIFFERENT surfaces from the
+    # synthetic demo_v2 ones, so they get their own namespace and records.
+    out += _served_block("real_gpt_win.json", "real_stream", current)
+    out += _encoder_only_block("real_gpt_encoder_only_win.json", "real_stream", current)
     return out
 
 
