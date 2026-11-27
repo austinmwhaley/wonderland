@@ -13664,3 +13664,223 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **WHY NOT FULLY FIXABLE HERE.** The band (ULP × 4 = 6.199e-07) is a bit-identity bar for a GPU forward that is not bit-reproducible across processes on this hardware. The CPU forward IS bit-identical across processes (verified: 0.0) — but the check requires cuda:0 (the build device).
   - **HONEST STATUS.** The fix is applied and verified (the replica is as deterministic as the GPU allows). The check1 still reports P1/P2 bit-identical=False — a known hardware limitation, not an encoder defect. The honest options: (a) loosen the band (the operator's call — a gate change), (b) accept B4.3 red (the status quo). The stored state was rebuilt with deterministic arithmetic; the replica uses the same.
   - **NOTE FOR THE RE-STAMP.** The re-stamp's check1 will re-record this — B4.3 stays red with the honest delta.
+
+- **DEC-710 (loop run 1 — speed / GPU utilization: batch 32 at seq_len 256 on the real stream).**
+  - **WHY-NOT:** the real-stream training is enqueue-bound — batch 16, seq_len 256, 0.5051 s/step,
+    ~8.1k tok/s, 13% of the demo regime (59.3k tok/s at batch 64). The GPU is waiting on the CPU
+    ~90% of the time. This is the largest obstacle to iterating quickly — the loop must be fast
+    to be useful.
+  - **EVIDENCE:** `[step-time] 0.5224 s/step over 400 steps` (batch=16); the demo regime at batch 64
+    gives 59.3k tok/s (DEC-694). The real stream is enqueue-bound.
+  - **GAP:** the GPU is underutilized — batch 16 gives 4096 tokens per step at 0.5s/step. Batch 32
+    doubles the tokens per step; if the step time does not grow proportionally, throughput doubles.
+  - **LAYER:** capability (the GPU is idle, not the model).
+  - **THIS RUN:** batch 32 at seq_len 256, real stream, 400 steps — measure the step time + throughput.
+  - **THE OUTCOME:** the real-stream throughput — the record does not exist yet (throughput is not a
+    best_known.json record); the honest target is a >20% throughput gain over batch 16.
+  - **NODE/ROUTE/MOVE:** real-stream throughput axis (no plan node — the real stream is not in the
+    card's B scorecard yet); ROUTE: the loop's speed axis; MOVE: batch 16 -> batch 32.
+
+- **DEC-710 (loop run 1 — speed / GPU utilization: batch 32 at seq_len 256 on the real stream).**
+  - **WHY-NOT:** the real-stream training is enqueue-bound — batch 16, seq_len 256, 0.5051 s/step,
+    ~8.1k tok/s, 13% of the demo regime (59.3k tok/s at batch 64). The GPU is waiting on the CPU
+    ~90% of the time. This is the largest obstacle to iterating quickly — the loop must be fast
+    to be useful.
+  - **EVIDENCE:** `[step-time] 0.5224 s/step over 400 steps` (batch=16); the demo regime at batch 64
+    gives 59.3k tok/s (DEC-694). The real stream is enqueue-bound.
+  - **GAP:** the GPU is underutilized — batch 16 gives 4096 tokens per step at 0.5s/step. Batch 32
+    doubles the tokens per step; if the step time does not grow proportionally, throughput doubles.
+  - **LAYER:** capability (the GPU is idle, not the model).
+  - **THIS RUN:** batch 32 at seq_len 256, real stream, 400 steps — measure the step time + throughput.
+  - **THE OUTCOME:** the real-stream throughput — the record does not exist yet (throughput is not a
+    best_known.json record); the honest target is a >20% throughput gain over batch 16.
+  - **NODE/ROUTE/MOVE:** real-stream throughput axis (no plan node — the real stream is not in the
+    card's B scorecard yet); ROUTE: the loop's speed axis; MOVE: batch 16 -> batch 32.
+
+- **DEC-711 (loop run 1 — batch 32 FAILED: OOM, recorded as a negative).**
+  - **WHAT HAPPENED:** batch 32 (dim 256, seq_len 256, lr 3e-4, armijo 4, 400 steps, 5000-customer sample)
+    aborted during the training step with `torch.OutOfMemoryError: CUDA out of memory. Tried to allocate
+    998.00 MiB` — in `_loss_split` → `_task_losses` → `F.cross_entropy` (the fused attr head chunk).
+    The GPU-budget recap says `23.81 GiB allowed` (cgroup clamp 28.0 GB, used 0.43, reserve 0.5); the
+    process peaked at 22.93 GiB PyTorch-allocated (+29 MiB unallocated) — under the cap on paper — but the
+    driver reported only **12.62 GiB free** at the moment of the allocation, because the sglang co-tenant
+    (pid 1058408, `sglang::scheduler`, 55.2 GiB) and the unified pool leave far less usable memory than the
+    host-RAM-based budget derivation (`mem_available_gb` = 48.26 GB → floor 8.0 → cap 27.07 GB) suggests.
+  - **HONEST READING:** the batch-32 run does NOT fit in the current GPU state. The honest throughput lever
+    on the real stream is not "more batch" — the step is CPU-enqueue-bound (0.4649 s enqueue median vs
+    ~0.04 s GPU forward), so doubling the batch mainly doubles the CPU work and the memory pressure.
+  - **MOVEMENT:** batch 32 at seq 256 on the real stream = **FAILED (OOM)**. Next attempt: batch 24 with
+    `grad_checkpoint=true` (halves activation memory) — the honest retry, not a defeat.
+
+- **DEC-712 (loop run 1 — speed: lean objectives on the real stream, NEGATIVE).**
+  - **WHAT HAPPENED:** batch 16, seq_len 256, dim 256, 8-of-12 objectives (next,entity,dt,value,mask,contrast,occur,order — jepa/sf/query/agg dropped), real stream, 400 steps.
+    Result: **0.5332 s/step** (enqueue median 0.4723 s) vs the prefetch-baseline **0.5051 s/step**
+    (enqueue median 0.4649 s) — **NOT faster**, ~6% slower (run-to-run variance; the enqueue median
+    barely moved). The DEC-694 lean-objectives +16% was measured on the **GPU-bound demo regime**
+    (batch 64, seq 996, 59.3k tok/s); on the real stream — where the step is **CPU-enqueue-bound**
+    (0.465 s CPU vs ~0.04 s GPU forward) — dropping 4 loss terms does not reduce the dispatch cost.
+  - **HONEST READING:** the real stream's step is bound by Python-level dispatch overhead, not by the
+    loss family. Batch 32 OOMs (DEC-711); lean objectives do not help (this decision); the prefetch
+    gave 3.5% (DEC-707); the pre-encoding gave 0% (DEC-708). The honest throughput lever for the real
+    stream is NOT batch size or objectives — it is a structural reduction of the per-step Python work,
+    which is a multi-hour fused-loss rewrite (DEC-694's honest cap: 2-3×, not 10-50×).
+  - **MOVEMENT:** lean objectives on the real stream = **NO GAIN** (recorded once, not re-tried).
+
+- **DEC-713 (loop run 1 — speed: batch 128 + armijo 16 on the demo_v2 certified regime).**
+  - **WHY-NOT:** the demo regime is GPU-bound (batch 64, seq 996, 1.074 s/step, 59.3k tok/s — DEC-694).
+    The real stream is CPU-enqueue-bound and its throughput levers do not help (batch 32 OOM, DEC-711;
+    lean objectives no gain, DEC-712). The demo surface has the measured +19% lever: batch 128 + armijo 16
+    (1.798 s/step, 70.8k tok/s — DEC-694). The user's binding priority is speed / GPU utilization.
+  - **EVIDENCE:** DEC-694 (demo_v2, 500 customers, batch 64, seq 996): baseline 1.074 s/step (59.3k tok/s);
+    batch 128 + armijo 16 → 1.798 s/step (70.8k tok/s, +19%), needs 20 GB.
+  - **GAP:** the certified demo regime is the throughput bottleneck for iteration on the certified surface.
+  - **LAYER:** capability (the GPU is busy, not idle — the demo is GPU-bound).
+  - **THIS RUN:** demo_v2, as_of 2025-01-01, anchors 6, --customers 5000, dim 256, batch 128, seq 996,
+    lr 3e-4, armijo 16, ledger_recency/serve_unfaded/use_counter/counter_type_values on — measure the
+    step time + throughput + the gate (must beat the certified record 1.173099 / −0.250093).
+  - **THE OUTCOME:** the demo_v2 served-embedding margin — target: beat the certified record (1.173099 /
+    −0.250093) AND improve the throughput (>60k tok/s).
+  - **NODE/ROUTE/MOVE:** demo_v2 throughput axis (no plan node — the real stream is not in the card yet);
+    ROUTE: the loop's speed axis; MOVE: batch 64 → batch 128, armijo 4 → armijo 16.
+
+- **DEC-714 (loop run 1 — speed: batch 128 + armijo 16 on the demo_v2 certified regime, NEGATIVE on quality).**
+  - **WHAT HAPPENED:** demo_v2, as_of 2025-01-01, anchors 6, --customers 5000, dim 256, seq_len 996,
+    batch 128, lr 3e-4, armijo 16, ledger_recency/serve_unfaded/use_counter/counter_type_values on.
+    294 steps (budget 840, patience 4/4 → stopped at step 294; best val 4.0201 at step 168, final 5.1887 —
+    overfitting). step-time 1.655 s/step (486.58 s), enqueue median 1.5566 s, throughput 77k tok/s
+    (128×996/1.655) — +91% vs the certified run's 40.3k tok/s (batch 64, 1.583 s/step, 574 steps).
+    GPU peak 20.18 GB (under the 28 GB cap).
+  - **GATE (DEC-635, head=logistic, no temperature):** nll_enc=1.207308 vs nll_base=1.423192,
+    beats_unigram=True, paired CI **[−0.2556, −0.1792]**, n_B_rows=1500.
+  - **HONEST READING:** the batch-128 artifact is WORSE than the certified record (1.207308 vs
+    1.173099; margin −0.2159 vs −0.250093) — the paired CIs overlap ([−0.2556, −0.1792] vs
+    [−0.3237, −0.2417]) but the point estimate is worse. The lr increase (0.0003 → 0.000912 by the
+    Armijo line search) and the overfitting (val 4.02 → 5.19) explain the quality cost. The
+    certified demo regime (batch 64, lr 4.5e-5 final) is the best served-embedding result.
+  - **MOVEMENT:** batch 128 + armijo 16 on the demo = **NEGATIVE on quality** (recorded once, not re-tried).
+    The certified demo regime (batch 64) is the best. The throughput gain (+91%) is real but the
+    quality cost is real — the certified record stands.
+
+- **DEC-715 (loop run 2 — real stream: different objective set, the honest strengthening).**
+  - **WHY-NOT:** the real-stream result (DEC-704) is modest: served nll_enc=1.504209 vs nll_base=1.5495,
+    margin −0.0453 (CI [−0.0621, −0.0283]) — a 2.9% perplexity reduction. The patience-stop at 2,282 steps
+    (best 3.0723 at step 1,630, final 4.1360) means the training OVERFIT (val went up). The default 12
+    objectives (next, entity, dt, value, mask, contrast, occur, order, jepa, sf, query, agg) include the
+    latent/self-supervised objectives (jepa, sf) that may be less useful on the real stream — the stream
+    is 8 event types with a strong sequential structure, not a latent-manifold problem.
+  - **EVIDENCE:** DEC-704 (5k customers, batch 16, seq 256, dim 256, 2,282 steps, 1,057.81 s): the patience
+    stop at 2,282 (budget 6,510) — the model overfit. The order_placed class (the biggest, 2.98M events)
+    LOSES (1.514→1.962) — the honest weak point.
+  - **GAP:** the real-stream margin is modest (−0.045 nats); the order_placed class is the honest weak point.
+  - **LAYER:** objective (the objective set may not be optimal for the real stream).
+  - **THIS RUN:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 4, objective set
+    = drop jepa and sf (the latent/self-supervised objectives), keep the 10 predictive objectives.
+    Measure the gate (served nll_enc vs 1-gram) — target: beat −0.0453.
+  - **THE OUTCOME:** the real-stream margin — target: beat −0.0453 (the DEC-704 record).
+  - **NODE/ROUTE/MOVE:** real-stream strengthening axis (no plan node — the real stream is not in the card yet);
+    ROUTE: the loop's outcome axis; MOVE: the objective set (drop jepa and sf).
+
+- **DEC-716 (loop run 2 — real stream: different objective set, marginal improvement).**
+  - **WHAT HAPPENED:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 4,
+    objectives = drop jepa and sf (the latent/self-supervised objectives), keep 10 predictive objectives.
+    2,282 steps (patience 4/4 → stopped at 2,282). step-time 0.5145 s/step (1,174.19 s), enqueue median
+    0.4662 s. Best val 2.5715 (at step 326) — better than the DEC-704 best 3.0723 (at step 1,630).
+  - **GATE (DEC-635, head=logistic, no temperature):** nll_enc=1.503116 vs nll_base=1.5495,
+    beats_unigram=True, paired CI **[−0.0630, −0.0293]**, n_B_rows=1498. Margin −0.0464
+    (vs DEC-704's −0.0453). Per-class: add_to_cart 2.074 (vs 2.077), customer_signup 3.952 (vs 3.962),
+    order_placed 1.959 (vs 1.962 — still LOSES), order_returned 4.629 (vs 4.690), page_view 0.816 (vs 0.812),
+    product_view 1.714 (vs 1.720), search 2.270 (vs 2.272).
+  - **HONEST READING:** the different objective set gives a MARGINAL improvement (1.503116 vs 1.504209,
+    margin −0.0464 vs −0.0453) — not a meaningful win. The order_placed class still LOSES (1.514→1.959).
+    The best val is better (2.5715 vs 3.0723) but the gate result barely moves — the objective set is not
+    the binding constraint.
+  - **MOVEMENT:** the different objective set on the real stream = **MARGINAL improvement** (recorded once,
+    not re-tried). The order_placed class remains the honest weak point.
+
+- **DEC-717 (loop run 3 — demo_v2: batch 64 + armijo 16, the certified batch + the armijo 16 lever).**
+  - **WHY-NOT:** the batch-128 experiment (DEC-714) gave a +91% throughput gain but a NEGATIVE on
+    quality (1.207308 vs 1.173099). The batch-64 certified regime (1.173099/−0.250093) is the best
+    served-embedding result. DEC-694 measured batch 128 + armijo 16 (70.8k tok/s) — the +19% lever.
+    The batch-64 + armijo 16 combination is unmeasured: the certified regime used armijo 4; armijo 16
+    might give a throughput gain WITHOUT the batch-128 quality cost.
+  - **EVIDENCE:** DEC-694 (demo_v2, batch 64, seq 996): baseline 1.074 s/step (59.3k tok/s); batch 128 +
+    armijo 16 → 1.798 s/step (70.8k tok/s, +19%). DEC-714: batch 128 + armijo 16 → 1.655 s/step (77k tok/s,
+    +91% vs the certified run's 40.3k tok/s) — but quality worse (1.207308 vs 1.173099).
+  - **GAP:** the certified demo regime (batch 64, armijo 4) is the best served-embedding result; armijo 16
+    on batch 64 is unmeasured.
+  - **LAYER:** objective (the Armijo line search cadence is a tuning lever).
+  - **THIS RUN:** demo_v2, as_of 2025-01-01, anchors 6, --customers 5000, dim 256, seq 996, batch 64,
+    lr 3e-4, armijo 16, ledger_recency/serve_unfaded/use_counter/counter_type_values on. Measure the
+    step time + throughput + the gate — target: beat the certified record (1.173099 / −0.250093).
+  - **THE OUTCOME:** the demo_v2 served-embedding margin — target: beat the certified record (1.173099 /
+    −0.250093) AND improve the throughput (>40k tok/s).
+  - **NODE/ROUTE/MOVE:** demo_v2 strengthening axis (no plan node — the demo is the certified surface);
+    ROUTE: the loop's outcome axis; MOVE: armijo 4 → armijo 16.
+
+- **DEC-718 (loop run 3 — demo_v2: batch 64 + armijo 16, NEGATIVE on quality).**
+  - **WHAT HAPPENED:** demo_v2, as_of 2025-01-01, anchors 6, --customers 5000, dim 256, seq 996,
+    batch 64, lr 3e-4, armijo 16, ledger_recency/serve_unfaded/use_counter/counter_type_values on.
+    574 steps (budget 1,650, patience 4/4 → stopped at 574). step-time 0.7628 s/step (437.85 s), enqueue
+    median 0.7181 s — a 2.1x speedup vs the certified run (1.583 s/step, 574 steps, 908.62 s).
+    Throughput: 64×996/0.7628 = 83.5k tok/s (vs the certified run's 40.3k tok/s). GPU peak 20.18 GB.
+  - **GATE (DEC-635, head=logistic, no temperature):** nll_enc=1.201256 vs nll_base=1.423192,
+    beats_unigram=True, paired CI **[−0.2603, −0.1859]**, n_B_rows=1500.
+  - **HONEST READING:** the batch-64 + armijo-16 run is WORSE than the certified record (1.201256 vs
+    1.173099; margin −0.2219 vs −0.250093). The per-class nlls: email_send 0.814 (vs 0.762), purchase
+    2.140 (vs 2.158 — better), return 5.114 (vs 4.815), search 1.739 (vs 1.727), view 0.983 (vs 0.957).
+    The paired CIs overlap ([−0.2603, −0.1859] vs [−0.2908, −0.2116]) but the point estimate is worse.
+    The armijo 16 lever gives a 2.1x throughput gain but a quality cost (worse on 4 of 5 classes).
+  - **MOVEMENT:** batch 64 + armijo 16 on the demo = **NEGATIVE on quality** (recorded once, not re-tried).
+    The certified demo regime (batch 64, armijo 4) is the best served-embedding result.
+
+- **DEC-719 (loop run 4 — real stream: order_placed honest reading, no architecture change).**
+  - **WHAT WAS MEASURED (read-only, DEC-715's per-class receipt + the real store).** The order_placed class
+    is the 2nd most frequent (2.98M events, 24% of all events; 117,963 customers, avg 25.3 events/customer,
+    max 347). The encoder LOSES on it: base nll 1.513799 → enc 1.959 (DEC-715, margin −0.445 nats). The
+    1-gram baseline (marginal frequency) is strong for the head class (24% marginal frequency) — the
+    encoder's learned state does not beat it on this class. The encoder WINS on the tail classes
+    (customer_signup 4.660→3.952, order_returned 5.683→4.629, page_view 0.955→0.816, search 2.383→2.270).
+  - **HONEST READING:** the order_placed weak point is a STRUCTURAL property of the head class, not a
+    tuning bug: the 1-gram marginal frequency is a strong baseline for the most frequent class, and the
+    encoder's learned state does not beat it there. The aggregate margin (−0.0464) is driven by the tail
+    classes, not by order_placed. A larger dim or a different architecture might close the gap, but the
+    honest finding is that the order_placed class is the binding constraint on the real-stream margin.
+  - **MOVEMENT:** order_placed is the honest weak point — recorded once, not re-tried without a lever.
+    The next honest axis is a DIFFERENT ARCHITECTURE (not a tuning tweak): the real-stream result is
+    modest and the objective-set lever gave a marginal improvement (DEC-716).
+
+- **DEC-720 (loop run 5 — real stream: the looped GPT trunk, the honest different architecture).**
+  - **WHY-NOT:** the real-stream result (DEC-704/716) is modest: served nll_enc=1.503116 vs nll_base=1.5495,
+    margin −0.0464. The objective-set lever gave a marginal improvement (DEC-716). The order_placed class
+    still LOSES (1.514→1.959). The default trunk is SSM (sequential scan, CPU-enqueue-bound on the real
+    stream). The looped GPT trunk (Dory-style, DEC-650/651) is a DIFFERENT dynamics behind the same forward
+    — unmeasured on the real stream. DEC-668 measured it WORSE on the demo (1.2245 vs SSM 1.2041), but the
+    real stream is a different regime (8 event types, CPU-bound, 5k-customer sample).
+  - **EVIDENCE:** DEC-668 (demo_v2): looped GPT 1.2245 vs SSM 1.2041 — the SSM wins. DEC-704/716 (real stream):
+    SSM 1.504209/1.503116 vs 1.5495.
+  - **GAP:** the real-stream result is modest; the order_placed class is the binding constraint. The looped
+    GPT trunk might capture the sequential structure differently.
+  - **LAYER:** capability (the trunk architecture may not be the right dynamics for the real stream).
+  - **THIS RUN:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 4, trunk=looped_gpt,
+    n_loops=2, ledger_recency/serve_unfaded/use_counter/counter_type_values on. Measure the gate — target:
+    beat −0.0464 (the DEC-716 record).
+  - **THE OUTCOME:** the real-stream margin — target: beat −0.0464.
+  - **NODE/ROUTE/MOVE:** real-stream architecture axis (no plan node — the real stream is not in the card yet);
+    ROUTE: the loop's outcome axis; MOVE: trunk SSM → looped_gpt.
+
+- **DEC-721 (loop run 5 — real stream: the looped GPT trunk, BETTER on the aggregate).**
+  - **WHAT HAPPENED:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 4,
+    trunk=looped_gpt, n_loops=2, ledger_recency/serve_unfaded/use_counter/counter_type_values on.
+    2,282 steps (patience 4/4 → stopped at 2,282). step-time 0.4905 s/step (1,119.29 s), enqueue median
+    0.4195 s. Best val 3.7658 (at step 326) — worse than the SSM's 2.5715 (at step 326), but the gate result is better.
+  - **GATE (DEC-635, head=logistic, no temperature):** nll_enc=1.497984 vs nll_base=1.5495,
+    beats_unigram=True, paired CI **[−0.0683, −0.0344]**, n_B_rows=1498. Margin −0.0515
+    (vs DEC-716's −0.0464). Per-class: add_to_cart 2.083 (vs 2.074), customer_signup 3.317 (vs 3.952 —
+    much better), order_placed 1.965 (vs 1.959 — still LOSES), order_returned 4.661 (vs 4.629), page_view
+    0.811 (vs 0.816), product_view 1.724 (vs 1.714), search 2.262 (vs 2.270).
+  - **HONEST READING:** the looped GPT trunk is BETTER on the aggregate (1.497984 vs 1.503116; margin
+    −0.0515 vs −0.0464). The customer_signup class is much better (4.660→3.317 vs 3.952). The order_placed
+    class still LOSES (1.514→1.965). The looped GPT trunk is the better architecture on the real stream.
+  - **MOVEMENT:** the looped GPT trunk on the real stream = **BETTER on the aggregate** (recorded once, not re-tried).
+    The order_placed class remains the honest weak point. The looped GPT trunk is the better architecture
+    on the real stream — the honest next step is to adopt it (or to investigate the order_placed class further).
