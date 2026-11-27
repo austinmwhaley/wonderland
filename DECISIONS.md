@@ -14132,3 +14132,44 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     The certified regime stays armijo 1 (the certified artifact); the armijo-4 trade-off is disclosed —
     the certified bundle rebuild is the operator's call. Next honest axis: the certified bundle rebuild
     (operator's call) or a different lever.
+
+- **DEC-729 (loop run 12 — real stream: armijo 8 on the looped GPT trunk, the speed lever on the real stream).**
+  - **WHY-NOT:** the real stream is enqueue-bound (0.50 s/step, enqueue 0.43 s — the CPU is the
+    bottleneck). The Armijo line search runs every 4th step (armijo_every=4) — a full no-grad forward
+    + comparison each time. The certified regime (armijo 1) is 1.66x slower than armijo 4 (DEC-728) —
+    the line-search frequency is a real cost. armijo 8 on the real stream is unmeasured — the speed
+    lever the real-stream regime has not seen.
+  - **EVIDENCE:** DEC-728 (certified demo_v2, armijo 1 → 4): 1.3535 → 0.8184 s/step (1.66x). DEC-725
+    (real stream, armijo 4, n_loops=3): 0.5025 s/step, nll_enc=1.496068/−0.053432.
+  - **GAP:** the real-stream regime has not been measured with armijo 8.
+  - **LAYER:** throughput/tuning (the Armijo cadence — the line-search overhead, a tuning lever).
+  - **THIS RUN:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 8,
+    trunk=looped_gpt, n_loops=3, ledger_recency/serve_unfaded/use_counter/counter_type_values on.
+    Measure the gate (served + encoder-only) — target: beat the d272 record (1.496068 / −0.053432)
+    AND improve the step time (vs 0.5025 s/step).
+  - **THE OUTCOME:** the real-stream margin + step time — target: beat −0.053432 AND improve throughput.
+  - **NODE/ROUTE/MOVE:** real-stream speed axis; ROUTE: the loop's speed axis (the operator's priority);
+    MOVE: armijo 4 → armijo 8.
+
+- **DEC-729 (loop run 12 — real stream: armijo 8 on the looped GPT trunk, FASTER, marginally worse on the aggregate).**
+  - **WHAT HAPPENED:** real stream, 5k customers, batch 16, seq 256, dim 256, lr 3e-4, armijo 8,
+    trunk=looped_gpt, n_loops=3, ledger_recency/serve_unfaded/use_counter/counter_type_values on.
+    2,282 steps (patience 4/4 → stopped), **0.4597 s/step (1,048.97 s) — 1.09x faster than armijo 4
+    (0.5025 s/step)**, enqueue median 0.4156 s. Best val 3.7443 (at step 652).
+  - **GATE (DEC-635, head=logistic, no temperature):** served nll_enc=1.496539 vs nll_base=1.5495,
+    margin **−0.052961**, paired CI [−0.0686, −0.0356], n_B_rows=1498. Encoder-only (dims 0:256):
+    nll_enc=1.495608, margin −0.053892, paired CI [−0.0720, −0.0364]. Per-class (served): add_to_cart
+    2.079 (worse), customer_signup 3.533 (worse), order_placed **1.955 (BEAT the record 1.960199)**,
+    order_returned **4.499 (BEAT the record 4.547939)**, page_view 0.812 (tie), product_view 1.717
+    (worse), search 2.262 (worse).
+  - **HONEST READING:** armijo 8 is a small speed lever (1.09x) for a ~0.0005-nat quality cost — the
+    aggregate is WORSE than the n_loops=3/armijo-4 record (1.496539 vs 1.496068; margin −0.052961 vs
+    −0.053432) and the encoder-only is worse (1.495608 vs 1.495113). But it BEATS the per-class records
+    on the two classes that matter most to the honest weak point: **order_placed (1.955 vs 1.960199 —
+    the class still LOSES vs base 1.514, but it is beaten) and order_returned (4.499 vs 4.547939)**.
+    2 records promoted.
+  - **MOVEMENT:** armijo 8 on the real stream = **FASTER (1.09x), marginally worse on the aggregate,
+    better on 2 per-class records (order_placed, order_returned)**. The aggregate record holds (n_loops=3,
+    armijo 4): 1.496068/−0.053432. The order_placed class remains the honest weak point (still loses vs
+    its 1-gram base). The line-search frequency lever saturates quickly — the honest next lever is
+    elsewhere.

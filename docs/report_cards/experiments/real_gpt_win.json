@@ -1,9 +1,9 @@
 {
   "_meta": {
     "behavior_hash": "19cb8a0cbcdc755b",
-    "command": "measure_encoder_win.py --products /tmp/opencode/real_gpt4 --demo /tmp/opencode/real_demo5k --head logistic --out /tmp/opencode/real_gpt4_win.json",
-    "generated_at": "2026-11-27T10:03:17+00:00",
-    "git_commit": "2c8314d6eac529fce1dfa33ef322ce91ee11c693",
+    "command": "measure_encoder_win.py --products /tmp/opencode/real_gpt3_a8 --demo /tmp/opencode/real_demo5k --head logistic --out /tmp/opencode/real_gpt3_a8_win.json",
+    "generated_at": "2026-11-27T11:22:09+00:00",
+    "git_commit": "06fa2959119e402d0909c324a1e3630abb22b190",
     "producer": "measure_encoder_win.py"
   },
   "complete": true,
@@ -12,8 +12,8 @@
     "beats_unigram": true,
     "calibration": "none",
     "calibration_weights": null,
-    "ci_hi": -0.03626323183129831,
-    "ci_lo": -0.06915447328476794,
+    "ci_hi": -0.03559436861689326,
+    "ci_lo": -0.06862987442924087,
     "classes": [
       "add_to_cart",
       "customer_signup",
@@ -31,10 +31,10 @@
     "n_B_rows": 1498,
     "n_customers": 5000,
     "nll_base": 1.5495,
-    "nll_enc": 1.496179,
+    "nll_enc": 1.496539,
     "paired_ci_enc_minus_base": [
-      -0.06915447328476794,
-      -0.03626323183129831
+      -0.06862987442924087,
+      -0.03559436861689326
     ],
     "per_class_n_A": {
       "add_to_cart": 424,
@@ -64,13 +64,13 @@
       "search": 2.382544
     },
     "per_class_nll_enc": {
-      "add_to_cart": 2.076325,
-      "customer_signup": 3.42092,
-      "order_placed": 1.962062,
-      "order_returned": 4.547939,
-      "page_view": 0.812023,
-      "product_view": 1.715006,
-      "search": 2.26309
+      "add_to_cart": 2.078604,
+      "customer_signup": 3.532832,
+      "order_placed": 1.954815,
+      "order_returned": 4.498992,
+      "page_view": 0.812081,
+      "product_view": 1.716513,
+      "search": 2.262002
     },
     "recent_k": 0,
     "served_object": "frozen bank embedding (272 dims)",
@@ -86,10 +86,10 @@
     "served_embeddings": 5000
   },
   "products": {
-    "path": "/tmp/opencode/real_gpt4",
-    "registry_sha256": "d63939d82daf2fdd",
-    "tag": "0.11.0r364827-b16d256e3lr1e-02oe18f3530"
+    "path": "/tmp/opencode/real_gpt3_a8",
+    "registry_sha256": "33ebb3440f9f871e",
+    "tag": "0.11.0r364827-b16d256e3lr1e-02oa837febd"
   },
   "protocol": "DEC-635: the multinomial logistic head (the adopted consumer, DEC-649) on the frozen bank embedding must beat the pooled 1-gram baseline on the customer event stream. The head is fit on split A (70% of customers) and scored on split B, with the head's own categorical likelihood (no post-hoc temperature); the paired bootstrap CI (2000 resamples) of (nll_enc - nll_base) must exclude 0. The outcome: the encoder is a foundation, not a green receipt.",
-  "seconds": 200.1
+  "seconds": 164.4
 }
