@@ -2,8 +2,8 @@
   "_meta": {
     "behavior_hash": "19cb8a0cbcdc755b",
     "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_donor.py --products looking_glass/artifacts/cfm_v2k_vf2_c32rvd --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_donor.json",
-    "generated_at": "2026-11-27T15:59:08+00:00",
-    "git_commit": "5db9b022ef2e4726d271eacdba3f2466439deb2b",
+    "generated_at": "2026-11-27T16:12:42+00:00",
+    "git_commit": "6ea05125e7ed958ac2bb372d353860ff4d4865f1",
     "producer": "measure_donor.py"
   },
   "combined_protocol": "v2 (DEC-594): table_E = mean(table ridge, E ridge) \u2014 a fixed ensemble of the two fitted heads, no weights fit on B; the v1 hstack(fair,E) arm is recorded alongside as table_E_hstack",
@@ -102,7 +102,7 @@
       "table_seq_E": 0.4449639975661983
     }
   },
-  "seconds": 5.5,
+  "seconds": 5.6,
   "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899",
   "targets": {
     "y_churn_90": {

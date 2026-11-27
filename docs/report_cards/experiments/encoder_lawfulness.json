@@ -2,8 +2,8 @@
   "_meta": {
     "behavior_hash": "19cb8a0cbcdc755b",
     "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_construction_law.py --products looking_glass/artifacts/cfm_v2k_vf2_cert --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_lawfulness.json",
-    "generated_at": "2026-11-27T15:56:25+00:00",
-    "git_commit": "5db9b022ef2e4726d271eacdba3f2466439deb2b",
+    "generated_at": "2026-11-27T16:10:02+00:00",
+    "git_commit": "6ea05125e7ed958ac2bb372d353860ff4d4865f1",
     "producer": "measure_construction_law.py"
   },
   "checks": {
@@ -41,7 +41,7 @@
       "evidence": "renamed client_id/occurred_at/event/attributes/total -> onboard resolved {'customer_key': 'client_id', 'event_ts': 'occurred_at', 'event_type': 'event', 'brand': None, 'entity_type': None, 'entity_id': None, 'source_table': 'source_table', 'value': 'value', 'event_attributes': ['attributes', 'total']}; 2341648 rows kept (source 2341648); 5000 customers encoded; encoder trained on the resolved stream (d=64,L=1,e=1): E finite=True, best=50.8919; zero pipeline-code edits",
       "n_customers": 5000,
       "n_rows": 2341648,
-      "seconds": 94.1,
+      "seconds": 92.8,
       "working": true
     }
   },
@@ -78,6 +78,6 @@
     "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
   },
   "scan_merge_delta": 8.881784197001252e-16,
-  "seconds": 108.3,
+  "seconds": 106.4,
   "tag": "0.11.0r490759-b64d256e3lr1e-04o4c3b5899"
 }

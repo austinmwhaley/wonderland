@@ -2,8 +2,8 @@
   "_meta": {
     "behavior_hash": "19cb8a0cbcdc755b",
     "command": "/home/austin_whaley/Documents/Repos/wonderland/scripts/measure_minimality_law.py --products looking_glass/artifacts/cfm_v2k_vf2_c32 --demo looking_glass/artifacts/demo_v2 --out /home/austin_whaley/Documents/Repos/wonderland/docs/report_cards/experiments/encoder_minimality.json",
-    "generated_at": "2026-11-27T15:59:25+00:00",
-    "git_commit": "5db9b022ef2e4726d271eacdba3f2466439deb2b",
+    "generated_at": "2026-11-27T16:12:58+00:00",
+    "git_commit": "6ea05125e7ed958ac2bb372d353860ff4d4865f1",
     "producer": "measure_minimality_law.py"
   },
   "block_dim": 16,
@@ -192,7 +192,7 @@
     "registry_sha256": "340c6a15676d39dd",
     "tag": "0.11.1r490760-b64d256e3lr4e-05o4c3b5899"
   },
-  "seconds": 15.6,
+  "seconds": 15.4,
   "served_dim": 48,
   "served_shape_dim": 32,
   "shape_certificate": {

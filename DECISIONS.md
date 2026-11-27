@@ -14581,3 +14581,28 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     rebuild makes it certifiable. The certified bundle is gitignored (not in git) — the backup preserves it.
   - **NODE/ROUTE/MOVE:** the certification/freshness axis; ROUTE: the loop's record axis; MOVE: the
     certified artifacts rebuild (the fresh certified_p2 model → cfm_v2k_vf2 → c32rvd → bank → cert).
+
+- **DEC-740 (the certified bundle rebuild + the re-stamp — the gap log resolved).**
+  - **WHAT HAPPENED:** backed up the certified artifacts (/tmp/opencode/backup_cert_artifacts), rebuilt
+    the certified bundle from the fresh certified_p2 model (patience 2 + armijo 1 — the current record):
+    cfm_v2k_vf2 (base 272) → cfm_v2k_vf2_c32rvd (compact 59) → cfm_v2k_vf2_bank (179-dim bank) →
+    cfm_v2k_vf2_cert (bank 179, base 272, donor-only 106, port 307) → cfm_v2k_vf2_port (307-dim port).
+    Fixed a real bug in build_b_cert_bundle.py (_table_dim selected len(state_embeddings) instead of
+    len(embedding) — the DEC-673 commit introduced it; the build worked only because the 179-dim literal
+    was still in the manifest). Re-stamped the card (measure_certification_law.py — the 13 B producers +
+    S1-S6, one command): **S6 working=True, 23 rows PASS, 1 FAIL, 0 UNKNOWN**, plan root 39/40.
+  - **THE 1 FAIL — B4.3 (Action-invariance):** the known B4.3 replica band issue (DEC-709) — P1/P2
+    bit-identical=False; P1 vs stored S 1.737e-04 (band 6.021e-07). The band is not achievable on this GPU
+    (the GPU forward is nondeterministic across processes). The honest delta is recorded; the band is the
+    operator's call (a gate change).
+  - **MOVEMENT:** the certified demo_v2 surface is re-certified on the current tree — the four judge legs
+    (supervised/unsupervised/RL/simulator), B3.6, B6.3, B5.1, P3 and the B+C consequence are all green
+    on fresh receipts (0 UNKNOWN). The certified bundle reflects the fresh certified_p2 model (patience 2
+    + armijo 1, the current record: served 1.179751/−0.243441). The card is current: 23 rows PASS, 1 FAIL
+    (B4.3, the honest known limitation), 0 UNKNOWN.
+  - **THE GAPS (honest, remaining):** (1) the ridge head does not beat the 1-gram (0/14 cells) — the
+    shipping consumer head; estimation-efficiency limited — a pre-registered estimation-efficiency axis is
+    the honest next step. (2) The real-stream result is measured but not certified on the card — the four
+    legs are not re-measured on the real stream (the card certifies the synthetic demo). (3) order_placed
+    loses (1.514 → 1.955) — structural (the head class), no honest lever. (4) B4.3 — the band is the
+    operator's call.
