@@ -1,0 +1,96 @@
+{
+  "_meta": {
+    "command": "scripts/task_suite.py",
+    "generated_at": "2026-12-01T17:21:05+00:00",
+    "git_commit": "e87ff77",
+    "producer": "task_suite.py",
+    "products": "/home/austin_whaley/Documents/Repos/wonderland/looking_glass/artifacts/cfm_v2k_vf2_cert",
+    "demo": "/home/austin_whaley/Documents/Repos/wonderland/looking_glass/artifacts/demo_v2",
+    "served_object": "frozen bank embedding (179 dims)",
+    "n_A": 3515,
+    "n_B": 1485,
+    "seconds": 9.5
+  },
+  "kind": "task_suite",
+  "protocol": "frozen: the six tasks (y_churn_90/y_margin_90/y_value_90/y_orders_90/y_next_days_90), the A/B split (encoder_samples), the foundation arm (standardized ridge on the frozen served embedding), the traditional arm (GBM on the PATH A wide-table features, no y_*), the paired bootstrap CI (N_BOOT=2000, SEED=65537), and the win bar (CI excludes 0 AND delta >= 2x the SE). Frozen before the run.",
+  "rows": [
+    {
+      "task": "y_churn_90",
+      "description": "90-day churn (classification)",
+      "metric": "auc",
+      "degenerate": false,
+      "foundation": 0.7570104912246299,
+      "traditional": 0.49931365820178447,
+      "delta": 0.25769683302284546,
+      "ci_lo": 0.16572863478319896,
+      "ci_hi": 0.3453362145519978,
+      "se": 0.045837901587478566,
+      "win": true,
+      "n_B": 1485
+    },
+    {
+      "task": "y_margin_90",
+      "description": "90-day gross margin (regression)",
+      "metric": "r2",
+      "degenerate": false,
+      "foundation": 0.4951885284803572,
+      "traditional": 0.46905462300128675,
+      "delta": 0.026133905479070463,
+      "ci_lo": -0.10947636658404206,
+      "ci_hi": 0.18108404810283388,
+      "se": 0.07794441960149393,
+      "win": false,
+      "n_B": 1485
+    },
+    {
+      "task": "y_value_90",
+      "description": "90-day order value (regression)",
+      "metric": "r2",
+      "degenerate": false,
+      "foundation": 0.4951944238020638,
+      "traditional": 0.46892109145424243,
+      "delta": 0.026273332347821365,
+      "ci_lo": -0.11059683457562937,
+      "ci_hi": 0.18390494113097702,
+      "se": 0.0790938002667109,
+      "win": false,
+      "n_B": 1485
+    },
+    {
+      "task": "y_orders_90",
+      "description": "90-day order count (regression)",
+      "metric": "r2",
+      "degenerate": false,
+      "foundation": 0.5146159249377207,
+      "traditional": 0.41966730103677197,
+      "delta": 0.09494862390094871,
+      "ci_lo": 0.027489980101265233,
+      "ci_hi": 0.19075247827221617,
+      "se": 0.04429611113293917,
+      "win": true,
+      "n_B": 1485
+    },
+    {
+      "task": "y_next_days_90",
+      "description": "days to next order (regression)",
+      "metric": "r2",
+      "degenerate": false,
+      "foundation": 0.1522430919404819,
+      "traditional": 0.05030565015114674,
+      "delta": 0.10193744178933517,
+      "ci_lo": 0.056256398779095385,
+      "ci_hi": 0.14964221040802558,
+      "se": 0.0239786084881804,
+      "win": true,
+      "n_B": 1485
+    }
+  ],
+  "summary": {
+    "n_tasks": 5,
+    "n_wins": 3,
+    "win_rate": 0.6,
+    "mean_delta": 0.10139802730800422,
+    "mean_foundation": 0.48285049207705066,
+    "mean_traditional": 0.3814524647690465
+  }
+}
