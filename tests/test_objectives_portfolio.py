@@ -982,3 +982,71 @@ def test_minimality_reader_rejects_nonfrozen_criterion():
     )
     assert rec["status"] == "PARTIAL"
     assert "non-frozen" in rec["evidence"]
+
+
+def test_destroyed_actually_destroys_structure():
+    """DEC-766: the training-time portfolio grade passes pre-encoded sequences
+    (et_idx/dt_arr/...) — _destroyed must permute those too, or real and destroyed
+    are byte-identical and every skill reads 0.0000."""
+    from looking_glass.portfolio import _destroyed
+
+    L = 12
+    s = {
+        "customer": "c1",
+        "event_type": np.array([f"e{i % 4}" for i in range(L)], dtype=object),
+        "ts": [float(i) for i in range(L)],
+        "value": np.arange(L, dtype=np.float32),
+        "co": [[0.0, float(i)] for i in range(L)],
+        "event_ts": np.array([f"2025-01-{(i % 28) + 1:02d}T10:00:00+00:00" for i in range(L)], dtype=object),
+        "attrs": {"brand": np.array([f"b{i % 3}" for i in range(L)], dtype=object)},
+        "numeric": {"revenue": np.arange(L, dtype=np.float32)},
+        "numeric_mask": {"revenue": np.ones(L, dtype=np.float32)},
+        "et_idx": np.arange(L, dtype=np.int64),
+        "attr_idx": {"brand": np.arange(L, dtype=np.int64) % 3},
+        "num_arr": {"revenue": np.arange(L, dtype=np.float32)},
+        "num_mask_arr": {"revenue": np.ones(L, dtype=np.float32)},
+        "dt_arr": np.arange(1, L + 1, dtype=np.float32),
+        "tod_arr": np.arange(L * 4, dtype=np.float32).reshape(L, 4),
+        "value_arr": np.arange(L, dtype=np.float32),
+        "co_arr": np.arange(L * 2, dtype=np.float32).reshape(L, 2),
+        "is_action_arr": (np.arange(L) % 2).astype(np.float32),
+    }
+    d = _destroyed([s], seed=0)[0]
+
+    # raw content fields are permuted (marginals preserved)
+    assert not np.array_equal(d["event_type"], s["event_type"])
+    assert not np.array_equal(d["ts"], s["ts"])
+    assert sorted(d["ts"]) == sorted(s["ts"])
+    assert not np.array_equal(d["value"], s["value"])
+    assert sorted(d["value"]) == sorted(s["value"])
+    # nested raw dicts are permuted
+    assert not np.array_equal(d["attrs"]["brand"], s["attrs"]["brand"])
+    assert not np.array_equal(d["numeric"]["revenue"], s["numeric"]["revenue"])
+    # pre-encoded arrays are permuted — the DEC-766 defect
+    assert not np.array_equal(d["et_idx"], s["et_idx"])
+    assert not np.array_equal(d["dt_arr"], s["dt_arr"])
+    assert not np.array_equal(d["value_arr"], s["value_arr"])
+    assert not np.array_equal(d["attr_idx"]["brand"], s["attr_idx"]["brand"])
+    assert not np.array_equal(d["num_arr"]["revenue"], s["num_arr"]["revenue"])
+    assert not np.array_equal(d["tod_arr"], s["tod_arr"])
+    assert not np.array_equal(d["co_arr"], s["co_arr"])
+    assert not np.array_equal(d["is_action_arr"], s["is_action_arr"])
+    # marginals preserved (permutation, not replacement)
+    assert sorted(np.asarray(d["et_idx"]).tolist()) == sorted(s["et_idx"].tolist())
+    assert sorted(np.asarray(d["numeric_mask"]["revenue"]).tolist()) == sorted(s["numeric_mask"]["revenue"].tolist())
+    # identity/structure fields are untouched
+    assert d["customer"] == s["customer"]
+    assert len(d["event_type"]) == len(s["event_type"])
+
+
+def test_destroyed_is_deterministic_per_seed():
+    from looking_glass.portfolio import _destroyed
+
+    s = {"customer": "c", "event_type": np.array(["a", "b", "c", "d"], dtype=object),
+         "ts": [1.0, 2.0, 3.0, 4.0], "value": np.ones(4, dtype=np.float32),
+         "event_ts": np.array(["t1", "t2", "t3", "t4"], dtype=object),
+         "co": [[0.0, 0.0]] * 4}
+    d1 = _destroyed([s], seed=7)[0]
+    d2 = _destroyed([s], seed=7)[0]
+    assert d1["ts"] == d2["ts"]
+    assert list(d1["event_type"]) == list(d2["event_type"])

@@ -58,27 +58,66 @@ YARDSTICK_PENDING: set = set()
 
 def _destroyed(seqs: list[dict], seed: int) -> list[dict]:
     """Destroy temporal structure per customer: permute the event content
-    jointly (type/brand/entity/value/timestamps move together). Customer
-    identity and sequence length are preserved; marginals are preserved."""
+    jointly — type/attrs/value/timestamps move together; the derived time-gap
+    channels (dt/tod) are re-derived from the permuted timestamps, exactly as
+    the raw collate path does, so both raw and pre-encoded paths grade the same
+    yardstick. Customer identity and sequence length are preserved; content
+    marginals are preserved.
+
+    Handles BOTH raw sequences (``event_type``/``ts``/``value``/``co``/``attrs``/
+    ``numeric``/``numeric_mask``) and pre-encoded ones (``et_idx``/``attr_idx``/
+    ``num_arr``/``num_mask_arr``/``dt_arr``/``tod_arr``/``value_arr``/``co_arr``/
+    ``is_action_arr``): the training-time grade passes pre-encoded sequences, and
+    permuting only the raw string fields leaves the pre-encoded arrays — the
+    only ones the collate fast path reads — byte-identical, so real and destroyed
+    losses are identical and the structure-skill is silently 0.0000 (DEC-766).
+    """
     rng = np.random.default_rng(seed)
-    fields = (
-        "event_type",
-        "brand",
-        "entity_type",
-        "entity_id",
-        "value",
-        "event_ts",
-        "ts",
-        "co",
-    )
     out = []
     for s in seqs:
         L = len(s["event_type"])
         perm = rng.permutation(L)
         d = dict(s)
-        for f in fields:
-            if f in s and s[f] is not None and len(s[f]) == L:
-                d[f] = [s[f][int(i)] for i in perm]
+
+        def _perm(v):
+            if v is None or len(v) != L:
+                return v
+            return [v[int(i)] for i in perm]
+
+        # flat raw fields
+        for f in ("event_type", "event_ts", "ts", "co", "value", "is_action"):
+            if f in s:
+                d[f] = _perm(s.get(f))
+
+        # nested raw dicts
+        for f in ("attrs", "numeric", "numeric_mask"):
+            v = s.get(f)
+            if isinstance(v, dict):
+                d[f] = {k: (_perm(arr) if arr is not None and len(arr) == L else arr) for k, arr in v.items()}
+
+        # pre-encoded arrays — permute the content channels
+        for f in ("et_idx", "value_arr", "co_arr", "is_action_arr"):
+            v = s.get(f)
+            if v is not None and len(v) == L:
+                d[f] = np.asarray([v[int(i)] for i in perm])
+        for f in ("attr_idx", "num_arr", "num_mask_arr"):
+            v = s.get(f)
+            if isinstance(v, dict):
+                d[f] = {k: (np.asarray([arr[int(i)] for i in perm]) if arr is not None and len(arr) == L else arr) for k, arr in v.items()}
+
+        # dt_arr/tod_arr are DERIVED from ts — re-derive them from the permuted
+        # timestamps, exactly as the raw collate path does (DEC-766). The model
+        # reads these channels; permuting the pre-computed values would preserve
+        # the gap marginal and leave the time structure in place.
+        ts_perm = d.get("ts")
+        if ts_perm is not None and L > 1:
+            ts_perm = np.asarray(ts_perm, dtype=np.float64)
+            dd = np.zeros(L)
+            dd[1:] = np.maximum(ts_perm[1:] - ts_perm[:-1], 0.0)
+            d["dt_arr"] = np.log1p(dd).astype(np.float32)
+            from looking_glass.cfm_model import _tod
+
+            d["tod_arr"] = _tod(ts_perm).astype(np.float32)
         out.append(d)
     return out
 
