@@ -287,7 +287,11 @@ def build_cfm_from_blob(blob: dict, *, tag: str = "", strict: bool = False) -> C
         # moved the SERVED embedding by 6e-2 — B4.3's artifact-vs-replica band failed ~2000x.
         mtp_k=int(
             blob.get("mtp_k")
-            or sum(1 for k in (blob.get("state") or {}) if k.startswith("head_mtp.") and k.endswith(".weight"))
+            or sum(
+                1
+                for k in (blob.get("state") or {})
+                if k.startswith("head_mtp.") and k.endswith(".weight")
+            )
         ),
     )
     # DEC-692: the trainer attaches `measure_head` dynamically (cfm_training), so a rebuild

@@ -1021,7 +1021,7 @@ def _preencode_sequences(seqs, vocab):
         et = sq["event_type"]
         sq["et_idx"] = np.asarray([vocab.et.get(str(x), vocab.n_et) for x in et], dtype=np.int64)
         attr_idx = {}
-        for f in (vocab.attrs or {}):
+        for f in vocab.attrs or {}:
             vals = (sq.get("attrs") or {}).get(f)
             lut = vocab.attrs[f]
             bad = vocab.n_attr[f]
@@ -1038,7 +1038,7 @@ def _preencode_sequences(seqs, vocab):
         # Pre-encode them once here — the collate fast path becomes pure indexing.
         num_arr = {}
         num_mask_arr = {}
-        for f in (vocab.numeric_fields or ()):
+        for f in vocab.numeric_fields or ():
             vals = (sq.get("numeric") or {}).get(f)
             num_arr[f] = np.asarray(vals, dtype=np.float32) if vals is not None else None
             nm = (sq.get("numeric_mask") or {}).get(f)
@@ -1057,9 +1057,7 @@ def _preencode_sequences(seqs, vocab):
         sq["dt_arr"] = np.log1p(d).astype(np.float32)
         sq["tod_arr"] = _tod(ts).astype(np.float32)
         sq["cut_val"] = min(L - 1, max(1, int(0.6 * L)))
-        sq["value_arr"] = np.asarray(
-            [_f(v) for v in sq.get("value", [0.0] * L)], dtype=np.float32
-        )
+        sq["value_arr"] = np.asarray([_f(v) for v in sq.get("value", [0.0] * L)], dtype=np.float32)
     return seqs
 
 
@@ -1210,9 +1208,15 @@ def _collate_to_device(host, device):
     }
     # counterfactual period data (RL leg): one transfer per field.
     if host["eff"] is not None:
-        out["eff_act"] = torch.from_numpy(np.ascontiguousarray(host["eff"]["act"])).to(device=device)
-        out["eff_rew"] = torch.from_numpy(np.ascontiguousarray(host["eff"]["rew"])).to(device=device)
-        out["eff_mask"] = torch.from_numpy(np.ascontiguousarray(host["eff"]["mask"])).to(device=device)
+        out["eff_act"] = torch.from_numpy(np.ascontiguousarray(host["eff"]["act"])).to(
+            device=device
+        )
+        out["eff_rew"] = torch.from_numpy(np.ascontiguousarray(host["eff"]["rew"])).to(
+            device=device
+        )
+        out["eff_mask"] = torch.from_numpy(np.ascontiguousarray(host["eff"]["mask"])).to(
+            device=device
+        )
     return out
 
 
@@ -1264,9 +1268,7 @@ class _BatchPrefetch:
         background thread. Call at most once per step, and never while a build is in flight."""
         if self._in_flight:
             raise RuntimeError("a host batch build is already in flight")
-        b = self._rng.choice(
-            self._tr_idx, size=min(self._batch, len(self._tr_idx)), replace=False
-        )
+        b = self._rng.choice(self._tr_idx, size=min(self._batch, len(self._tr_idx)), replace=False)
         self._in_flight = True
         threading.Thread(target=self._build, args=(b,), daemon=True).start()
 
@@ -1521,9 +1523,7 @@ def _attr_mce(model, y_m1, emb_row, tgt_flat, valid_flat, nv, dev, cfg=None):
     return total / nv
 
 
-def _task_losses(
-    model, vocab, items, cfg, aux: dict | None = None, t: dict | None = None
-):
+def _task_losses(model, vocab, items, cfg, aux: dict | None = None, t: dict | None = None):
     """Task losses over a batch. `t` (the collated device tensors) may be passed in
     pre-built (the training loop prefetches the host-side build on a background
     thread and transfers it here) — the values are identical to collating inline.

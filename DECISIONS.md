@@ -13918,6 +13918,17 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **NODE/ROUTE/MOVE:** real-stream record-keeping axis; ROUTE: the loop's record axis; MOVE: the
     frontier ledger tracks the real stream.
 
+- **DEC-723 (loop run 7 — the real-stream frontier recorded, not narrated).**
+  - **WHAT HAPPENED:** the looped-GPT-trunk real-stream receipts (DEC-721/722) were copied into the
+    experiments dir (real_gpt_win.json, real_gpt_encoder_only_win.json) and best_known.py extended with
+    a real_stream family (metric keys real_stream.next_event.nll_enc[d272],
+    real_stream.next_event.margin_vs_1gram[d272], per-class [d272], and the [encoder_only] pair).
+    Also extended the demo_v2 per-class keys to carry the d-tag (consistency with the DEC-685 rule).
+  - **MOVEMENT:** the real-stream frontier is generated, not narrated — 11 records promoted:
+    real_stream d272 served 1.497984 / margin −0.051516 (CI [−0.0683, −0.0344]); encoder-only
+    1.498793 / margin −0.050707 (CI [−0.0663, −0.0353]); per-class records for add_to_cart/customer_signup/
+    order_placed/order_returned/page_view/product_view/search.
+
 - **DEC-724 (loop run 7 — the certified demo_v2 surface is stale; re-measure on the current tree).**
   - **WHY-NOT:** the certified demo_v2 receipts (encoder_win.json, encoder_win_encoder_only.json) carry
     behavior_hash 92f0f8eebfbfb398 / c9862643a2cebbe0 — stale against the current tree (19cb8a0cbcdc755b,
@@ -13965,17 +13976,6 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     the certified bundle (build_b_cert_bundle.py rmtrees the certified artifact — the certified bundle is
     gitignored, not in git). That is the operator's call, not an autonomous one. The card shows
     B9.1 PASS / 20 UNKNOWN honestly — NOT green-by-narration.
-- **DEC-723 (loop run 7 — the real-stream frontier recorded, not narrated).**
-  - **WHAT HAPPENED:** the looped-GPT-trunk real-stream receipts (DEC-721/722) were copied into the
-    experiments dir (real_gpt_win.json, real_gpt_encoder_only_win.json) and best_known.py extended with
-    a real_stream family (metric keys real_stream.next_event.nll_enc[d272],
-    real_stream.next_event.margin_vs_1gram[d272], per-class [d272], and the [encoder_only] pair).
-    Also extended the demo_v2 per-class keys to carry the d-tag (consistency with the DEC-685 rule).
-  - **MOVEMENT:** the real-stream frontier is generated, not narrated — 11 records promoted:
-    real_stream d272 served 1.497984 / margin −0.051516 (CI [−0.0683, −0.0344]); encoder-only
-    1.498793 / margin −0.050707 (CI [−0.0663, −0.0353]); per-class records for add_to_cart/customer_signup/
-    order_placed/order_returned/page_view/product_view/search.
-
 - **DEC-725 (loop run 8 — real stream: the looped GPT trunk with more loops, the Dory elastic lever).**
   - **WHY-NOT:** the real-stream record (DEC-721/723) is the looped GPT trunk, n_loops=2: served
     nll_enc=1.497984 (margin −0.051516, CI [−0.0683, −0.0344]); encoder-only 1.498793 (margin −0.050707).
@@ -15226,3 +15226,28 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
     honest gaps: G3 (the real-stream certification — the operator's call) and G5 (B4.3 — the operator's
     call). The certified surface is at the noise floor — the anchors 8 run is MIXED (the sufficiency
     improves but the transfer worsens).
+
+- **DEC-764 (loop run 10 — the universal donor: anchors 4 on the certified surface — the other side of the anchors lever).**
+  - **WHY-NOT:** the anchors 8 run was MIXED — the sufficiency improves (0.985373 vs 0.977820) but the
+    transfer worsens (0.410871 vs 0.425453). anchors 4 is the other side of the anchors lever — fewer
+    anchor epochs — less training data. The universal donor records with anchors 4 are unmeasured.
+  - **EVIDENCE:** DEC-762 (anchors 8): sufficiency 0.985373 (BEATS the record), transfer 0.410871 (WORSE).
+    DEC-736 (anchors 6): the record (sufficiency 0.978, transfer 0.425, robustness 0.804).
+  - **GAP:** anchors 4 on the certified surface is unmeasured.
+  - **LAYER:** capability/tuning (the anchors — a data-path lever).
+  - **THIS RUN:** certified demo_v2, 5k customers, anchors 4, as-of 2025-01-01, dim 256, batch 64,
+    seq 996, lr 3e-4, train_patience=2, armijo 1, ledger_recency/serve_unfaded/use_counter/
+    counter_type_values on. Rebuild the 179-dim bank + measure the gate + the universal donor records —
+    target: beat the universal donor records (sufficiency 0.978, transfer 0.425, robustness 0.804).
+  - **THE OUTCOME:** the universal donor records — target: beat sufficiency 0.978 / transfer 0.425 /
+    robustness 0.804.
+  - **NODE/ROUTE/MOVE:** universal-donor strengthening axis; ROUTE: the loop's outcome axis; MOVE: anchors 6 → 4.
+
+- **Seal (record repair, 2026-12-01).** **DEC-684, DEC-685, DEC-686 reserved: no entry.**
+  All three are cited in this log (DEC-684 = the decision-law replica's exact-state band and
+  the single-threaded replica pin; DEC-685 = the d-tag / per-class-key rule for the d179 records;
+  DEC-686 = the deterministic-replica fix that made P1/P2 bit-identical), but no entry for any
+  of the three exists in this log and no trace of them in the git history. Sealed here so the
+  citations resolve without the ids being backfilled with an invented decision. A future
+  audit may backfill the three entries from the receipts (DEC-709/684/685/686 behavior changes
+  are in git); until then the seal stands.

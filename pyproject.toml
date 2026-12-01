@@ -37,7 +37,7 @@ testpaths = [
 ]
 # DEC-681: 4 workers by default. The box also hosts an LLM server and the operator's desktop;
 # 8-16 workers starved it to the point of freezing on 2026-11-25. A CLI `-n` still overrides.
-addopts = "-q -n 4"
+addopts = "-q -n 4 --dist loadfile"  # loadfile: tests in one file share a worker (the heavy safe_run tests stay serial)
 markers = [
     "slow: integration/acceptance tests >~20s (inner loop: pytest -m 'not slow')",
 ]

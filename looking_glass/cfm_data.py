@@ -104,6 +104,7 @@ def _read_stream(
     import duckdb
 
     db = str(cfg.db)
+
     # DEC-699: detect a DuckDB database by its MAGIC, not by its extension. The real store is
     # `data/duckdb/customer_event_stream.parquet` — a DuckDB database with a misleading name —
     # so the extension-based branch sent it to read_parquet and failed on magic bytes.

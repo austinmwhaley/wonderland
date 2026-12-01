@@ -34,10 +34,15 @@ def _emit(pid: int, kinds: list[str], start_ts: int, gap: int) -> list[dict]:
     ]
 
 
+DAY_S = 86400  # seconds per day (unit constant for the synthetic ladder fixture)
+
+
 def build(rung: str, rng, n_customers: int, n_events: int, f1, f2):
     rows = []
     start = 1704067200  # 2024-01-01
-    gap = int(2.5 * 86400)
+    gap = int(
+        2.5 * DAY_S
+    )  # principle-ok: known-truth fixture parameter, not a production cadence assumption
     for pid in range(1, n_customers + 1):
         kinds = [TYPES[int(rng.integers(0, 3))]]
         if rung == "L0":
@@ -86,8 +91,13 @@ def headroom(df: pl.DataFrame, order: int) -> dict:
         np.array([f"{a}{c}" for a, c in zip(types[i[ok3] - 2], types[i[ok3] - 1], strict=False)]),
         types[i[ok3]],
     )
-    return {"H_next_given_last": round(h1, 6), "H_next_given_last2": round(h2, 6),
-            "headroom_nats": round(h1 - h2, 6), "n_bigram": n1, "n_trigram": n2}
+    return {
+        "H_next_given_last": round(h1, 6),
+        "H_next_given_last2": round(h2, 6),
+        "headroom_nats": round(h1 - h2, 6),
+        "n_bigram": n1,
+        "n_trigram": n2,
+    }
 
 
 def main() -> int:
@@ -101,7 +111,9 @@ def main() -> int:
     rng = np.random.default_rng(a.seed)
 
     f1 = {t: TYPES[(i + 1) % 3] for i, t in enumerate(TYPES)}
-    f2 = {(p, c): TYPES[(TYPES.index(p) + 2 * TYPES.index(c) + 1) % 3] for p in TYPES for c in TYPES}
+    f2 = {
+        (p, c): TYPES[(TYPES.index(p) + 2 * TYPES.index(c) + 1) % 3] for p in TYPES for c in TYPES
+    }
 
     report = {}
     for rung in ("L0", "L1", "L2"):

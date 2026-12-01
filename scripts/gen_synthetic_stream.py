@@ -32,6 +32,9 @@ REGIONS = ("na", "emea", "apac")
 CHANNELS = ("inbound", "outbound", "partner")
 
 
+DAY_S = 86400  # seconds per day (unit constant for the synthetic stream generator)
+
+
 def _customer_events(rng, start_ts: int, days: int, pid: int) -> list[dict]:
     """One customer's timeline as a STATE-DEPENDENT event process.
 
@@ -65,7 +68,11 @@ def _customer_events(rng, start_ts: int, days: int, pid: int) -> list[dict]:
                         "region": region,
                         "channel": channel,
                         "seats": seats,
-                        **({"source": "billing"} if etype in ("renewal", "upgrade", "downgrade") else {}),
+                        **(
+                            {"source": "billing"}
+                            if etype in ("renewal", "upgrade", "downgrade")
+                            else {}
+                        ),
                         **attrs,
                     },
                     separators=(",", ":"),
@@ -73,11 +80,13 @@ def _customer_events(rng, start_ts: int, days: int, pid: int) -> list[dict]:
             }
         )
 
-    t = start_ts + int(rng.integers(0, 7 * 86400))
+    t = start_ts + int(
+        rng.integers(0, 7 * DAY_S)
+    )  # principle-ok: synthetic generator parameter, not a production cadence assumption
     emit(t, "signup", mrr, source="app")
-    end = start_ts + days * 86400
+    end = start_ts + days * DAY_S
     # mean inter-event gap: engaged customers act several times a week, others rarely
-    mean_gap = 86400.0 * (0.8 + 12.0 * (1.0 - eng))
+    mean_gap = DAY_S * (0.8 + 12.0 * (1.0 - eng))
     while t < end:
         t += int(max(600, rng.exponential(mean_gap)))
         if t >= end:

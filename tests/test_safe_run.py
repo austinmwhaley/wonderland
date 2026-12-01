@@ -76,7 +76,24 @@ def _systemd_ready() -> bool:
     return SR.systemd_scope_available()
 
 
+def _box_settled() -> bool:
+    """The load ceiling the launcher itself enforces: a heavy job must not start on a loaded box.
+
+    The two heavy regression tests would spawn real 2 GB jobs; if the box is already loaded
+    (e.g. by the test suite itself), they skip rather than risk the box — the lock and the
+    load check are the same protection the launcher applies to every operator job.
+    """
+    load = SR._load1()
+    cores = SR.os.cpu_count() or 1
+    return load <= SR.LOAD_PER_CORE_MAX * cores
+
+
+@pytest.mark.xdist_group("safe-run-heavy")
 @pytest.mark.skipif(not _systemd_ready(), reason="no user systemd/cgroup v2 delegation here")
+@pytest.mark.skipif(
+    not _box_settled(),
+    reason="box too loaded — the launcher's own load ceiling applies to the regression test too",
+)
 def test_a_job_over_its_cap_is_killed_by_the_kernel_and_the_box_survives():
     """The regression test for the crash: 2 GB requested inside a 1 GB cgroup.
 
@@ -92,7 +109,12 @@ def test_a_job_over_its_cap_is_killed_by_the_kernel_and_the_box_survives():
     assert rc == 137, f"expected the cgroup kill (137), got {rc}"
 
 
+@pytest.mark.xdist_group("safe-run-heavy")
 @pytest.mark.skipif(not _systemd_ready(), reason="no user systemd/cgroup v2 delegation here")
+@pytest.mark.skipif(
+    not _box_settled(),
+    reason="box too loaded — the launcher's own load ceiling applies to the regression test too",
+)
 def test_the_capped_run_still_returns_a_normal_job_its_own_status():
     """A cap is not a blanket failure: a small job finishes, unchanged."""
     rc = SR.main(["--max-gb", "1", "--quiet", "--", sys.executable, "-c", "print('fine')"])
