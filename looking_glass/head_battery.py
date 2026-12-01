@@ -33,6 +33,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostin
 from sklearn.metrics import roc_auc_score
 
 from looking_glass.cfm_config import CFMConfig, as_of_epoch
+from looking_glass.cfm_data import is_duckdb_file
 from looking_glass.cfm_data import (
     _customer_keys,
     _read_stream,
@@ -134,7 +135,11 @@ def _rfm_targets(cfg, horizon_days, lookback_days=365):
     con = duckdb.connect()
     con.execute("SET threads TO 8")
     p = str(cfg.db)
-    src = f"read_parquet('{p}')" if p.endswith((".parquet", ".pq")) else cfg.table
+    src = (
+        f"read_parquet('{p}')"
+        if p.endswith((".parquet", ".pq")) and not is_duckdb_file(p)
+        else cfg.table
+    )
     tc = float(as_of_epoch(cfg.as_of))
     hi, lo = tc + horizon_days * 86400.0, tc - lookback_days * 86400.0
     # conversion/order event DERIVED from the data (doctrine #4 — no business

@@ -22,6 +22,7 @@ from pathlib import Path
 import numpy as np
 
 from looking_glass.cfm_config import as_of_epoch
+from looking_glass.cfm_data import is_duckdb_file
 
 # A1: process-level cache for the deterministic full-history measure (the same population is
 # measured many times — card, gates, certification — but it only depends on
@@ -43,7 +44,11 @@ def _measure_schema(cfg):
     con = duckdb.connect()
     con.execute("SET threads TO 8")
     p = str(cfg.db)
-    src = f"read_parquet('{p}')" if p.endswith((".parquet", ".pq")) else cfg.table
+    src = (
+        f"read_parquet('{p}')"
+        if p.endswith((".parquet", ".pq")) and not is_duckdb_file(p)
+        else cfg.table
+    )
     tc = float(as_of_epoch(cfg.as_of))
     jkeys = [
         str(r[0])
@@ -94,7 +99,11 @@ def generic_measure(cfg, cust, only_keys=None):
     con = duckdb.connect()
     con.execute("SET threads TO 8")
     p = str(cfg.db)
-    src = f"read_parquet('{p}')" if p.endswith((".parquet", ".pq")) else cfg.table
+    src = (
+        f"read_parquet('{p}')"
+        if p.endswith((".parquet", ".pq")) and not is_duckdb_file(p)
+        else cfg.table
+    )
     tc = float(as_of_epoch(cfg.as_of))
     keys = [str(c) for c in list(cust)]
     if not keys:

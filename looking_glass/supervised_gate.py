@@ -17,6 +17,7 @@ import hashlib
 import numpy as np
 
 from looking_glass.cfm_config import as_of_epoch
+from looking_glass.cfm_data import is_duckdb_file
 from looking_glass.cfm_state import load_frozen_encoder
 
 
@@ -28,7 +29,11 @@ def _labels(cfg, cust, horizon_days):
     con = duckdb.connect()
     con.execute("SET threads TO 8")
     p = str(cfg.db)
-    src = f"read_parquet('{p}')" if p.endswith((".parquet", ".pq")) else cfg.table
+    src = (
+        f"read_parquet('{p}')"
+        if p.endswith((".parquet", ".pq")) and not is_duckdb_file(p)
+        else cfg.table
+    )
     tc = float(as_of_epoch(cfg.as_of))
     hi = tc + horizon_days * 86400.0
     con.register("_cust", pl.DataFrame({"customer_key": [str(c) for c in cust]}))

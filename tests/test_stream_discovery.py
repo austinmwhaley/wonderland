@@ -94,3 +94,24 @@ def test_fit_stream_produces_a_transforming_artifact():
     assert state["shape"].shape[1] == 16
     assert np.isfinite(state["shape"]).all()
     assert state["full"].shape[1] == 16 + art.describe()["blk_dim"]
+
+
+def test_is_duckdb_file_detects_by_magic_not_extension(tmp_path):
+    """DEC-699: a DuckDB database with a misleading .parquet extension must be
+    detected by its MAGIC, not by the extension — every stream reader must use
+    this, not `endswith(".parquet")`."""
+    import duckdb
+
+    from looking_glass.cfm_data import is_duckdb_file
+
+    db = tmp_path / "stream.parquet"  # misleading extension — a DuckDB file
+    con = duckdb.connect(str(db))
+    con.execute("CREATE TABLE t (customer_key VARCHAR)")
+    con.close()
+    assert is_duckdb_file(str(db))
+    assert is_duckdb_file(str(tmp_path / "other.duckdb")) is False  # missing -> False
+    pq = tmp_path / "real.parquet"
+    con = duckdb.connect()
+    con.execute(f"COPY (SELECT 1 AS a) TO '{pq}' (FORMAT PARQUET)")
+    con.close()
+    assert not is_duckdb_file(str(pq))
