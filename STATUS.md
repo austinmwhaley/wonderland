@@ -64,6 +64,24 @@ histogram half; it is not the missing piece.
 
 ## Current state
 
+- **2026-12-01 — the progress metric is the task suite (the operator's ask): 5/5 tasks beat
+  the traditional baseline** (`docs/report_cards/task_suite.md`, commit 2abfbd3). Foundation
+  (frozen bank embedding + ridge) vs traditional (GBM on the PATH A wide table), paired
+  bootstrap CI: y_churn_90 0.8275 vs 0.6749 (+0.153); y_margin_90 0.1687 vs -0.0178 (+0.186);
+  y_value_90 0.2254 vs 0.0515 (+0.174); y_orders_90 0.3449 vs 0.2517 (+0.093);
+  y_next_days_90 0.2551 vs 0.1105 (+0.145). The foundation arm is the frozen served bank
+  embedding (v1 products, batch=8). The portfolio cert gate on v1 is honestly FAIL —
+  28/38 objectives PASS (dt +1.46, query +2.40, agg +2.26, sf +0.22, next +0.04, order +0.30);
+  9 weak-signal fields FAIL (brand/entity_id/promotion_id/session_id/cardholder_status/
+  dwell_seconds/quantity/return_flag/shipping_fee); occur NO_IDENTIFIABLE_SIGNAL. The
+  training-time grade was a FALSE RED until DEC-766 (the pre-encoded channels were never
+  permuted) — fixed, verified bit-identical collated tensors, both paths agree.
+  The full-quality batch=32 retrain (customer_v2, 24 GB slice) did NOT improve: 3/5 WIN
+  (v1 stays the record; DEC-767). Memory split (DEC-765): project 24 GB / host 16 GB /
+  server ~88 GB (slice live; launch.sh config only — the RUNNING server keeps 96g/0.76
+  until the operator restarts it). The response outlet is NOT served (no logged action
+  events in the stream) — declared not_served, never guessed.
+
 - **DEC-615 (2026-11-06, pre-registered; the B2 scale arm — operator "go ahead";
   PAUSED 2026-11-07 ~05:05 UTC at operator direction "pause everything"): the
   N-ladder campaign, state at pause below.** Three DEC-611 domains × N ∈ {2000, 10000, 25000} —
