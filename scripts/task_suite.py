@@ -53,7 +53,6 @@ import safe_run as SR  # noqa: E402
 from cfm_products import resolve_served_tag  # noqa: E402
 from measure_battery_law import SEED, N_BOOT, _paired_ci  # noqa: E402
 from measure_judge_law import _paired_stat_ci  # noqa: E402
-from auto_encoder import table_features  # noqa: E402
 
 DEFAULT_PRODUCTS = ROOT / "looking_glass/artifacts/cfm_v2k_vf2_cert"
 DEFAULT_DEMO = ROOT / "looking_glass/artifacts/demo_v2"
@@ -136,7 +135,18 @@ def main() -> int:
     amap = {r["customer_key"]: r for r in labels_df.iter_rows(named=True)}
     y = {t: np.asarray([float(amap[k][t]) for k in all_keys], dtype=float) for t, _, _ in TASKS}
 
-    Xf, _lab, _seg = table_features(wide, all_keys)
+    # the traditional arm's features: the wide table's numeric columns (no y_*, no strings)
+    feat_cols = [
+        c
+        for c in wide.columns
+        if c != "customer_key" and not c.startswith("y_") and wide.schema[c] in (
+            pl.Float64, pl.Float32, pl.Int64, pl.Int32, pl.UInt32, pl.UInt64
+        )
+    ]
+    wide_num = wide.select(feat_cols + ["customer_key"]).rename({"customer_key": "customer_key"})
+    amap = {r["customer_key"]: r for r in wide_num.iter_rows(named=True)}
+    rows = [amap[k] for k in all_keys]
+    Xf = np.asarray([[float(r[c]) for c in feat_cols] for r in rows], dtype=float)
     Xa, Xb = Xf[:n_a], Xf[n_a:]
 
     # the foundation arm: standardized ridge on the frozen embedding

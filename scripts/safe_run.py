@@ -57,7 +57,8 @@ DEFAULT_FLOOR_GB = 16.0
 #: hard boundary; this is the politeness budget for one job while the LLM server holds ~60 GB of
 #: the same unified pool. 12 GB keeps >40 GB available for the desktop; raise it explicitly with
 #: `--max-gb` when a run genuinely needs more.
-DEFAULT_JOB_MAX_GB = 12.0
+DEFAULT_JOB_MAX_GB = 32.0  # the project's constant budget (operator 2026-12-01): the LLM server holds
+# a constant size, the project gets 32 GB, the host gets the rest
 
 #: The project's boundary (DEC-440): a slice with ONE memory ceiling that every job shares, so
 #: the guarantee is a property of the project rather than of each launch being disciplined. It is
