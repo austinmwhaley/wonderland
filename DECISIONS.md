@@ -15262,3 +15262,30 @@ THE HONEST AXIS: the architecture — the encoder's capacity/order-carrying. The
   - **WHY:** the training command grades the encoder with `_portfolio_evaluate(model, vocab, cfg, a_seqs, ...)` where `a_seqs` is the PRE-ENCODED list (et_idx/dt_arr/tod_arr/value_arr/co_arr/attr_idx/num_arr/is_action_arr — the only fields the collate fast path reads). `_destroyed` permuted only the raw string fields (event_type/ts/value/co/event_ts) — so the destroyed sequences were byte-identical to the real ones, every skill read `+0.0000 ± 0.0000`, and the gate reported 4/42 PASS. That is a broken gate, not an honest negative: the fresh standalone run (raw seqs) shows the real story — 28/38 objectives PASS (dt +1.46, query +2.40, agg +2.26, sf +0.22, next +0.04), 9 weak-signal objectives FAIL, occur NO_IDENTIFIABLE_SIGNAL.
   - **DECISION:** `_destroyed` now permutes EVERY content channel — raw (flat + nested attrs/numeric/numeric_mask) and pre-encoded — and RE-DERIVES dt_arr/tod_arr from the permuted timestamps exactly as the raw collate path does, so raw and pre-encoded paths grade the same yardstick. Verified: the two paths produce identical skill values (agg +2.2632, dt +1.4597, next +0.0444, query +2.3987, sf +0.2194) and bit-identical collated tensors. Identity/structure fields (customer, cut_val, eff_act/eff_rew) are untouched.
   - **NOT DONE / honest caveats:** the certified-surface portfolio grade is NOT re-run here (the training command re-grades on the next train); the customer_v1 receipts (batch=8, loaded box) stay as history. The 9 failing objectives (brand/entity_id/promotion_id/session_id/cardholder_status/dwell_seconds/quantity/return_flag/shipping_fee) are weak-signal fields — expected to improve with the full-quality retrain (batch default, idle box).
+
+- **DEC-767 (the full-quality retrain did NOT improve the encoder — v1 stays the record).**
+  - **WHY:** after the _destroyed fix (DEC-766), the honest portfolio grade on the batch=8
+    (customer_v1) products showed 28/38 PASS (the old all-zero receipt was a false red). The
+    default-batch (32) full-quality retrain into customer_v2 was run under the new 24 GB slice
+    (budget 20.59 GB, floor 16 GB): 512 steps, governor best 6.2644 (eval 4), final 6.9246.
+  - **MEASURED:** the task suite (the operator's progress metric) on the v2 products:
+    **3/5 WIN** (churn 0.7924 vs 0.6749 +0.1175; margin 0.1083 vs -0.0178 +0.1261; value
+    0.1542 vs 0.0515 +0.1028; orders 0.1282 vs 0.2517 -0.1234; next_days 0.1572 vs 0.1105
+    +0.0467 CI-straddling) — WORSE than the v1 batch=8 products: **5/5 WIN** (churn 0.8275,
+    margin 0.1687, value 0.2254, orders 0.3449, next_days 0.2551). Both runs save the
+    best-early checkpoint (v1: step 258, val 5.77; v2: step 256, val 6.26); the v1 run
+    stops at step 1806, the v2 at step 512 — same ~step 256 checkpoint, lower val loss and
+    better task-suite products with batch=8. The portfolio grade on v2: 31/42 PASS
+    (vs v1's 28/38 with the fixed gate) — v2 is better on the cert gate, worse on the
+    operator's metric.
+  - **DECISION:** v1 (batch=8) stays the record — the task suite is the operator's metric
+    and it is strictly better (5/5 vs 3/5). v2 (batch=32) is honest history. The retrain
+    under the new 24 GB budget did NOT improve; the 5/5 WIN is not a budget artifact
+    (the v2 run used 8.8 GB peak of a 20.59 GB budget — the budget never binds).
+  - **NOT DONE / honest caveats:** the cause of the v1>v2 gap is NOT identified (more
+    steps vs. smaller batch vs. governor timing) — recorded, not guessed. The 9 failing
+    portfolio objectives (brand/entity_id/promotion_id/session_id/cardholder_status/
+    dwell_seconds/quantity/return_flag/shipping_fee) fail on BOTH runs — weak-signal
+    high-cardinality/numeric fields, not a training artifact. The governor's loss increase
+    through training is the same pattern the certified surface shows (best at eval 1,
+    then rises) — the certified protocol saves the eval-1 checkpoint; not a bug.
