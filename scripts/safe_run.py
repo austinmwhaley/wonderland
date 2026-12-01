@@ -3,7 +3,7 @@
 cannot take the box down.
 
 GPU/unified allocations are NOT charged to this cgroup (DEC-561). The GPU path is capped by the
-per-process seatbelt in `looking_glass/gpu_budget.py`, derived from the same 32 GB working max;
+per-process seatbelt in `looking_glass/gpu_budget.py`, derived from the same 24 GB working max;
 `derive_batch` and the training budget must use that ceiling, never the whole device.
 
     python3 scripts/safe_run.py -- <command> [args...]
@@ -53,12 +53,12 @@ MIN_CAP_GB = 1.0
 #: froze (measured 2026-11-25: used 118/121 GB, available 2 GB). A job now stops 16 GB short.
 DEFAULT_FLOOR_GB = 16.0
 
-#: DEC-682: a per-JOB ceiling, independent of the 32 GB project slice. The slice is the project's
-#: hard boundary; this is the politeness budget for one job while the LLM server holds ~60 GB of
-#: the same unified pool. 12 GB keeps >40 GB available for the desktop; raise it explicitly with
-#: `--max-gb` when a run genuinely needs more.
-DEFAULT_JOB_MAX_GB = 32.0  # the project's constant budget (operator 2026-12-01): the LLM server holds
-# a constant size, the project gets 32 GB, the host gets the rest
+#: DEC-682: a per-JOB ceiling, independent of the 24 GB project slice. The slice is the project's
+#: hard boundary; this is the politeness budget for one job while the LLM server holds ~88 GB of
+#: the same unified pool. 24 GB keeps the host floor (16 GB) and the server share (88 GB) intact;
+#: raise it explicitly with `--max-gb` when a run genuinely needs more.
+DEFAULT_JOB_MAX_GB = 24.0  # the project's constant budget (operator 2026-12-01): the LLM server holds
+# a constant size, the project gets 24 GB, the host gets 16 GB — 121.6 GB total.
 
 #: The project's boundary (DEC-440): a slice with ONE memory ceiling that every job shares, so
 #: the guarantee is a property of the project rather than of each launch being disciplined. It is

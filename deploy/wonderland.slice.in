@@ -8,7 +8,7 @@
 #
 # GPU/unified allocations are NOT charged to this cgroup (DEC-561: a job inside this slice still
 # triggered system-wide NVRM OOM). Their cap is the per-process seatbelt in
-# looking_glass/gpu_budget.py, derived from the same 32 GB working maximum.
+# looking_glass/gpu_budget.py, derived from the same 24 GB working maximum.
 #
 # __CAP_DOC__
 [Unit]

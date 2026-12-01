@@ -167,6 +167,15 @@ def test_the_slice_is_the_ceiling_and_a_tighter_job_cap_still_applies(monkeypatc
     assert "slice wonderland.slice" in mechanism2
 
 
+def test_the_default_cap_binds_in_resolve_cap(monkeypatch):
+    """The launcher's default: derived budget, but never above the project's constant ceiling."""
+    monkeypatch.setattr(SR, "mem_available_gb", lambda: 40.0)
+    monkeypatch.setattr(SR, "cgroup_leaf_cap_gb", lambda: None)
+    cap, ok, why = SR.resolve_cap(slice_name=None, floor_gb=8.0)
+    assert ok and cap == pytest.approx(SR.DEFAULT_JOB_MAX_GB)
+    assert cap == pytest.approx(24.0)
+
+
 def test_without_a_slice_the_budget_is_derived_from_the_machine():
     """The fallback must stay honest: no slice means a per-job number derived at launch."""
     cap, ok, why = SR.plan(available_gb=40.0, floor_gb=8.0)

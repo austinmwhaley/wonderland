@@ -255,7 +255,7 @@ def test_rebase_re_derives_from_current_memory_and_keeps_history(monkeypatch):
 
 def test_floor_limit_and_reserve_are_config_not_code():
     cfg = CFMConfig()
-    assert (cfg.gpu_system_floor_gb, cfg.gpu_mem_limit_gb, cfg.gpu_reserve_gb) == (8.0, 0.0, 0.5)
+    assert (cfg.gpu_system_floor_gb, cfg.gpu_mem_limit_gb, cfg.gpu_reserve_gb) == (16.0, 0.0, 0.5)
     cfg.set_overrides = ["gpu_mem_limit_gb=18", "gpu_system_floor_gb=10", "gpu_reserve_gb=2"]
     # int literals into float fields must widen — the fix command this module prints says
     # `--set gpu_mem_limit_gb=20`, and a rejection there is a dead end.

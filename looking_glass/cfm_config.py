@@ -491,7 +491,10 @@ class CFMConfig:
     # (measured: 3x driver `NV_ERR_NO_MEMORY` hard crashes).
     gpu_mem_limit_gb: float = 0.0  # 0 = DERIVE from MemAvailable - floor; >0 = operator override
     gpu_system_floor_gb: float = (
-        8.0  # operator-set 2026-10-29: OS + desktop measured ~8 GB resident
+        16.0  # operator-set 2026-10-29 (~8 GB then), raised to 16 GB 2026-12-01 (DEC-765):
+        # the host needs 16 GB (DEC-682's freeze post-mortem: an 8 GB floor let a job run
+        # until MemAvailable hit 2-4 GB and the desktop froze); the GPU seatbelt must leave
+        # the same room on the unified pool the host floor protects.
     )
     # Device memory the process holds OUTSIDE the capped allocator (CUDA context + cuBLAS /
     # cuDNN / Triton workspaces), so it must come out of the budget too. principle-ok:

@@ -20,7 +20,7 @@ Honesty (rule 4): the ledger is a SERVED STATISTIC, not a learned-shape claim. A
 ledger arm is served-statistic sufficiency; `shape_served` and `exact_counter` travel in the same
 receipt so the learned-only attribution is one table away, never a separate narrative.
 
-CPU only; no retraining; current artifacts. One job at a time inside the 32 GB slice.
+CPU only; no retraining; current artifacts. One job at a time inside the 24 GB slice.
 """
 
 from __future__ import annotations

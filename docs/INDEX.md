@@ -145,6 +145,6 @@ measured at 1/10 the population and produced meaningless verdicts.
 1. Gates live in code (`scripts/b_spec.py`, `scripts/judge_spec.py`) and are frozen before a run.
 2. `REPORT_CARD.md` and `PLAN.md` are generated; hand-editing either is a bug.
 3. Receipts are regenerated, never edited; a stale hash is UNKNOWN, not PASS.
-4. One GPU job at a time, under the 32 GB slice (`scripts/safe_run.py`).
+4. One GPU job at a time, under the 24 GB slice (`scripts/safe_run.py`).
 5. `DECISIONS.md` is append-only; pre-register before the run, record the outcome after.
 6. A run that only re-reads the same receipts is a thinking loop — record the negative once.

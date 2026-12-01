@@ -203,10 +203,11 @@ it as a package from outside its directory.
 | caterpillar | interpretability | 🟡 v1 |
 
 **Hardware & caps:** GB10 (121.63 GiB unified memory, shared with the LLM server and the
-desktop) · **project maximum 32 GB** (operator 2026-11-02) · `wonderland.slice`
-(`MemoryMax=34359738368`) bounds CPU/host memory · `looking_glass/gpu_budget.py` derives
-the device cap from the same 32 GB ceiling (cgroup-clamped, never the device total) ·
-one GPU job at a time via `scripts/safe_run.py`.
+desktop) · **project maximum 24 GB** (operator 2026-12-01; host needs 16 GB, the server keeps
+the remainder) · `wonderland.slice`
+(`MemoryMax=25769803776`) bounds CPU/host memory · `looking_glass/gpu_budget.py` derives
+the device cap from the same 24 GB ceiling (cgroup-clamped, 16 GB system floor, never the device
+total) · one GPU job at a time via `scripts/safe_run.py`.
 
 ## Demo — one dataset, one report card
 

@@ -3,7 +3,7 @@
 *Live state only. **Measurement lives ONLY in `REPORT_CARD.md`** — the single card. This file is
 state, blockers and next actions; history is `DECISIONS.md`; BACKWARD requirements are `AUDIT.md`
 (requirements only, never a measurement card). Rewritten 2026-11-02 (DEC-562/563: B is the first
-section and the first gate; B+C is the consequence; project v1 is a later scope; 32 GB max).*
+section and the first gate; B+C is the consequence; project v1 is a later scope; 24 GB max).*
 
 ## Macro
 
@@ -650,8 +650,8 @@ next question is the learned shape, not another consumer tuning pass.
   `cfm_v2k_vf2_cert` bundle (DEC-605..614). The pre-DEC-605 "Candidate 0.11.1" lines
   (`cfm_v2k_vf2`, B 16/4/3, root 20/39) are superseded history — see `REPORT_CARD.md`.
 - **Resources:** GB10, 121.63 GiB unified memory, 20 CPU cores, 1.5 TB free disk, CUDA 13.0.
-  **Project maximum: 32 GB** (operator 2026-11-02). `wonderland.slice` = `MemoryMax=34359738368`;
-  `safe_run` reports 32.0 GB. The slice bounds CPU/host memory only; GPU/unified allocations are
+  **Project maximum: 24 GB** (operator 2026-12-01). `wonderland.slice` = `MemoryMax=25769803776`;
+  `safe_run` reports 24.0 GB. The slice bounds CPU/host memory only; GPU/unified allocations are
   capped by `looking_glass/gpu_budget.py` and by `derive_batch`'s memory-derived budget.
 - **Canonical launcher:** `scripts/safe_run.py` (slice containment + receipt). Raw harness
   placement outside the slice is a policy breach.

@@ -43,7 +43,7 @@ receipt so a U the ledger alone carries is labeled served-statistic sufficiency,
 learned-shape sufficiency. This receipt carries no criterion of its own (rule 3): the bar
 lives in b_spec.SUFFICIENCY_BAR and the card.
 
-CPU only; no retraining; one job at a time inside the 32 GB slice.
+CPU only; no retraining; one job at a time inside the 24 GB slice.
 """
 
 from __future__ import annotations
