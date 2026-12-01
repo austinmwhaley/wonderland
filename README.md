@@ -157,6 +157,19 @@ and `wonderland/environments` are symlinks into it). Single source of truth.
 - Every claim carries a CI; where evidence is weak we **fall back to population or
   HOLD**.
 
+## The task suite — the progress metric (the operator's ask)
+The certified card measures the instrument (gates, receipts, reproducibility). The
+**task suite** measures the OUTCOME: the frozen donor, through simple heads, does
+the things a traditional supervised pipeline does — and beats it. Five tasks on the
+same A/B split: y_churn_90 (ROC AUC), y_margin_90 / y_value_90 / y_orders_90 /
+y_next_days_90 (R²). Foundation arm = the frozen served bank embedding + a
+standardized ridge head; traditional arm = GBM on the PATH A wide-table features
+(the incumbent). Paired bootstrap CI (N=2000, seed 65537); a WIN = CI excludes 0
+AND delta ≥ 2× SE. Receipt: `docs/report_cards/task_suite.md`
+(regenerate: `python3 scripts/task_suite.py --products <dir> --demo <dir>`).
+On the real stream (v1 products): **5/5 tasks beat the traditional baseline**
+(churn +0.153, margin +0.186, value +0.174, orders +0.093, next-days +0.145).
+
 ## Principles
 See `AGENTS.md` (16 principles + v1 definition of done + repository/git workflow).
 In short: no magic numbers, learn don't teach, adapt by construction, fail safe
