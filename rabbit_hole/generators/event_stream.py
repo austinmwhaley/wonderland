@@ -218,7 +218,8 @@ def materialize_customer_event_stream(
         INSERT INTO customer_events ({_INSERT_COLS})
         SELECT
             customer_id, send_ts, channel || '_send', channel, send_id, 'contact_sends', 0,
-            json_object('campaign_id', campaign_id, 'arm', arm, 'discount_pct', discount_pct),
+            json_object('campaign_id', campaign_id, 'arm', arm, 'discount_pct', discount_pct,
+                        'target_key', 'arm'),
             ''
         FROM contact_sends
         """
